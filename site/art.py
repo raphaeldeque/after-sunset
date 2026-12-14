@@ -460,13 +460,13 @@ DAY_FILL = {
 WASH = 0.08  # ink opacity of the pale wash under the net-load line (the other sources)
 
 
-def _key(items: list[tuple[str, str]]) -> str:
+def _key(items: list[tuple[str, str]], cls: str = "panel-key") -> str:
     """HTML key under an opener's subtitle: (kind, label); kind is a colour, or "line" for net load."""
     out = []
     for kind, lab in items:
         mark = '<i class="ln"></i>' if kind == "line" else f'<i class="sw" style="background:{kind}"></i>'
         out.append(f'<span class="k">{mark}{html.escape(lab)}</span>')
-    return f'<div class="panel-key">{"".join(out)}</div>'
+    return f'<div class="{cls}">{"".join(out)}</div>'
 
 
 def _hour_labels(w: float, y: float, fs: float, sun: float | None, hours=(6, 12)) -> str:
@@ -477,16 +477,21 @@ def _hour_labels(w: float, y: float, fs: float, sun: float | None, hours=(6, 12)
         for hr in hours
     ]
     if sun is not None:
+        lab = f"sunset {clock(sun)}"
+        # A generous half-width, so a late sunset's label stays inside a small picture.
+        half = 0.31 * fs * len(lab)
+        x = float(np.clip(sun / 23 * w, half + 2, w - half - 2))
         out.append(
-            f'<text x="{sun / 23 * w:.1f}" y="{y:.1f}" text-anchor="middle" fill="{INK_D}" font-size="{fs:.0f}" '
-            f'font-weight="600" font-family="Inter, sans-serif">sunset {clock(sun)}</text>'
+            f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" fill="{INK_D}" font-size="{fs:.0f}" '
+            f'font-weight="600" font-family="Inter, sans-serif">{lab}</text>'
         )
     return "".join(out)
 
 
-def _day_ridge(grid: str, window: str, w: int, h: int, fs: float) -> str:
+def _day_ridge(grid: str, window: str, w: int, h: int, fs: float, k: float | None = None) -> str:
     """Net load (ink line over a pale wash) and the chapter's sources as signed, stacked areas:
-    output above the zero line, charging, pumping or exports below it."""
+    output above the zero line, charging, pumping or exports below it. k scales line widths and
+    marks (default w / 1600); small pictures pass a larger k so their lines stay visible."""
     t = ch.typical(grid, window)
     net = t["net_load"].to_numpy(dtype=float)
     up, down, layers = np.zeros(24), np.zeros(24), []
@@ -502,7 +507,7 @@ def _day_ridge(grid: str, window: str, w: int, h: int, fs: float) -> str:
     def Y(v):
         return ytop + (vmax - np.asarray(v, dtype=float)) / (vmax - vmin) * (ybot - ytop)
 
-    xs, k = np.linspace(0, w, 24), w / 1600
+    xs, k = np.linspace(0, w, 24), (w / 1600 if k is None else k)
     y0, yn = float(Y(0)), Y(net)
     sun = sunset_hour(grid, window)
     line = smooth_path(xs, yn)
@@ -531,14 +536,10 @@ def _day_ridge(grid: str, window: str, w: int, h: int, fs: float) -> str:
     return "".join(out)
 
 
-def panel_day(
-    grid: str, *, anchor: str, nav: str, kicker: str, title: str, sub: str, window: str = "h1_2026"
-) -> None:
-    """A country chapter's daylight opener: its average day, with the sources that meet the evening."""
+def _day_desc(grid: str, window: str) -> str:
+    """The text alternative for a daylight picture: what it shows, in numbers."""
     t = ch.typical(grid, window)
     net = t["net_load"].to_numpy(dtype=float)
-    sun = sunset_hour(grid, window)
-    name = ch.GRIDS[grid]
     parts = []
     for col, pos, neg in FOCAL[grid]:
         v = t[col].to_numpy(dtype=float) if col in t else np.zeros(24)
@@ -546,17 +547,33 @@ def panel_day(
         if v.min() < -0.5:
             d += f" and go to {v.min():.0f} GW at midday ({neg.split(',')[0].split(' below')[0]})"
         parts.append(d)
-    desc = (
-        f"Illustration from data: {name}'s net load on an average day, {ch.WINDOWS[window]}, as a line from "
-        f"midnight to midnight. It dips to {net[9:16].min():.0f} GW at midday and rises to {net[16:].max():.0f} GW "
-        f"in the evening. Coloured areas: {'; '.join(parts)}. Average sunset: {clock(sun)}."
+    return (
+        f"Illustration from data: {ch.GRIDS[grid]}'s net load on an average day, {ch.WINDOWS[window]}, as a line "
+        f"from midnight to midnight. It dips to {net[9:16].min():.0f} GW at midday and rises to "
+        f"{net[16:].max():.0f} GW in the evening. Coloured areas: {'; '.join(parts)}. "
+        f"Average sunset: {clock(sunset_hour(grid, window))}."
     )
 
+
+def _day_svg(grid: str, window: str, w: int, h: int, fs: float, k: float | None = None) -> str:
+    """A chapter's daylight picture as one SVG: the opener and its overview card both draw it here."""
+    return (
+        f'<svg class="as-scene" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax meet" role="img" '
+        f'aria-label="{html.escape(_day_desc(grid, window))}" xmlns="http://www.w3.org/2000/svg">'
+        f"{_day_ridge(grid, window, w, h, fs, k)}</svg>"
+    )
+
+
+def panel_day(
+    grid: str, *, anchor: str, nav: str, kicker: str, title: str, sub: str, window: str = "h1_2026"
+) -> None:
+    """A country chapter's daylight opener: its average day, with the sources that meet the evening."""
+    t = ch.typical(grid, window)
+    sun = sunset_hour(grid, window)
+    name = ch.GRIDS[grid]
+
     def one(w: int, h: int, fs: float) -> str:
-        return (
-            f'<svg class="as-scene" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax meet" role="img" '
-            f'aria-label="{html.escape(desc)}" xmlns="http://www.w3.org/2000/svg">{_day_ridge(grid, window, w, h, fs)}</svg>'
-        )
+        return _day_svg(grid, window, w, h, fs)
 
     items = [("line", "Net load: demand minus wind and solar")]
     for col, pos, neg in FOCAL[grid]:
@@ -736,13 +753,14 @@ def _norm(grid: str, window: str) -> np.ndarray:
 
 
 def gallery() -> None:
-    """Four cards that jump to the chapters. Ridges share one scale: % of each grid's average demand."""
+    """Four cards that jump to the chapters. Each card shows its chapter's opening picture, drawn by
+    the same code at card size (each on its own scale), with a one-line key under it."""
     s, n = ch.summary(), ch.numbers()
-    cards = []
-    spec = (
+    spec = (  # grid, link, picture window, title, stat, stat note
         (
             "BR",
             "#brazil",
+            "h1_2026",
             "The water battery changes gear",
             f"+{n['br_2026_split_hydro'].lstrip('+')} GW",
             "of hydro between midday and evening",
@@ -750,6 +768,7 @@ def gallery() -> None:
         (
             "CA",
             "#california",
+            "h1_2026",
             "Batteries take the evening",
             f"{n['ca_2026_eve_battery']}%",
             "of 7-9pm demand met by batteries",
@@ -757,45 +776,43 @@ def gallery() -> None:
         (
             "DE",
             "#germany",
+            "h1_2026",
             "Neighbours, pumped storage and coal",
             f"+{n['de_2026_split_imports_net'].lstrip('+')} GW",
             "of net imports between midday and evening",
         ),
+        # India: output by source exists only for Jan-Jun 2023, so its picture and stat use 2023, as
+        # in its chapter. Its evening climb uses Jan-Jun 2025, the latest measured half-year.
+        (
+            "IN",
+            "#india",
+            "h1_2023",
+            "Coal bends, then climbs",
+            f"+{n['in_2023_split_coal'].lstrip('+')} GW",
+            "of coal between midday and evening, Jan-Jun 2023",
+        ),
     )
-    for g, href, title, stat, stat_note in spec:
-        v, sun, x = _norm(g, "h1_2026"), sunset_hour(g), s[g]["h1_2026"]
-        lab = (
-            f"{ch.GRIDS[g]}: net load on an average day, Jan-Jun 2026, as a share of average demand. "
-            f"Evening climb {x['duck_depth_mw'] / 1000:.1f} GW, {x['duck_depth_pct']:.0f}% of average demand."
-        )
-        svg = scene(v, 150.0, 640, 360, uid=f"c{g}", label=lab, sun=sun, elevation=sun_elevation(g))
+    cards = []
+    for g, href, window, title, stat, stat_note in spec:
+        climb = s[g]["h1_2025" if g == "IN" else "h1_2026"]["duck_depth_pct"]
+        meta = f"Evening climb{', Jan-Jun 2025' if g == 'IN' else ''}: {climb:.0f}% of average demand"
+        svg = _day_svg(g, window, 640, 360, 30, k=0.9)
+        items = [("line", "Net load")] + [(ch.COLOR[col], pos) for col, pos, _ in FOCAL[g]]
+        key = _key(items, "duck-card-key")
         cards.append(
-            f'<a class="duck-card reveal" href="{href}" style="--sun-x:{sun / 23 * 100:.1f}%">'
-            f'<div class="duck-card-art">{svg}</div><div class="duck-card-body">'
+            f'<a class="duck-card reveal" href="{href}" style="--tint:{DAY[g][0]}">'
+            f'<div class="duck-card-art">{svg}</div>{key}<div class="duck-card-body">'
             f'<div class="duck-card-kicker">{ch.GRIDS[g]}</div><div class="duck-card-title">{html.escape(title)}</div>'
-            f'<div class="duck-card-stat"{_count(stat)}>{html.escape(stat)}</div><div class="duck-card-note">{html.escape(stat_note)}</div>'
-            f'<div class="duck-card-meta">Evening climb: {x["duck_depth_pct"]:.0f}% of average demand</div></div></a>'
+            f'<div class="duck-card-stat"{_count(stat)}>{html.escape(stat)}</div>'
+            f'<div class="duck-card-note">{html.escape(stat_note)}</div>'
+            f'<div class="duck-card-meta">{html.escape(meta)}</div></div></a>'
         )
-    # India: measured data end on 24 June 2025, so its card shows Jan-Jun 2025, labelled as such.
-    v, sun, x = _norm("IN", "h1_2025"), sunset_hour("IN", "h1_2025"), s["IN"]["h1_2025"]
-    lab = (
-        f"India: net load on an average day, Jan-Jun 2025 (to 24 June), as a share of average demand. "
-        f"Evening climb {x['duck_depth_mw'] / 1000:.1f} GW, {x['duck_depth_pct']:.0f}% of average demand."
-    )
-    svg = scene(v, 150.0, 640, 360, uid="cIN", label=lab, sun=sun, elevation=sun_elevation("IN", "h1_2025"))
-    stat = f"+{n['in_2023_split_coal'].lstrip('+')} GW"
-    cards.append(
-        f'<a class="duck-card reveal" href="#india" style="--sun-x:{sun / 23 * 100:.1f}%">'
-        f'<div class="duck-card-art">{svg}</div><div class="duck-card-body">'
-        '<div class="duck-card-kicker">India</div><div class="duck-card-title">Coal bends, then climbs</div>'
-        f'<div class="duck-card-stat"{_count(stat)}>{html.escape(stat)}</div>'
-        '<div class="duck-card-note">of coal between midday and evening, Jan-Jun 2023</div>'
-        f'<div class="duck-card-meta">Evening climb, Jan-Jun 2025: {x["duck_depth_pct"]:.0f}% of average demand</div></div></a>'
-    )
     note = (
-        "Ridges share one scale: net load as a share of each grid's average demand, Jan-Jun 2026 "
-        "(ONS, EIA-930, Energy-Charts). India: Jan-Jun 2025, its latest measured half-year (NLDC SCADA via "
-        "Mendeley Data). Click a card to jump to its chapter."
+        "Each card shows its chapter's opening picture: an average day, midnight to midnight, Jan-Jun 2026 "
+        "(ONS, EIA-930, Energy-Charts). The faint area under the line is everything else; below the zero line, "
+        "sources take power in. Each picture has its own scale, so compare grids by their evening climb. India: "
+        "Jan-Jun 2023, its only half-year with output by source (NLDC SCADA via Mendeley Data). Click a card to "
+        "jump to its chapter."
     )
     display(
         HTML(

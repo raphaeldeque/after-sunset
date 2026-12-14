@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (December 2026)
+
+- Overview cards ("Four grids, four answers") show each chapter's opening picture, with the sources that meet the evening in colour and a one-line key, instead of the same twilight ridge for every grid. One function draws the picture for both the chapter and its card. Each card has its own scale; the note under the cards says so.
+- A late sunset's label stays inside a small picture.
+
 ## 0.3.1 (December 2026, first public version)
 
 - Publishing: GitHub Actions checks that the frozen page is current before it publishes (`site/stamp.py`), installs locked package versions (`uv.lock`, Python 3.12) and pins the Actions it uses. One of them named a version that does not exist, which would have stopped the first run. Dependabot proposes Action updates once a month.
