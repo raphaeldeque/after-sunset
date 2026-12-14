@@ -1,0 +1,47 @@
+{
+  "BR": {
+    "solar": 48.0,
+    "wind": 7.8,
+    "hydro": 24.0,
+    "nuclear": 4.9,
+    "coal": 927.5,
+    "gas": 637.9,
+    "oil": 700.0,
+    "bio_other": 230.0,
+    "other": 700.0,
+    "thermal_mixed": 570.1
+  },
+  "CA": {
+    "solar": 48.0,
+    "wind": 8.5,
+    "hydro": 24.0,
+    "nuclear": 5.4,
+    "coal": 949.7,
+    "gas": 537.3,
+    "oil": 700.1,
+    "bio_other": 230.0,
+    "other": 37.9
+  },
+  "DE": {
+    "solar": 48.0,
+    "wind": 12.6,
+    "hydro": 23.9,
+    "nuclear": 5.2,
+    "coal": 1025.2,
+    "gas": 458.7,
+    "oil": 699.9,
+    "bio_other": 230.0,
+    "other": 699.9
+  },
+  "IN": {
+    "solar": 47.5,
+    "wind": 16.1,
+    "hydro": 23.8,
+    "nuclear": 5.9,
+    "coal": 909.1,
+    "gas": 693.0,
+    "oil": 653.7,
+    "bio_other": 216.2,
+    "other": 653.7
+  }
+}

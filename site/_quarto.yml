@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - downloads/
+    - assets/
+  # One page: the story flows as you scroll. The chapters live in _story/ and are included.
+  render:
+    - index.qmd
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+
+website:
+  title: "After Sunset"
+  description: "How four power grids get through the evening when solar fades, from open hourly data."
+  open-graph: true
+  search: false
+  page-footer:
+    left: "Data: ONS, ANEEL, INPE, EIA, Energy-Charts, Ember. Code MIT; derived data CC BY 4.0 (ANEEL-derived ODbL)."
+    right: "Drafted with Claude Code, reviewed by the author. [How we know](#how-we-know) · [Code and data]({{< var repo >}})"
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    css: assets/fonts/fonts.css
+    toc: false
+    page-layout: article
+    title-block-style: none
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+    include-after-body:
+      text: |
+        <script src="assets/js/after-sunset.js"></script>

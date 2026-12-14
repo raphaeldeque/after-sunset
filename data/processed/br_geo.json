@@ -1,0 +1,365 @@
+{
+ "regions": {
+  "N": {
+   "name": "North",
+   "states": [
+    "AM",
+    "AP",
+    "MA",
+    "PA",
+    "RR",
+    "TO"
+   ],
+   "state_names": [
+    "Amapá",
+    "Amazonas",
+    "Maranhão",
+    "Pará",
+    "Roraima",
+    "Tocantins"
+   ],
+   "population": 21720369,
+   "population_share": 0.107,
+   "capacity_mw": {
+    "hydro": 22089.8,
+    "nuclear": 0.0,
+    "solar": 0.0,
+    "thermal": 5666.4,
+    "wind": 426.0
+   },
+   "centroid": [
+    -57.37,
+    -4.088
+   ],
+   "area_km2": 3776000.0,
+   "area_share": 0.4443
+  },
+  "NE": {
+   "name": "Northeast",
+   "states": [
+    "AL",
+    "BA",
+    "CE",
+    "PB",
+    "PE",
+    "PI",
+    "RN",
+    "SE"
+   ],
+   "state_names": [
+    "Alagoas",
+    "Bahia",
+    "Ceará",
+    "Paraíba",
+    "Pernambuco",
+    "Piauí",
+    "Rio Grande do Norte",
+    "Sergipe"
+   ],
+   "population": 47881816,
+   "population_share": 0.2358,
+   "capacity_mw": {
+    "hydro": 10830.8,
+    "nuclear": 0.0,
+    "solar": 11682.6,
+    "thermal": 6470.6,
+    "wind": 31638.1
+   },
+   "centroid": [
+    -40.788,
+    -9.572
+   ],
+   "area_km2": 1223000.0,
+   "area_share": 0.1439
+  },
+  "SE": {
+   "name": "Southeast and Centre-West",
+   "states": [
+    "AC",
+    "DF",
+    "ES",
+    "GO",
+    "MG",
+    "MS",
+    "MT",
+    "RJ",
+    "RO",
+    "SP"
+   ],
+   "state_names": [
+    "Acre",
+    "Distrito Federal",
+    "Espírito Santo",
+    "Goiás",
+    "Mato Grosso",
+    "Mato Grosso do Sul",
+    "Minas Gerais",
+    "Rio de Janeiro",
+    "Rondônia",
+    "São Paulo"
+   ],
+   "population": 103540865,
+   "population_share": 0.5099,
+   "capacity_mw": {
+    "hydro": 54252.3,
+    "nuclear": 1990.0,
+    "solar": 10767.0,
+    "thermal": 17417.1,
+    "wind": 261.0
+   },
+   "centroid": [
+    -52.973,
+    -16.071
+   ],
+   "area_km2": 2933000.0,
+   "area_share": 0.3451
+  },
+  "S": {
+   "name": "South",
+   "states": [
+    "PR",
+    "RS",
+    "SC"
+   ],
+   "state_names": [
+    "Paraná",
+    "Rio Grande do Sul",
+    "Santa Catarina"
+   ],
+   "population": 29937706,
+   "population_share": 0.1474,
+   "capacity_mw": {
+    "hydro": 15505.5,
+    "nuclear": 0.0,
+    "solar": 0.0,
+    "thermal": 3635.2,
+    "wind": 2264.5
+   },
+   "centroid": [
+    -52.271,
+    -27.577
+   ],
+   "area_km2": 567000.0,
+   "area_share": 0.0667
+  }
+ },
+ "state_region": {
+  "PA": "N",
+  "MA": "N",
+  "AM": "N",
+  "TO": "N",
+  "AP": "N",
+  "RR": "N",
+  "BA": "NE",
+  "SE": "NE",
+  "AL": "NE",
+  "PE": "NE",
+  "PB": "NE",
+  "RN": "NE",
+  "CE": "NE",
+  "PI": "NE",
+  "SP": "SE",
+  "MG": "SE",
+  "RJ": "SE",
+  "ES": "SE",
+  "GO": "SE",
+  "DF": "SE",
+  "MT": "SE",
+  "MS": "SE",
+  "RO": "SE",
+  "AC": "SE",
+  "PR": "S",
+  "SC": "S",
+  "RS": "S"
+ },
+ "official_pairing": {
+  "records": 8411,
+  "first": "2007-01-01",
+  "last": "2026-12-11",
+  "matches": true
+ },
+ "area_check": {
+  "2023-05": {
+   "regions": {
+    "N": {
+     "region_mean_mw": 7239.2,
+     "residual_mean_mw": -159.0,
+     "residual_max_abs_mw": 215.7,
+     "residual_max_pct": 2.98,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": false,
+     "outside": [
+      "RR"
+     ]
+    },
+    "NE": {
+     "region_mean_mw": 12029.5,
+     "residual_mean_mw": -6.2,
+     "residual_max_abs_mw": 9.3,
+     "residual_max_pct": 0.078,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    },
+    "SE": {
+     "region_mean_mw": 40373.9,
+     "residual_mean_mw": -0.0,
+     "residual_max_abs_mw": 16.5,
+     "residual_max_pct": 0.041,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    },
+    "S": {
+     "region_mean_mw": 12110.9,
+     "residual_mean_mw": 0.0,
+     "residual_max_abs_mw": 3.3,
+     "residual_max_pct": 0.027,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    }
+   },
+   "zero_load_areas": [
+    "TOCO"
+   ]
+  },
+  "2026-05": {
+   "regions": {
+    "N": {
+     "region_mean_mw": 8504.7,
+     "residual_mean_mw": 1.9,
+     "residual_max_abs_mw": 50.7,
+     "residual_max_pct": 0.596,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    },
+    "NE": {
+     "region_mean_mw": 13830.3,
+     "residual_mean_mw": -7.8,
+     "residual_max_abs_mw": 13.4,
+     "residual_max_pct": 0.097,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    },
+    "SE": {
+     "region_mean_mw": 44652.8,
+     "residual_mean_mw": -0.0,
+     "residual_max_abs_mw": 36.6,
+     "residual_max_pct": 0.082,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    },
+    "S": {
+     "region_mean_mw": 13399.0,
+     "residual_mean_mw": 0.0,
+     "residual_max_abs_mw": 5.8,
+     "residual_max_pct": 0.043,
+     "half_hours": 1487,
+     "missing_areas": [],
+     "ok": true,
+     "outside": []
+    }
+   },
+   "zero_load_areas": [
+    "TOCO"
+   ]
+  }
+ },
+ "joined": {
+  "region": "N",
+  "area": "RR",
+  "month_checked": "2025-09",
+  "half_hour_end_utc": "2025-09-18T13:30:00+00:00",
+  "half_hour_end_local": "2025-09-18T10:30:00-03:00",
+  "date_local": "2025-09-18"
+ },
+ "tocantins_plants": [
+  {
+   "name": "LAJEADO",
+   "region": "SE",
+   "kind": "hydro",
+   "mw": 902.5
+  },
+  {
+   "name": "PEIXE ANGICAL",
+   "region": "SE",
+   "kind": "hydro",
+   "mw": 498.8
+  },
+  {
+   "name": "SÃO SALVADOR",
+   "region": "SE",
+   "kind": "hydro",
+   "mw": 243.2
+  }
+ ],
+ "population_brazil": 203080756,
+ "plants": {
+  "without_coordinates": {
+   "plants": 383,
+   "mw": 407.3
+  },
+  "plants": {
+   "solar": 16964,
+   "hydro": 1351,
+   "wind": 1163
+  },
+  "mw": {
+   "hydro": 110274.3,
+   "solar": 23555.3,
+   "wind": 35595.6
+  },
+  "dropped_outside_brazil": 0,
+  "dropped_mw": 0.0,
+  "min_square_mw": 5.0,
+  "small_squares": {
+   "hydro": {
+    "squares": 461,
+    "small_squares": 145,
+    "small_only_under_10kw": 3,
+    "small_mw": 234.3,
+    "small_share": 0.0021
+   },
+   "solar": {
+    "squares": 351,
+    "small_squares": 264,
+    "small_only_under_10kw": 84,
+    "small_mw": 200.7,
+    "small_share": 0.0085
+   },
+   "wind": {
+    "squares": 99,
+    "small_squares": 12,
+    "small_only_under_10kw": 3,
+    "small_mw": 22.1,
+    "small_share": 0.0006
+   }
+  },
+  "solar_under_10kw": {
+   "plants": 15996,
+   "top_state": "PA",
+   "top_state_plants": 13100,
+   "top_state_name": "Pará"
+  },
+  "cell_deg": 0.5
+ },
+ "sources": {
+  "regions": "ONS, Interrupção de Carga (CC BY 4.0): state and region on every record",
+  "areas": "ONS, Carga de Energia Verificada (CC BY 4.0), months 2023-05, 2026-05, 2025-09 (RR joins N)",
+  "population": "IBGE, Censo Demográfico 2022, aggregate 4709, variable 93",
+  "capacity": "ONS, Capacidade Instalada de Geração (CC BY 4.0), units in commercial operation",
+  "plants": "ANEEL SIGA (ODbL), plants in operation",
+  "outlines": "Natural Earth 1:50m admin-1 and populated places (public domain)"
+ }
+}

@@ -1,0 +1,344 @@
+{
+  "case_days": {
+    "clear": {
+      "date": "2026-11-03",
+      "csi": 0.9,
+      "csi_utility": 0.927,
+      "csi_rooftop": 0.888,
+      "frames": {
+        "1900": "GOES19_L2_ABI_202611031900",
+        "1930": "GOES19_L2_ABI_202611031940",
+        "2000": "GOES19_L2_ABI_202611032000",
+        "2030": "GOES19_L2_ABI_202611032030",
+        "2100": "GOES19_L2_ABI_202611032100",
+        "2130": "GOES19_L2_ABI_202611032130",
+        "2200": "GOES19_L2_ABI_202611032200"
+      }
+    },
+    "cloudy": {
+      "date": "2026-11-16",
+      "csi": 0.599,
+      "csi_utility": 0.514,
+      "csi_rooftop": 0.633,
+      "frames": {
+        "1900": "GOES19_L2_ABI_202611161900",
+        "1930": "GOES19_L2_ABI_202611161930",
+        "2000": "GOES19_L2_ABI_202611162000",
+        "2030": "GOES19_L2_ABI_202611162030",
+        "2100": "GOES19_L2_ABI_202611162100",
+        "2130": "GOES19_L2_ABI_202611162130",
+        "2200": "GOES19_L2_ABI_202611162200"
+      }
+    },
+    "month": "2026-11",
+    "agreed_gap": 0.255,
+    "rule": "Weekdays from May 2025, holidays excluded. A day counts as clear only if both solar fleets were sunny (we take the lower of their two clear-sky indices) and as cloudy only if both were cloudy (the higher of the two). In each month we take the clearest and the cloudiest such day with complete imagery; the month with the widest gap between them wins."
+  },
+  "cloud_albedo": [
+    0.3,
+    0.4,
+    0.5
+  ],
+  "frames": {
+    "clear": [
+      {
+        "utc": "1900",
+        "target_utc": "1900",
+        "brt": "16:00",
+        "file": "2026-11-03_1900.webp",
+        "night_share": 0.00016276041666666666,
+        "cloud": {
+          "utility": {
+            "sunlit": 1.0,
+            "cloud_0.3": 0.203,
+            "cloud_0.4": 0.126,
+            "cloud_0.5": 0.121
+          },
+          "rooftop": {
+            "sunlit": 1.0,
+            "cloud_0.3": 0.216,
+            "cloud_0.4": 0.16,
+            "cloud_0.5": 0.119
+          }
+        }
+      },
+      {
+        "utc": "1940",
+        "target_utc": "1930",
+        "brt": "16:40",
+        "file": "2026-11-03_1930.webp",
+        "night_share": 0.02036892361111111,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.602,
+            "cloud_0.3": 0.293,
+            "cloud_0.4": 0.14,
+            "cloud_0.5": 0.068
+          },
+          "rooftop": {
+            "sunlit": 0.82,
+            "cloud_0.3": 0.244,
+            "cloud_0.4": 0.163,
+            "cloud_0.5": 0.107
+          }
+        }
+      },
+      {
+        "utc": "2000",
+        "target_utc": "2000",
+        "brt": "17:00",
+        "file": "2026-11-03_2000.webp",
+        "night_share": 0.11691840277777778,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.23,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.643,
+            "cloud_0.3": 0.222,
+            "cloud_0.4": 0.155,
+            "cloud_0.5": 0.1
+          }
+        }
+      },
+      {
+        "utc": "2030",
+        "target_utc": "2030",
+        "brt": "17:30",
+        "file": "2026-11-03_2030.webp",
+        "night_share": 0.35837239583333336,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.008,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.281,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2100",
+        "target_utc": "2100",
+        "brt": "18:00",
+        "file": "2026-11-03_2100.webp",
+        "night_share": 0.5875954861111111,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.01,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2130",
+        "target_utc": "2130",
+        "brt": "18:30",
+        "file": "2026-11-03_2130.webp",
+        "night_share": 0.82015625,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2200",
+        "target_utc": "2200",
+        "brt": "19:00",
+        "file": "2026-11-03_2200.webp",
+        "night_share": 0.9693337673611111,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      }
+    ],
+    "clear_animation": "2026-11-03_sunset.webp",
+    "cloudy": [
+      {
+        "utc": "1900",
+        "target_utc": "1900",
+        "brt": "16:00",
+        "file": "2026-11-16_1900.webp",
+        "night_share": 0.0005143229166666666,
+        "cloud": {
+          "utility": {
+            "sunlit": 1.0,
+            "cloud_0.3": 0.721,
+            "cloud_0.4": 0.589,
+            "cloud_0.5": 0.436
+          },
+          "rooftop": {
+            "sunlit": 1.0,
+            "cloud_0.3": 0.54,
+            "cloud_0.4": 0.454,
+            "cloud_0.5": 0.35
+          }
+        }
+      },
+      {
+        "utc": "1930",
+        "target_utc": "1930",
+        "brt": "16:30",
+        "file": "2026-11-16_1930.webp",
+        "night_share": 0.006443142361111111,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.72,
+            "cloud_0.3": 0.685,
+            "cloud_0.4": 0.522,
+            "cloud_0.5": 0.402
+          },
+          "rooftop": {
+            "sunlit": 0.893,
+            "cloud_0.3": 0.522,
+            "cloud_0.4": 0.445,
+            "cloud_0.5": 0.35
+          }
+        }
+      },
+      {
+        "utc": "2000",
+        "target_utc": "2000",
+        "brt": "17:00",
+        "file": "2026-11-16_2000.webp",
+        "night_share": 0.07403862847222223,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.304,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.7,
+            "cloud_0.3": 0.401,
+            "cloud_0.4": 0.317,
+            "cloud_0.5": 0.225
+          }
+        }
+      },
+      {
+        "utc": "2030",
+        "target_utc": "2030",
+        "brt": "17:30",
+        "file": "2026-11-16_2030.webp",
+        "night_share": 0.27742838541666665,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.058,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.358,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2100",
+        "target_utc": "2100",
+        "brt": "18:00",
+        "file": "2026-11-16_2100.webp",
+        "night_share": 0.5792165798611111,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.001,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.017,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2130",
+        "target_utc": "2130",
+        "brt": "18:30",
+        "file": "2026-11-16_2130.webp",
+        "night_share": 0.8147287326388889,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      },
+      {
+        "utc": "2200",
+        "target_utc": "2200",
+        "brt": "19:00",
+        "file": "2026-11-16_2200.webp",
+        "night_share": 0.9457855902777778,
+        "cloud": {
+          "utility": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          },
+          "rooftop": {
+            "sunlit": 0.0,
+            "cloud_0.3": null,
+            "cloud_0.4": null,
+            "cloud_0.5": null
+          }
+        }
+      }
+    ],
+    "cloudy_animation": "2026-11-16_sunset.webp"
+  }
+}

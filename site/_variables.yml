@@ -1,0 +1,3 @@
+# Links used in the page. scripts/publish.sh fills in the GitHub account that publishes the site;
+# CI refuses to deploy while OWNER is still here.
+repo: "https://github.com/OWNER/after-sunset"

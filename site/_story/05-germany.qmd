@@ -1,0 +1,72 @@
+```{python}
+#| column: screen
+art.panel_day(
+    "DE",
+    anchor="germany",
+    nav="Germany",
+    kicker="Chapter 4",
+    title="Germany: neighbours, pumped storage and coal",
+    sub="Half of midday demand comes from the sun. The evening leans on the rest of Europe.",
+)
+```
+
+::: {.lead}
+At noon in the first half of 2026, solar met `{python} N["de_noon_solar"]`% of Germany's public electricity demand, measured as total solar over total demand in that hour. Averaging each day's share gives `{python} N["de_noon_solar_daily"]`%. Ember reported 55%. By 9pm solar is gone, and imports, pumped storage, coal and gas fill most of the gap.
+:::
+
+### An average day
+
+```{python}
+ch.typical_day("DE", "h1_2026")
+```
+
+Wind (aqua) supplies a large share around the clock. Around noon, solar (yellow) pushes coal and gas down and Germany exports power: the green columns dip below zero. Pumped-storage plants (pink) pump water uphill at midday and release it in the evening.
+
+### Who meets the evening climb
+
+```{python}
+ch.ramp_split("DE", "h1_2026")
+```
+
+From the midday low to the evening peak, solar falls by `{python} N["de_2026_split_solar"].lstrip("-")` GW, while demand rises only `{python} N["de_2026_split_demand"].lstrip("+")` GW. The largest change is in trade with neighbours: net imports swing by `{python} N["de_2026_split_imports_net"].lstrip("+")` GW, from exports at noon to imports in the evening. Pumped storage adds `{python} N["de_2026_split_pumped_storage"].lstrip("+")` GW, coal `{python} N["de_2026_split_coal"].lstrip("+")` GW and gas `{python} N["de_2026_split_gas"].lstrip("+")` GW.
+
+From 7pm to 9pm the mix is wind `{python} N["de_2026_eve_wind"]`%, coal `{python} N["de_2026_eve_coal"]`%, gas `{python} N["de_2026_eve_gas"]`%, biomass and other `{python} N["de_2026_eve_bio_other_all"]`%, net imports `{python} N["de_2026_eve_imports_net"]`% and pumped storage `{python} N["de_2026_eve_pumped_storage"]`%.
+
+### A deeper duck
+
+```{python}
+ch.net_load_then_now("DE")
+```
+
+::: {.callout-how}
+**How we know.** Data come from energy-charts.info (Fraunhofer ISE, CC BY 4.0), public net generation, every 15 minutes, averaged to hours. They match the regulator's SMARD platform almost exactly (correlation above 0.999 for solar, wind and demand over 4,535 hours). Public demand exceeds public generation plus net imports by about 5% on average, so shares depend on the denominator. Energy-Charts publishes no battery series, so Germany's batteries are invisible here. Details: [data issue 11](#data-issues).
+:::
+
+### Why it works this way
+
+:::: {.policy}
+**Who decides.** The federal government and the Bundestag write energy law. The Federal Network Agency (BNetzA) regulates the grid and runs tenders. Germany trades power across the EU's single electricity market, so its neighbours' choices matter too.
+
+**Key decisions**
+
+::: {.timeline}
+- **2020.** The coal exit law ends coal power by the end of 2038 at the latest. Reviews in 2026, 2029 and 2032 must check whether the end can move to 2035 ([KVBG](https://www.gesetze-im-internet.de/kvbg/), § 2 and § 56).
+- **April 2023.** The last three nuclear plants, Emsland, Isar 2 and Neckarwestheim 2, shut down on 15 April ([BMUV](https://www.bundesumweltministerium.de/themen/atomenergie-strahlenschutz/nukleare-sicherheit/aufsicht-ueber-atomkraftwerke/atomkraftwerke-in-deutschland)).
+- **February 2025.** The "solar peak" law: new solar systems above 2 kW earn no feed-in payment while the spot price is negative. Part of the lost time is added at the end of the payment period ([EEG § 51](https://www.gesetze-im-internet.de/eeg_2014/__51.html) and [§ 51a](https://www.gesetze-im-internet.de/eeg_2014/__51a.html); [pv magazine](https://www.pv-magazine.com/2025/02/17/germany-introduces-new-rules-for-solar-remuneration-during-negative-prices)).
+- **August 2026.** The government postpones the coal exit review, due on 15 August, to 2027. It wants to include the results of the new capacity tenders ([Clean Energy Wire](https://www.cleanenergywire.org/news/government-pushes-german-coal-exit-stocktake-2027)).
+- **November 2026.** The first tender for new long-term capacity awards about 5,160 MW of derated capacity in 11 bids, against 4,500 MW offered. The average award is €155,296 per MW per year ([BNetzA](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261103_StromVKG.html)). Trade press reports that all the winners are gas plants ([energiezukunft](https://www.energiezukunft.eu/wirtschaft/elf-zuschlaege-elf-gaskraftwerke-kein-einziger-speicher)).
+:::
+
+**Open questions**
+
+- Will neighbours keep exporting in the evening as they add solar of their own?
+- Should new firm capacity be gas, storage, or demand that can shift?
+
+**What our data adds.** On the average day in early 2026, trade with neighbours met `{python} N["de_2026_split_imports_net"].lstrip("+")` GW of the evening climb, pumped storage `{python} N["de_2026_split_pumped_storage"].lstrip("+")` GW, coal `{python} N["de_2026_split_coal"].lstrip("+")` GW and gas `{python} N["de_2026_split_gas"].lstrip("+")` GW. Coal's part must go by 2038 at the latest. The first capacity tender points to gas for some of it. Batteries may already be taking a share, but public hourly data cannot show it.
+::::
+
+### What this data cannot see
+
+- **Batteries.** Germany has a fast-growing fleet of home and grid batteries. No public hourly series shows their output.
+- **Self-consumption.** Rooftop solar used on site never appears in public demand.
+- **The neighbours' mix.** Imports at 8pm may come from French nuclear, Nordic hydro or Polish coal. This data shows only the flow.

@@ -1,0 +1,491 @@
+kind,lat,lon,mw,n,top,top_mw
+hydro,-3.127,-51.775,11233.1,1,Belo Monte,11233.1
+hydro,-3.832,-49.643,8535.0,1,Tucuruí,8535.0
+hydro,-25.408,-54.587,7000.0,1,Itaipu (Parte Brasileira),7000.0
+hydro,-9.337,-38.233,5759.2,6,Paulo Afonso IV,2462.4
+hydro,-9.268,-64.646,3750.0,1,Jirau,3750.0
+hydro,-8.797,-63.952,3568.0,1,Santo Antônio,3568.0
+hydro,-20.383,-51.367,3444.0,1,Ilha Solteira,3444.0
+hydro,-9.62,-37.793,3162.0,1,Xingó,3162.0
+hydro,-25.541,-53.265,2380.7,4,Governador José Richa (Salto Caxias),1240.0
+hydro,-18.424,-49.118,2082.0,1,Itumbiara,2082.0
+hydro,-20.156,-47.261,1950.6,4,Estreito (Luiz Carlos Barreto de Carvalho),1050.0
+hydro,-9.352,-56.778,1819.8,1,Teles Pires,1819.8
+hydro,-19.018,-50.499,1710.0,1,São Simão,1710.0
+hydro,-26.012,-51.67,1707.3,4,Governador Bento Munhoz da Rocha Netto (Foz do Areia),1676.0
+hydro,-27.681,-51.274,1657.0,12,Campos Novos,880.0
+hydro,-20.776,-51.627,1551.2,1,Jupiá (Eng° Souza Dias),1551.2
+hydro,-22.476,-52.959,1540.0,1,Porto Primavera (Eng° Sérgio Motta),1540.0
+hydro,-27.269,-52.383,1508.8,8,Itá,1450.0
+hydro,-25.634,-52.621,1457.4,5,Salto Santiago,1420.0
+hydro,-20.303,-49.198,1440.0,1,Marimbondo,1440.0
+hydro,-25.785,-52.104,1406.0,6,Governador Ney Aminthas de Barros Braga (Segredo),1260.0
+hydro,-18.391,-47.938,1404.6,2,Theodomiro Carneiro Santiago ( Antiga Emborcação),1192.0
+hydro,-19.863,-50.346,1396.2,1,Água Vermelha (Antiga José Ermírio de Moraes),1396.2
+hydro,-13.834,-48.305,1275.0,1,Serra da Mesa,1275.0
+hydro,-20.669,-46.318,1216.0,1,Furnas,1216.0
+hydro,-27.528,-51.788,1158.0,4,Machadinho,1140.0
+hydro,-6.589,-47.466,1087.0,1,Estreito,1087.0
+hydro,-9.43,-40.827,1050.3,1,Sobradinho,1050.3
+hydro,-29.207,-53.233,995.0,7,Itaúba,500.4
+hydro,-9.758,-48.372,904.3,2,Luís Eduardo Magalhães (Lajeado),902.5
+hydro,-23.86,-46.457,904.0,2,Henry Borden,889.0
+hydro,-18.812,-48.177,890.1,6,Miranda,408.0
+hydro,-27.141,-53.044,856.4,3,Foz do Chapecó,855.0
+hydro,-20.669,-51.3,807.5,1,Três Irmãos,807.5
+hydro,-9.19,-57.052,700.0,1,São Manoel,700.0
+hydro,-18.512,-49.474,682.8,4,Cachoeira Dourada,658.0
+hydro,-22.685,-43.859,654.7,6,Nilo Peçanha,380.0
+hydro,-22.655,-51.357,643.0,1,Capivara (Escola de Engenharia Mackenzie),643.0
+hydro,0.861,-51.246,549.0,3,Ferreira Gomes,252.0
+hydro,-22.547,-52.001,535.0,2,Taquaruçu (Escola Politécnica),525.0
+hydro,-19.145,-47.691,534.5,4,Nova Ponte,510.0
+hydro,-21.893,-42.716,521.9,4,Simplício,333.7
+hydro,-12.235,-48.386,498.8,1,Peixe Angical,498.8
+hydro,-15.966,-39.593,462.0,1,Itapebi,462.0
+hydro,-23.122,-49.743,458.0,2,Chavantes,414.0
+hydro,-13.402,-48.143,450.0,1,Cana Brava,450.0
+hydro,-11.266,-55.45,402.2,2,Sinop,401.9
+hydro,-16.738,-42.575,399.0,1,Irapé,399.0
+hydro,-18.215,-45.259,396.0,1,Três Marias,396.0
+hydro,-0.65,-52.517,393.0,1,Santo Antônio do Jari,393.0
+hydro,-20.033,-48.222,380.0,1,Volta Grande,380.0
+hydro,-24.062,-50.707,379.5,2,Governador Jayme Canet Junior (Antiga MAUÁ),363.1
+hydro,-17.988,-48.532,375.0,1,Corumbá I,375.0
+hydro,-15.192,-58.803,355.9,7,Jauru,121.5
+hydro,-22.6,-52.869,354.0,1,Rosana,354.0
+hydro,-25.503,-53.672,350.2,1,Baixo Iguaçu,350.2
+hydro,-21.119,-50.201,347.4,1,Nova Avanhandava (Rui Barbosa),347.4
+hydro,-19.457,-41.098,330.0,1,Aimorés,330.0
+hydro,-20.124,-48.572,320.0,1,Porto Colômbia,320.0
+hydro,-10.985,-55.766,300.0,1,Colíder,300.0
+hydro,-10.163,-59.463,294.6,4,Dardanelos,261.0
+hydro,-25.132,-48.855,288.8,4,Governador Pedro Viriato Parigot de Souza (Capivari/Cachoeira),260.0
+hydro,-22.535,-44.625,276.0,3,Funil,216.0
+hydro,-19.122,-42.753,271.7,6,Porto Estrela,112.2
+hydro,-18.713,-51.11,271.0,3,Salto,116.0
+hydro,-21.296,-49.783,264.0,1,Promissão (Mário Lopes Leão),264.0
+hydro,-21.625,-46.781,252.4,11,Euclides da Cunha,108.8
+hydro,-1.916,-59.473,249.8,1,Balbina,249.8
+hydro,-12.808,-48.238,243.2,1,São Salvador,243.2
+hydro,-6.753,-43.563,237.3,1,Boa Esperança (Antiga Castelo Branco),237.3
+hydro,-29.047,-51.589,230.7,3,Monte Claro,130.0
+hydro,-27.554,-52.743,229.7,3,Passo Fundo,226.0
+hydro,-19.679,-42.914,228.0,3,Guilman Amorim,140.0
+hydro,-27.131,-49.532,217.7,8,Salto Pilão,191.9
+hydro,-8.751,-63.454,216.8,1,Samuel,216.8
+hydro,-27.634,-50.952,212.5,3,Garibaldi,191.9
+hydro,-14.871,-55.785,210.1,2,Manso,210.0
+hydro,-19.989,-47.756,210.0,1,Igarapava,210.0
+hydro,-27.465,-50.738,208.3,12,São Roque,141.9
+hydro,-23.187,-49.306,202.5,3,Jurumirim (Armando Avellanal Laydner),101.0
+hydro,-19.501,-40.918,198.7,3,Mascarenhas,198.0
+hydro,-17.608,-54.829,180.6,2,Ponte de Pedra,176.1
+hydro,-21.143,-45.036,180.1,2,Funil,180.0
+hydro,-24.05,-47.396,177.2,4,Alecrim,72.0
+hydro,-26.666,-52.575,174.1,9,Quebra Queixo,120.0
+hydro,-25.618,-51.92,173.7,9,Santa Clara,120.2
+hydro,-13.342,-59.082,167.2,7,Juruena,50.0
+hydro,-19.132,-50.708,161.6,3,Salto do Rio Verdinho,93.0
+hydro,-12.584,-38.998,160.0,1,Pedra do Cavalo,160.0
+hydro,-17.092,-54.831,158.5,4,Itiquira (Casas de Forças  I e  II),157.4
+hydro,-16.204,-47.251,155.0,3,Queimado,105.0
+hydro,-28.84,-50.715,152.1,7,Passo do Meio,30.0
+hydro,-22.527,-48.541,145.0,4,Barra Bonita,140.8
+hydro,-20.209,-42.851,144.5,4,Risoleta Neves (Antiga Candonga),140.0
+hydro,-22.153,-48.752,143.1,1,Bariri (Álvaro de Souza Lima),143.1
+hydro,-23.396,-45.707,143.1,2,Paraibuna,87.0
+hydro,-28.746,-51.37,142.1,12,Jararaca,28.0
+hydro,-19.022,-42.125,140.0,1,Baguari,140.0
+hydro,-11.771,-46.744,137.8,11,Porto Franco,30.0
+hydro,-29.01,-51.376,136.0,6,Castro Alves,130.0
+hydro,-26.761,-52.33,132.9,31,Ludesa,30.0
+hydro,-21.759,-48.989,131.9,2,Ibitinga,131.5
+hydro,-28.821,-51.82,130.0,11,Boa Fé,24.0
+hydro,-16.323,-48.187,129.2,1,Corumbá IV,129.2
+hydro,-16.772,-47.917,126.2,3,Corumbá III,96.4
+hydro,-19.271,-52.742,117.5,5,Buriti,30.0
+hydro,-20.151,-40.618,115.2,5,Suíça,35.3
+hydro,-22.09,-43.195,110.3,9,Santa Fé I,30.0
+hydro,-20.861,-41.668,110.1,5,Rosal,55.0
+hydro,-27.303,-52.742,105.3,14,Monjolinho (Antiga Alzir dos Santos Antunes),74.0
+hydro,-26.745,-49.368,102.5,13,Palmeiras,24.6
+hydro,-10.341,-56.983,102.0,3,Salto Apiacás,45.0
+hydro,-21.377,-42.918,100.1,8,Nova Maurício,29.2
+hydro,-21.308,-44.621,98.0,2,Itutinga,52.0
+hydro,-24.904,-51.412,93.2,7,Confluência,27.4
+hydro,-23.718,-47.333,90.2,6,Itupararanga,55.0
+hydro,-14.756,-58.074,87.8,4,Juba I,42.0
+hydro,-21.239,-42.372,85.7,8,Barra do Braúna,39.0
+hydro,-18.879,-44.776,83.7,1,Retiro Baixo,83.7
+hydro,-22.941,-50.517,82.5,1,Canoas I,82.5
+hydro,-27.337,-51.687,78.2,13,Pira,24.0
+hydro,-21.942,-43.348,78.1,5,Sobragi,60.0
+hydro,-28.141,-55.052,77.8,2,Passo São João,77.0
+hydro,-16.178,-55.105,77.4,9,Sete Quedas Alta,22.0
+hydro,-16.411,-51.419,76.0,3,Mosquitão,30.0
+hydro,-22.904,-49.998,73.8,1,Salto Grande (Lucas Nogueira Garcez),73.8
+hydro,-11.996,-60.697,73.5,1,Rondon II,73.5
+hydro,-22.937,-50.252,73.3,2,Canoas II,72.0
+hydro,-26.154,-52.29,70.0,10,Tito,30.0
+hydro,-13.361,-57.613,69.1,3,Garganta da Jararaca,29.3
+hydro,-29.295,-50.704,67.3,6,Canastra,44.8
+hydro,-20.598,-41.329,64.5,4,São Simão,27.0
+hydro,-18.703,-51.833,62.0,2,Espora,32.0
+hydro,-24.119,-47.656,61.7,3,Salto do Iporanga,36.9
+hydro,-14.793,-57.921,61.2,3,Pampeana,28.0
+hydro,-29.402,-54.033,60.5,4,Quebra Dentes,22.4
+hydro,-17.691,-50.464,60.0,2,Verde 8,30.0
+hydro,-17.896,-40.202,60.0,1,Santa Clara,60.0
+hydro,-22.131,-42.241,59.2,5,Santa Rosa II,30.0
+hydro,-19.771,-41.794,58.9,6,Pipoca,20.0
+hydro,-26.694,-51.841,55.3,8,Victor Baptista Adami (Antiga Passos Maia),25.0
+hydro,-12.779,-56.025,54.6,3,Canoa Quebrada,28.0
+hydro,-17.347,-47.487,53.5,2,Batalha (Antiga Paulista),52.5
+hydro,-21.883,-43.556,52.4,3,Picada,50.0
+hydro,-28.174,-54.814,52.1,3,São José,51.0
+hydro,-25.377,-52.249,51.8,7,Cavernoso II,19.0
+hydro,-13.406,-46.367,51.1,3,São Domingos II,24.7
+hydro,-16.689,-54.742,51.0,2,Rondonópolis,26.6
+hydro,-27.586,-53.751,49.3,7,Marco Baldo,16.8
+hydro,-18.785,-52.28,48.8,3,Retiro Velho,18.0
+hydro,-17.952,-51.744,48.6,4,Jataí,30.0
+hydro,-24.584,-50.335,48.4,3,Tibagi Montante,36.0
+hydro,-23.291,-47.175,48.4,3,Porto Góes,24.8
+hydro,-9.661,-54.927,48.4,4,Braço Norte III,14.2
+hydro,-20.06,-53.18,48.0,1,São Domingos,48.0
+hydro,-18.107,-48.244,48.0,2,Goiandira,27.0
+hydro,-19.916,-53.329,47.0,2,Verde 4A,28.0
+hydro,-19.536,-52.513,46.0,2,Bandeirante,28.0
+hydro,-13.203,-58.897,45.8,4,Ilha Comprida,20.2
+hydro,-26.728,-53.362,44.2,6,Flor do Sertão,16.5
+hydro,-12.865,-58.922,43.0,2,Telegráfica,30.0
+hydro,-2.818,-54.3,42.8,1,Curuá-Una,42.8
+hydro,-27.137,-51.332,42.3,14,Salto Góes,20.0
+hydro,-28.111,-49.147,42.0,15,Barra do Rio Chapéu,15.2
+hydro,-17.074,-40.088,41.8,3,Colino 2,16.0
+hydro,-25.154,-50.949,41.2,3,Dois Saltos,30.0
+hydro,-12.435,-45.19,40.9,5,Sítio Grande,25.0
+hydro,-21.683,-47.087,40.7,3,Limoeiro (Armando Salles de Oliveira),32.0
+hydro,-8.749,-54.958,40.0,2,Salto Curuá,30.0
+hydro,-20.466,-47.868,39.5,3,Anhanguera,22.7
+hydro,-20.15,-42.373,39.3,5,João Camilo Penna (Antiga Cachoeira do Emboque),21.6
+hydro,-11.939,-62.145,39.0,7,Cachoeira Cachimbo Alto,12.0
+hydro,-18.806,-53.153,38.5,3,Fundãozinho,22.0
+hydro,-28.374,-54.119,38.4,5,Linha Onze Oeste,23.6
+hydro,-14.344,-46.236,38.0,3,Riachão (Antiga Santa Edwiges I),13.4
+hydro,-25.715,-48.973,36.0,1,Guaricana,36.0
+hydro,-20.454,-43.328,35.8,7,Fumaça,10.0
+hydro,-20.592,-47.756,35.5,4,Palmeiras,16.5
+hydro,-10.125,-63.147,34.0,2,Santa Cruz de Monte Negro,17.0
+hydro,-28.312,-53.859,33.7,7,José Barasuol (Antiga Linha 3 Leste),14.3
+hydro,-22.289,-46.766,33.6,4,Eloy Chaves,19.0
+hydro,-26.322,-49.142,33.5,8,Bracinho,15.0
+hydro,-21.796,-46.138,33.4,6,Poço Fundo,30.0
+hydro,-13.782,-56.713,33.0,2,Rio Claro (Antiga Perdidos),28.0
+hydro,-27.384,-49.084,32.9,8,São Sebastião,9.9
+hydro,-21.626,-45.461,32.7,3,Boa Vista II,29.9
+hydro,-19.251,-52.381,32.5,2,Indaiá Grande,20.0
+hydro,-18.88,-42.426,31.5,2,Barra da Paciência,23.0
+hydro,-22.698,-47.284,31.2,2,Americana,30.0
+hydro,-18.068,-51.168,30.0,1,Irara,30.0
+hydro,-18.363,-43.96,30.0,1,Serra das Agulhas,30.0
+hydro,-15.798,-47.784,30.0,1,Paranoá,30.0
+hydro,-14.229,-39.462,30.0,1,Funil,30.0
+hydro,-13.023,-58.187,30.0,1,Sacre II,30.0
+hydro,-12.53,-57.881,30.0,1,Bocaiúva,30.0
+hydro,-16.218,-54.944,30.0,1,São Lourenço (Antiga Zé Fernando),30.0
+hydro,-20.448,-41.447,29.5,3,Muniz Freire,25.0
+hydro,-20.675,-53.568,29.5,1,Assis Chateaubriand(Antiga Salto Mimoso),29.5
+hydro,-14.454,-59.509,29.5,2,Salto Corgão,27.0
+hydro,-19.852,-43.254,29.4,3,São Gonçalo (Antiga Santa Bárbara),11.0
+hydro,-16.535,-51.48,29.3,1,Tamboril,29.3
+hydro,-27.458,-48.969,29.3,2,Angelina (Antiga Portobello - Corredeira do Encano),26.3
+hydro,-21.462,-43.389,29.1,4,Piau,18.0
+hydro,-10.699,-47.794,29.1,1,Isamu Ikeda,29.1
+hydro,-13.852,-53.256,29.0,1,Paranatinga II,29.0
+hydro,-21.916,-42.13,29.0,5,São Sebastião do Alto,13.2
+hydro,-25.552,-49.854,28.2,2,Lucia Cherobim,28.0
+hydro,-23.193,-46.021,27.6,1,Jaguari,27.6
+hydro,-20.142,-44.773,27.3,7,Gafanhoto,14.0
+hydro,-19.437,-41.614,27.0,1,Henrique Nunes Coutinho (Antiga Cachoeirão),27.0
+hydro,-11.904,-61.235,25.7,1,Primavera,25.7
+hydro,-28.636,-52.64,25.6,7,Tio Hugo,10.1
+hydro,-12.153,-46.818,25.6,1,Lagoa Grande,25.6
+hydro,-24.123,-49.651,25.6,5,Pesqueiro,12.4
+hydro,-20.172,-43.819,25.5,11,Rio de Pedras,9.3
+hydro,-26.468,-50.878,25.2,5,Pardos,10.0
+hydro,-23.391,-46.995,25.0,1,Pirapora,25.0
+hydro,-0.866,-59.605,25.0,1,Pitinga,25.0
+hydro,-20.652,-42.866,24.8,4,Brecha,17.0
+hydro,-20.763,-42.137,24.8,6,Carangola,15.0
+hydro,-21.101,-41.726,24.5,2,Pirapetinga,20.0
+hydro,-27.571,-49.058,24.4,8,Garcia,8.9
+hydro,-27.078,-50.193,24.1,15,Rudolf,9.3
+hydro,-18.921,-42.6,24.0,3,Corrente Grande,14.0
+hydro,-17.538,-54.433,24.0,1,Santa Gabriela,24.0
+hydro,-28.096,-48.953,23.8,5,Capivari,18.1
+hydro,-24.093,-52.311,23.4,3,Salto Natal,15.1
+hydro,-15.976,-55.177,22.9,7,Sucupira,4.5
+hydro,-20.144,-41.873,22.7,7,Benjamim Mário Baptista (Antiga Nova Sinceridade),9.0
+hydro,-20.615,-40.818,22.5,2,São Joaquim,21.0
+hydro,-17.268,-50.839,21.6,1,Verde 02 Baixo,21.6
+hydro,-24.69,-51.542,21.3,7,Itaguaçu,14.0
+hydro,-17.931,-53.381,20.9,1,Lajari,20.9
+hydro,-13.868,-40.236,20.0,1,Pedra,20.0
+hydro,-18.6,-41.848,20.0,1,Paiol,20.0
+hydro,-9.937,-63.076,20.0,1,Jamari,20.0
+hydro,-8.75,-55.034,20.0,1,Salto Três de Maio,20.0
+hydro,-24.748,-52.468,19.8,1,Cantú 2,19.8
+hydro,-14.374,-57.71,19.6,2,Maracanã,10.5
+hydro,-17.595,-40.986,19.1,1,Mucuri,19.1
+hydro,-21.199,-41.376,19.0,1,Pedra do Garrafão,19.0
+hydro,-14.382,-56.821,18.8,2,Santana I,14.8
+hydro,-20.788,-46.722,18.4,4,Monte Alto,7.4
+hydro,-26.733,-53.657,18.3,6,Salto das Flores,6.7
+hydro,-26.064,-52.922,18.3,5,Bedim,6.0
+hydro,-25.82,-49.065,18.0,1,Chaminé,18.0
+hydro,-16.592,-51.806,18.0,1,Piranhas,18.0
+hydro,-15.739,-55.53,18.0,1,São Tadeu I,18.0
+hydro,-8.595,-35.323,18.0,4,Pedra Furada,6.5
+hydro,-24.744,-53.865,17.2,3,São Francisco,14.0
+hydro,-22.846,-46.884,16.9,4,Jaguari,11.8
+hydro,-22.387,-45.316,16.4,5,Ninho da Águia,10.0
+hydro,-22.196,-42.841,16.2,6,Poço Fundo,14.0
+hydro,-15.359,-55.45,15.9,2,Casca III,12.4
+hydro,-22.04,-43.77,14.4,3,Mello,10.7
+hydro,-13.604,-56.205,14.2,2,Nova Mutum,14.0
+hydro,-15.206,-59.013,14.0,1,Nova Guaporé,14.0
+hydro,-13.55,-59.033,13.4,3,Santa Lúcia II,7.6
+hydro,-29.065,-52.214,13.1,2,Rastro de Auto,7.0
+hydro,-12.74,-60.803,13.1,2,Cascata Chupinguaia,9.6
+hydro,-24.666,-53.124,13.0,3,Zeca Golin (Antiga Fazenda do Salto),9.8
+hydro,-19.41,-54.493,13.0,1,Ponte Alta,13.0
+hydro,-19.718,-42.223,13.0,6,Inhapim,6.0
+hydro,-16.481,-47.776,12.0,1,São Bartolomeu,12.0
+hydro,-14.688,-46.299,12.0,1,Mambaí II,12.0
+hydro,-25.437,-51.667,11.9,3,Três Capões Novo,10.0
+hydro,-22.79,-44.253,11.9,3,Braço,11.2
+hydro,-27.791,-54.313,11.6,4,Santo Antônio,4.5
+hydro,-11.928,-46.299,11.5,6,Sucuri,2.8
+hydro,-12.492,-60.472,11.1,1,Cachoeira,11.1
+hydro,-13.346,-39.103,11.0,1,Candengo,11.0
+hydro,-19.209,-43.654,10.6,2,Coronel Américo Teixeira,5.6
+hydro,-22.874,-49.215,10.5,1,Ponte Branca,10.5
+hydro,-19.965,-41.076,10.5,1,São Luiz,10.5
+hydro,-26.417,-53.3,10.5,9,Roncador,6.0
+hydro,-12.889,-60.225,10.3,5,Cabixi I,2.7
+hydro,-23.75,-50.908,10.0,1,Apucaraninha,10.0
+hydro,0.858,-59.295,10.0,1,Alto Jatapu,10.0
+hydro,-11.438,-46.847,9.9,2,Dianópolis,5.5
+hydro,-27.44,-53.559,9.8,2,Tambaú,8.8
+hydro,-29.365,-54.504,9.8,1,Furnas do Segredo,9.8
+hydro,-24.155,-49.434,9.6,4,Cachoeira Poço Preto I,4.0
+hydro,-26.786,-49.794,9.6,4,Salto I,4.5
+hydro,-28.233,-50.184,9.3,2,Boa Vista,5.6
+hydro,-22.138,-44.178,9.2,5,Areal,5.1
+hydro,-20.617,-44.594,9.2,3,Dorneles,4.8
+hydro,-21.86,-48.335,9.1,4,Gavião Peixoto,4.9
+hydro,-22.654,-45.404,9.1,5,Rede Elétrica Piquete - Itajubá - REPI,3.3
+hydro,-18.924,-52.634,8.4,3,Corrego Ger,4.2
+hydro,-15.381,-54.412,8.1,1,Primavera,8.1
+hydro,-13.339,-44.633,8.0,1,Presidente Goulart,8.0
+hydro,-14.866,-53.296,7.9,4,Salto Belo,4.0
+hydro,-24.077,-48.742,7.5,4,Santa Maria,3.0
+hydro,-20.377,-44.191,7.4,2,Caquende,4.0
+hydro,-22.199,-48.062,7.2,4,Santana,4.3
+hydro,-12.271,-61.188,7.0,1,Cesar Filho,7.0
+hydro,-22.603,-45.55,6.9,2,São Bernardo,6.8
+hydro,-23.86,-47.71,6.7,5,Batista,2.7
+hydro,-13.098,-54.818,6.7,1,ARS,6.7
+hydro,-28.727,-53.942,6.6,2,Igrejinha,4.8
+hydro,-25.42,-51.441,6.6,4,Parque I,4.7
+hydro,-21.358,-47.289,6.4,5,Itaipava,3.9
+hydro,-26.872,-51.164,6.2,9,Estreito,2.2
+hydro,-22.627,-46.298,6.0,5,Focus Geração Camanducaia Participações,1.6
+hydro,-23.18,-47.79,5.9,2,San Juan,4.9
+hydro,-26.947,-50.365,5.8,5,Frascal,2.2
+hydro,-27.556,-48.826,5.4,3,Pingo de Ouro,2.4
+hydro,-21.225,-43.908,5.4,3,Ilhéus,2.6
+hydro,-17.756,-44.473,5.3,1,Santa Helena,5.3
+hydro,-11.311,-59.223,5.3,1,Juína,5.3
+hydro,-26.296,-51.213,5.2,10,Salto do Jardim,1.2
+hydro,-19.855,-44.755,5.2,4,Pitangui,1.6
+hydro,-22.204,-44.798,5.2,5,Congonhal I,1.8
+hydro,-9.833,-55.016,5.2,1,Braço Norte,5.2
+hydro,-28.188,-53.203,5.1,4,Mata Cobra,2.9
+hydro,-20.84,-47.302,5.0,1,Esmeril,5.0
+solar,-15.755,-45.943,1647.0,35,Arinos 1,48.1
+solar,-15.356,-43.708,1429.8,38,AC XV,49.4
+solar,-5.579,-37.041,1239.3,30,Assu Sol 6,50.0
+solar,-15.864,-43.468,1208.2,27,Janaúba 1,50.0
+solar,-17.404,-44.878,1024.0,25,Hélio Valgas 7,50.0
+solar,-15.941,-43.52,901.2,19,Janaúba 5,50.0
+solar,-7.894,-38.748,862.5,20,Belmonte 1-1,50.0
+solar,-10.111,-45.282,790.4,18,São Gonçalo 2,50.0
+solar,-17.197,-46.614,749.7,17,Boa Sorte 4,44.1
+solar,-9.683,-40.678,692.4,22,Futura 1,31.5
+solar,-17.206,-47.168,606.6,17,Boa Sorte 1,44.1
+solar,-7.644,-45.2,523.2,10,Panorama 01,100.0
+solar,-7.378,-38.855,507.5,14,Mauriti 1,49.1
+solar,-17.57,-44.791,470.0,11,Hélio Valgas 1,50.0
+solar,-20.642,-51.319,458.1,12,Novo Oriente V,46.1
+solar,-12.051,-45.082,444.6,11,Sertão solar Barreiras XIX,50.0
+solar,-5.19,-37.071,434.1,7,Serra do Mel I,137.5
+solar,-12.32,-42.621,415.0,8,Sol do Sertão VIII,95.2
+solar,-5.184,-37.916,410.4,13,Apodi I,33.0
+solar,-19.77,-51.399,400.0,8,Seriemas 1,50.0
+solar,-3.822,-41.14,391.0,5,Fótons de São George 01 (Antiga Panorama 04),78.2
+solar,-3.723,-38.923,390.2,13,Lins 02,92.0
+solar,-6.884,-36.955,367.9,7,Luzia 2,58.9
+solar,-4.12,-41.468,360.0,12,Marangatu 4,30.0
+solar,-14.979,-48.881,350.0,7,Barro Alto I,50.0
+solar,-4.875,-37.742,288.3,6,Arapuá 1,50.0
+solar,-9.531,-40.48,279.2,9,Juazeiro V,47.3
+solar,-12.604,-44.099,275.8,10,Horizonte MP 1,29.4
+solar,-8.074,-39.34,240.0,8,Solar Salgueiro,30.0
+solar,-5.339,-38.811,230.0,8,Panatí 1,30.0
+solar,-6.942,-37.884,216.4,9,Angico I,27.2
+solar,-8.277,-42.18,216.0,7,ETESA 17 São João do Piauí I,32.2
+solar,-7.365,-40.568,215.6,8,Caldeirão Grande VII (Antiga São Moises),34.4
+solar,-13.315,-43.332,214.0,8,Bom Jesus da Lapa I,30.0
+solar,-5.418,-36.221,212.4,6,Monte Verde Solar V,42.5
+solar,-20.787,-51.522,205.0,5,Castilho 1,50.0
+solar,-10.951,-41.355,200.0,4,Fótons de Santa Larissa 01,50.0
+solar,-12.325,-42.323,195.0,6,Sol de Brotas 1,32.5
+solar,-8.195,-42.554,180.0,6,Nova Olinda 8,30.0
+solar,-8.325,-36.209,169.8,6,Sol do Agreste I,43.3
+solar,-19.876,-50.383,155.3,6,Água Vermelha VII,33.2
+solar,-21.891,-49.87,150.0,5,Guaimbé 1,30.0
+solar,-6.337,-38.858,144.4,3,Bom Jardim I,48.1
+solar,-11.223,-41.584,133.4,2,Solar Irecê,73.6
+solar,-11.166,-42.338,132.5,3,Fótons de São Claus 01,50.0
+solar,-4.862,-38.009,123.7,3,Lagoinha I,41.2
+solar,-11.145,-41.336,123.0,4,SDB Solar 1 (Antiga - P. Solar I),33.0
+solar,-6.867,-38.27,122.8,4,Rio do Peixe I,34.4
+solar,-5.799,-36.641,117.5,4,Dunamis I,29.4
+solar,-16.095,-45.608,105.0,4,Urucuia 2,30.0
+solar,-3.317,-39.385,101.5,2,Serra do Mato IV,54.1
+solar,-21.538,-53.835,100.0,2,Fótons de São Paulino 01,50.0
+solar,-16.303,-43.665,99.0,3,Francisco Sá 1,33.0
+solar,-20.195,-50.041,90.1,4,Pedranópolis 1,30.0
+solar,-19.766,-47.045,90.0,2,Araxá 1,45.0
+solar,-19.386,-43.82,90.0,2,Pedro Leopoldo 1,45.0
+solar,-4.966,-36.908,86.0,3,Floresta II,32.0
+solar,-16.727,-44.056,85.0,1,Advogado Eduardo Soares (Antiga Boa Esperança),85.0
+solar,-7.887,-37.957,84.9,5,São Pedro e Paulo I,27.5
+solar,-3.962,-38.396,81.0,4,Sol do Futuro I (Steelcons Sol do Futuro I),27.0
+solar,-21.459,-51.589,81.0,3,Dracena 1,27.0
+solar,-18.821,-46.682,65.1,2,Guimarania 1,32.6
+solar,-18.418,-47.06,60.0,2,Coromandel 2,30.0
+solar,-18.205,-45.272,60.0,6,Jusante 1,10.0
+solar,-7.463,-34.985,57.8,6,Maravilhas I,27.0
+solar,-8.015,-40.61,48.1,1,Sol do Piauí,48.1
+solar,-8.691,-41.69,44.1,1,Solar Lagoa do Barro I,44.1
+solar,-8.587,-37.614,42.9,9,Ibimirim 1,5.0
+solar,-10.99,-42.36,30.5,1,Assuruá,30.5
+solar,-8.409,-35.959,30.5,2,Fazenda Esmeralda,29.0
+solar,-9.381,-41.812,30.0,1,Sobrado 1,30.0
+solar,-8.55,-42.293,30.0,1,Sertão 1,30.0
+solar,-7.927,-42.613,30.0,1,Nova Olinda 13,30.0
+solar,-19.873,-50.89,23.0,1,Boa Hora 1,23.0
+solar,-15.339,-44.285,15.8,3,FCR III Itapuranga,9.1
+solar,-14.149,-42.727,14.3,1,Verde Vale III,14.3
+solar,-9.071,-38.147,10.0,2,Fontes Solar I,5.0
+solar,-29.176,-51.246,7.4,12,Caxiense,1.9
+solar,-20.76,-41.142,7.3,9,Cs3 Marmores,1.6
+solar,-29.764,-51.193,5.4,13,Ape Unidasul Fl 75,1.0
+solar,-9.455,-62.027,5.3,1,Machadinho,5.3
+solar,-10.212,-63.805,5.2,1,Buritis,5.2
+solar,-22.357,-54.798,5.2,2,Inpasa Dourados/ms,5.0
+solar,-28.45,-48.977,5.0,2,Nova Aurora,4.4
+solar,-12.017,-55.852,5.0,1,Sinop - Mato Grosso,5.0
+solar,-9.541,-48.538,5.0,1,Sol Maior 2,5.0
+solar,-6.004,-40.275,5.0,1,Tauá,5.0
+wind,-5.253,-35.849,2657.2,101,Cumaru I,42.0
+wind,-5.727,-36.203,2156.0,55,Cajuína B11 (Antiga Ventos de Santa Tereza 07),68.4
+wind,-5.275,-36.176,1898.5,50,Alegria II,100.6
+wind,-11.091,-41.292,1369.2,29,Ventos de São Januário 15,72.0
+wind,-8.795,-41.602,1335.0,34,Aura Queimada Nova 02,50.6
+wind,-7.721,-40.667,1276.2,38,Ventos de São Zacarias 01,45.6
+wind,-14.235,-42.606,1240.5,59,Brejinhos B,42.0
+wind,-11.22,-42.626,1166.9,37,Assuruá 5 IV,46.4
+wind,-5.163,-37.084,956.8,27,Ventos de Vila Mato Grosso I (Antiga Vila Alagoas III),58.9
+wind,-6.145,-36.292,878.0,18,Ventos de São Rafael 01,63.0
+wind,-6.878,-36.768,866.2,28,Serra do Seridó XI,46.4
+wind,-3.274,-39.316,768.0,31,Mundaú,30.0
+wind,-10.748,-41.371,765.3,21,Pedra Pintada I,49.5
+wind,-11.662,-41.356,726.9,23,Ventos de Santa Esperança 15,46.2
+wind,-6.738,-36.401,648.0,23,Serra da Palmeira XIII,42.0
+wind,-8.834,-36.749,641.2,23,Serra das Vacas A,45.0
+wind,-7.397,-40.67,625.7,22,Ventos de Santa Edwiges,29.7
+wind,-33.605,-53.329,582.8,28,Verace IV,30.0
+wind,-10.962,-42.551,567.0,16,Assuruá 5 II,46.4
+wind,-9.044,-41.742,566.5,12,Oitis 10,49.5
+wind,-13.826,-42.637,545.8,27,Aura Caetité 03,36.0
+wind,-5.781,-35.929,534.8,9,Ventos de Santa Martina 13,67.2
+wind,-12.727,-42.047,477.0,11,Ventos de Santa Luzia 13,54.0
+wind,-6.102,-36.608,451.8,15,Anemus Wind 3,54.6
+wind,-9.826,-41.067,446.4,14,Baraúnas IV (Antiga Massaroca II),41.6
+wind,-11.546,-42.577,427.5,13,Serra do Assuruá 9,40.5
+wind,-7.025,-36.846,426.8,12,Serra do Seridó IX,49.5
+wind,-2.668,-42.608,426.0,15,Delta 7 II,35.1
+wind,-8.694,-41.457,409.4,12,Ventos de Santa Angela 17,47.2
+wind,-10.651,-41.566,402.0,18,Aroeira 6,38.7
+wind,-10.339,-40.443,394.8,10,Ventos de São Januário 20,50.4
+wind,-10.435,-41.445,380.1,13,Campo Largo XII,54.6
+wind,-14.72,-42.585,379.0,12,Serra das Almas II,45.0
+wind,-8.025,-40.644,372.0,10,Ventos de Santo Antero,49.5
+wind,-11.43,-42.153,364.8,10,Serra da Mangabeira,79.8
+wind,-2.925,-39.897,361.2,14,Volta do Rio,42.0
+wind,-4.785,-37.287,342.6,10,Gravier,71.4
+wind,-5.081,-36.926,326.4,12,Filgueira I,39.0
+wind,-11.293,-38.802,322.4,8,Tucano VII,55.8
+wind,-29.94,-50.267,319.7,9,Parque Eólico de Osório,50.0
+wind,-30.248,-50.302,277.4,10,Elebrás Cidreira 1,70.0
+wind,-31.046,-55.886,268.8,3,Coxilha Negra 3,105.0
+wind,-4.442,-37.816,258.8,8,Canoa Quebrada,57.0
+wind,-10.201,-40.777,250.8,8,Ventos de São Januário 21,50.4
+wind,-3.891,-41.123,250.2,11,Ventos de Tianguá Norte,29.1
+wind,-3.054,-39.657,235.2,8,Icaraizinho,54.6
+wind,-12.067,-41.483,231.1,6,Ventos da Bahia XIII,49.5
+wind,-33.127,-52.889,207.0,12,Aura Mirim II,30.0
+wind,-5.256,-35.448,202.4,8,RN 15 - Rio do Fogo,49.3
+wind,-12.281,-42.362,180.3,5,Morro 1,45.6
+wind,-10.577,-40.631,180.0,6,Ventos de Campo Formoso I,30.0
+wind,-9.039,-38.099,178.9,5,Pau Ferro II,49.5
+wind,-32.327,-52.299,172.0,7,Vento Aragano I,29.7
+wind,-4.97,-36.941,169.4,7,Carcará I,30.0
+wind,-2.827,-41.735,165.8,7,Porto do Delta,30.8
+wind,-30.839,-55.705,163.2,7,Cerro Chato I (Antiga Coxilha Negra V),30.0
+wind,-9.772,-40.919,153.9,5,Baraúnas XV (Antiga Massaroca I),48.5
+wind,-11.521,-42.133,153.9,4,Ventos de Santa Eugenia 10,45.6
+wind,-10.465,-41.54,151.5,8,Campo Largo XX,37.8
+wind,-6.428,-35.772,148.5,3,Ventos de Santa Luzia 12,54.0
+wind,-5.545,-35.451,145.8,5,Riachão I,29.7
+wind,-26.597,-51.722,144.5,9,Aquibatã,30.0
+wind,-4.594,-37.677,137.9,8,Pitombeira,27.3
+wind,-14.13,-42.487,134.8,5,Caetité D,50.4
+wind,-2.905,-41.039,105.0,1,Praia Formosa,105.0
+wind,-10.168,-38.773,99.4,2,Canudos I,49.7
+wind,-28.452,-49.594,93.6,5,Púlpito,30.0
+wind,-9.282,-41.061,88.1,3,Casa Nova II,32.9
+wind,-3.533,-38.894,73.2,4,Taíba Águia,23.1
+wind,-3.439,-38.974,72.2,3,Dunas de Paracuru,42.0
+wind,-8.182,-36.744,72.0,2,Ouro Branco 1,36.0
+wind,-8.476,-41.448,63.0,2,Ventos de Santa Angela 05,31.5
+wind,-13.951,-41.556,60.0,2,Cristalândia I,30.0
+wind,-30.263,-50.778,59.8,3,Pontal 3 B,27.0
+wind,-11.981,-41.524,59.4,2,Ventos da Bahia III,30.8
+wind,-2.828,-40.152,56.8,2,Praia do Morgado,28.8
+wind,-4.15,-38.128,55.3,3,Parque Eólico de Beberibe,25.6
+wind,-6.565,-34.972,48.0,10,Presidente,4.8
+wind,-10.81,-36.929,34.5,1,Barra dos Coqueiros,34.5
+wind,-12.11,-41.507,33.0,1,Ventos da Bahia XIV,33.0
+wind,-14.01,-41.533,30.0,1,Cristalândia III,30.0
+wind,-21.566,-41.073,28.0,1,Gargaú,28.0
+wind,-7.487,-35.494,27.4,2,Quatro Ventos,22.5
+wind,-9.499,-40.879,18.0,1,Pedra do Reino III,18.0
+wind,-8.281,-35.596,14.8,3,Mandacaru,5.0
+wind,-6.494,-34.972,10.2,1,Millennium,10.2
+wind,-8.221,-35.279,7.0,2,Xavante,5.0

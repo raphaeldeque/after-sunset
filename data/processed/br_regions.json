@@ -1,0 +1,786 @@
+{
+  "windows": {
+    "h1_2023": {
+      "hour_low": 9,
+      "hour_peak": 19,
+      "climb_mw": 18872.8,
+      "regions": {
+        "N": {
+          "name": "North",
+          "share_of_climb": 0.0456,
+          "d_net_mw": 859.7,
+          "d_demand_mw": 680.1,
+          "d_wind_mw": 46.6,
+          "d_solar_mw": -226.2,
+          "d_hydro_mw": 3414.2,
+          "d_thermal_mw": 17.9,
+          "d_imports_mw": -2572.4,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 6039.6,
+          "net_peak_mw": 6899.3,
+          "exports_low_mw": 5858.5,
+          "exports_peak_mw": 8430.9,
+          "own_climb_mw": 1223.4,
+          "mean_demand_mw": 6751.2
+        },
+        "NE": {
+          "name": "Northeast",
+          "share_of_climb": 0.2482,
+          "d_net_mw": 4684.6,
+          "d_demand_mw": 1892.6,
+          "d_wind_mw": 627.7,
+          "d_solar_mw": -3419.7,
+          "d_hydro_mw": 2346.8,
+          "d_thermal_mw": 3.0,
+          "d_imports_mw": 2334.7,
+          "d_residual_mw": 0.0,
+          "net_low_mw": -1019.5,
+          "net_peak_mw": 3665.1,
+          "exports_low_mw": 4799.3,
+          "exports_peak_mw": 2464.6,
+          "own_climb_mw": 5732.1,
+          "mean_demand_mw": 11622.2
+        },
+        "SE": {
+          "name": "Southeast/Centre-West",
+          "share_of_climb": 0.5701,
+          "d_net_mw": 10759.0,
+          "d_demand_mw": 7515.1,
+          "d_wind_mw": 1.9,
+          "d_solar_mw": -3245.8,
+          "d_hydro_mw": 8032.4,
+          "d_thermal_mw": -19.5,
+          "d_imports_mw": 2746.1,
+          "d_residual_mw": 0.0,
+          "net_low_mw": 36435.0,
+          "net_peak_mw": 47194.0,
+          "exports_low_mw": -3795.2,
+          "exports_peak_mw": -6541.3,
+          "own_climb_mw": 10836.1,
+          "mean_demand_mw": 40570.9
+        },
+        "S": {
+          "name": "South",
+          "share_of_climb": 0.1362,
+          "d_net_mw": 2569.6,
+          "d_demand_mw": 2306.6,
+          "d_wind_mw": 193.5,
+          "d_solar_mw": -456.4,
+          "d_hydro_mw": 5286.5,
+          "d_thermal_mw": 6.3,
+          "d_imports_mw": -2723.2,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 11594.6,
+          "net_peak_mw": 14164.2,
+          "exports_low_mw": -5498.2,
+          "exports_peak_mw": -2775.0,
+          "own_climb_mw": 3598.7,
+          "mean_demand_mw": 12497.0
+        },
+        "SIN": {
+          "name": "Brazil (SIN)",
+          "share_of_climb": 1.0,
+          "d_net_mw": 18872.8,
+          "d_demand_mw": 12394.3,
+          "d_wind_mw": 869.6,
+          "d_solar_mw": -7348.1,
+          "d_hydro_mw": 19079.9,
+          "d_thermal_mw": 7.6,
+          "d_imports_mw": -214.8,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 53049.7,
+          "net_peak_mw": 71922.5,
+          "exports_low_mw": 1364.4,
+          "exports_peak_mw": 1579.1,
+          "own_climb_mw": 18872.8,
+          "mean_demand_mw": 71441.4
+        }
+      },
+      "closure_mw": 0.1,
+      "n_days": 181,
+      "label": "Jan-Jun 2023"
+    },
+    "h1_2024": {
+      "hour_low": 12,
+      "hour_peak": 19,
+      "climb_mw": 25316.4,
+      "regions": {
+        "N": {
+          "name": "North",
+          "share_of_climb": 0.058,
+          "d_net_mw": 1469.4,
+          "d_demand_mw": 339.3,
+          "d_wind_mw": 8.7,
+          "d_solar_mw": -1138.8,
+          "d_hydro_mw": 5939.5,
+          "d_thermal_mw": 60.8,
+          "d_imports_mw": -4530.9,
+          "d_residual_mw": 0.0,
+          "net_low_mw": 6060.4,
+          "net_peak_mw": 7529.9,
+          "exports_low_mw": 3040.1,
+          "exports_peak_mw": 7571.0,
+          "own_climb_mw": 1762.9,
+          "mean_demand_mw": 7474.6
+        },
+        "NE": {
+          "name": "Northeast",
+          "share_of_climb": 0.2209,
+          "d_net_mw": 5592.5,
+          "d_demand_mw": 944.4,
+          "d_wind_mw": 2646.7,
+          "d_solar_mw": -7294.7,
+          "d_hydro_mw": 3477.2,
+          "d_thermal_mw": 65.2,
+          "d_imports_mw": 2050.0,
+          "d_residual_mw": -0.0,
+          "net_low_mw": -1039.0,
+          "net_peak_mw": 4553.4,
+          "exports_low_mw": 4144.8,
+          "exports_peak_mw": 2094.7,
+          "own_climb_mw": 7549.2,
+          "mean_demand_mw": 12978.6
+        },
+        "SE": {
+          "name": "Southeast/Centre-West",
+          "share_of_climb": 0.5508,
+          "d_net_mw": 13943.7,
+          "d_demand_mw": 2816.9,
+          "d_wind_mw": 1.4,
+          "d_solar_mw": -11128.2,
+          "d_hydro_mw": 10002.2,
+          "d_thermal_mw": 122.8,
+          "d_imports_mw": 3818.8,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 36213.7,
+          "net_peak_mw": 50157.4,
+          "exports_low_mw": -5537.9,
+          "exports_peak_mw": -9356.7,
+          "own_climb_mw": 13943.7,
+          "mean_demand_mw": 45077.4
+        },
+        "S": {
+          "name": "South",
+          "share_of_climb": 0.1703,
+          "d_net_mw": 4310.8,
+          "d_demand_mw": 1101.9,
+          "d_wind_mw": 78.8,
+          "d_solar_mw": -3287.6,
+          "d_hydro_mw": 5532.7,
+          "d_thermal_mw": 24.3,
+          "d_imports_mw": -1246.2,
+          "d_residual_mw": 0.0,
+          "net_low_mw": 10548.6,
+          "net_peak_mw": 14859.4,
+          "exports_low_mw": -1509.0,
+          "exports_peak_mw": -262.8,
+          "own_climb_mw": 4310.8,
+          "mean_demand_mw": 13806.8
+        },
+        "SIN": {
+          "name": "Brazil (SIN)",
+          "share_of_climb": 1.0,
+          "d_net_mw": 25316.4,
+          "d_demand_mw": 5202.6,
+          "d_wind_mw": 2735.5,
+          "d_solar_mw": -22849.4,
+          "d_hydro_mw": 24951.6,
+          "d_thermal_mw": 273.1,
+          "d_imports_mw": 91.7,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 51783.7,
+          "net_peak_mw": 77100.1,
+          "exports_low_mw": 138.0,
+          "exports_peak_mw": 46.3,
+          "own_climb_mw": 25316.4,
+          "mean_demand_mw": 79337.4
+        }
+      },
+      "closure_mw": -0.0,
+      "n_days": 182,
+      "label": "Jan-Jun 2024"
+    },
+    "h1_2025": {
+      "hour_low": 12,
+      "hour_peak": 19,
+      "climb_mw": 31341.7,
+      "regions": {
+        "N": {
+          "name": "North",
+          "share_of_climb": 0.0623,
+          "d_net_mw": 1952.7,
+          "d_demand_mw": 316.1,
+          "d_wind_mw": 43.0,
+          "d_solar_mw": -1679.7,
+          "d_hydro_mw": 7304.0,
+          "d_thermal_mw": 115.5,
+          "d_imports_mw": -5466.8,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 6021.9,
+          "net_peak_mw": 7974.7,
+          "exports_low_mw": 2750.5,
+          "exports_peak_mw": 8217.3,
+          "own_climb_mw": 2222.8,
+          "mean_demand_mw": 7940.5
+        },
+        "NE": {
+          "name": "Northeast",
+          "share_of_climb": 0.1487,
+          "d_net_mw": 4661.6,
+          "d_demand_mw": 1694.8,
+          "d_wind_mw": 6050.1,
+          "d_solar_mw": -9016.8,
+          "d_hydro_mw": 3553.4,
+          "d_thermal_mw": 20.9,
+          "d_imports_mw": 1087.3,
+          "d_residual_mw": -0.0,
+          "net_low_mw": -2456.1,
+          "net_peak_mw": 2205.4,
+          "exports_low_mw": 5155.4,
+          "exports_peak_mw": 4068.1,
+          "own_climb_mw": 6973.8,
+          "mean_demand_mw": 13474.2
+        },
+        "SE": {
+          "name": "Southeast/Centre-West",
+          "share_of_climb": 0.6074,
+          "d_net_mw": 19036.6,
+          "d_demand_mw": 3808.0,
+          "d_wind_mw": 1.6,
+          "d_solar_mw": -15230.1,
+          "d_hydro_mw": 15504.9,
+          "d_thermal_mw": 214.8,
+          "d_imports_mw": 3316.9,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 32260.0,
+          "net_peak_mw": 51296.5,
+          "exports_low_mw": -3466.4,
+          "exports_peak_mw": -6783.3,
+          "own_climb_mw": 19036.6,
+          "mean_demand_mw": 45545.2
+        },
+        "S": {
+          "name": "South",
+          "share_of_climb": 0.1816,
+          "d_net_mw": 5690.8,
+          "d_demand_mw": 1726.4,
+          "d_wind_mw": 173.3,
+          "d_solar_mw": -4137.7,
+          "d_hydro_mw": 4658.5,
+          "d_thermal_mw": 15.6,
+          "d_imports_mw": 1016.7,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 10114.0,
+          "net_peak_mw": 15804.8,
+          "exports_low_mw": -4070.3,
+          "exports_peak_mw": -5087.0,
+          "own_climb_mw": 5690.8,
+          "mean_demand_mw": 14382.0
+        },
+        "SIN": {
+          "name": "Brazil (SIN)",
+          "share_of_climb": 1.0,
+          "d_net_mw": 31341.7,
+          "d_demand_mw": 7545.4,
+          "d_wind_mw": 6268.0,
+          "d_solar_mw": -30064.4,
+          "d_hydro_mw": 31020.8,
+          "d_thermal_mw": 366.8,
+          "d_imports_mw": -45.9,
+          "d_residual_mw": -0.0,
+          "net_low_mw": 45939.8,
+          "net_peak_mw": 77281.5,
+          "exports_low_mw": 369.1,
+          "exports_peak_mw": 415.0,
+          "own_climb_mw": 31341.7,
+          "mean_demand_mw": 81342.0
+        }
+      },
+      "closure_mw": 0.0,
+      "n_days": 181,
+      "label": "Jan-Jun 2025"
+    },
+    "h1_2026": {
+      "hour_low": 12,
+      "hour_peak": 19,
+      "climb_mw": 38490.8,
+      "regions": {
+        "N": {
+          "name": "North",
+          "share_of_climb": 0.0654,
+          "d_net_mw": 2518.3,
+          "d_demand_mw": 720.7,
+          "d_wind_mw": 48.3,
+          "d_solar_mw": -1845.9,
+          "d_hydro_mw": 8550.7,
+          "d_thermal_mw": 304.9,
+          "d_imports_mw": -6354.7,
+          "d_residual_mw": 17.4,
+          "net_low_mw": 5930.2,
+          "net_peak_mw": 8448.5,
+          "exports_low_mw": 2099.9,
+          "exports_peak_mw": 8454.6,
+          "own_climb_mw": 2814.0,
+          "mean_demand_mw": 8244.9
+        },
+        "NE": {
+          "name": "Northeast",
+          "share_of_climb": 0.1614,
+          "d_net_mw": 6210.8,
+          "d_demand_mw": 2717.9,
+          "d_wind_mw": 6322.6,
+          "d_solar_mw": -9815.6,
+          "d_hydro_mw": 3978.4,
+          "d_thermal_mw": 160.5,
+          "d_imports_mw": 2079.5,
+          "d_residual_mw": -7.6,
+          "net_low_mw": -2513.5,
+          "net_peak_mw": 3697.2,
+          "exports_low_mw": 5873.5,
+          "exports_peak_mw": 3794.1,
+          "own_climb_mw": 8631.9,
+          "mean_demand_mw": 13392.4
+        },
+        "SE": {
+          "name": "Southeast/Centre-West",
+          "share_of_climb": 0.5932,
+          "d_net_mw": 22832.9,
+          "d_demand_mw": 6508.9,
+          "d_wind_mw": 40.6,
+          "d_solar_mw": -16364.6,
+          "d_hydro_mw": 18737.8,
+          "d_thermal_mw": 856.1,
+          "d_imports_mw": 3370.2,
+          "d_residual_mw": -131.3,
+          "net_low_mw": 28755.2,
+          "net_peak_mw": 51588.1,
+          "exports_low_mw": -2895.7,
+          "exports_peak_mw": -6265.9,
+          "own_climb_mw": 22832.9,
+          "mean_demand_mw": 44734.8
+        },
+        "S": {
+          "name": "South",
+          "share_of_climb": 0.179,
+          "d_net_mw": 6891.0,
+          "d_demand_mw": 2599.1,
+          "d_wind_mw": 173.4,
+          "d_solar_mw": -4465.3,
+          "d_hydro_mw": 5962.0,
+          "d_thermal_mw": 15.4,
+          "d_imports_mw": 911.8,
+          "d_residual_mw": 1.9,
+          "net_low_mw": 9567.7,
+          "net_peak_mw": 16458.7,
+          "exports_low_mw": -4693.1,
+          "exports_peak_mw": -5604.9,
+          "own_climb_mw": 6891.0,
+          "mean_demand_mw": 14603.8
+        },
+        "SIN": {
+          "name": "Brazil (SIN)",
+          "share_of_climb": 1.0,
+          "d_net_mw": 38490.8,
+          "d_demand_mw": 12546.6,
+          "d_wind_mw": 6548.7,
+          "d_solar_mw": -32492.8,
+          "d_hydro_mw": 37228.9,
+          "d_thermal_mw": 1336.9,
+          "d_imports_mw": 6.7,
+          "d_residual_mw": -81.8,
+          "net_low_mw": 41781.2,
+          "net_peak_mw": 80271.9,
+          "exports_low_mw": 384.6,
+          "exports_peak_mw": 377.8,
+          "own_climb_mw": 38490.8,
+          "mean_demand_mw": 80975.9
+        }
+      },
+      "closure_mw": -37.8,
+      "n_days": 181,
+      "label": "Jan-Jun 2026"
+    },
+    "last12": {
+      "hour_low": 12,
+      "hour_peak": 19,
+      "climb_mw": 37773.1,
+      "regions": {
+        "N": {
+          "name": "North",
+          "share_of_climb": 0.0703,
+          "d_net_mw": 2654.5,
+          "d_demand_mw": 336.4,
+          "d_wind_mw": 74.3,
+          "d_solar_mw": -2392.4,
+          "d_hydro_mw": 6591.2,
+          "d_thermal_mw": 350.6,
+          "d_imports_mw": -4295.9,
+          "d_residual_mw": 8.6,
+          "net_low_mw": 6182.0,
+          "net_peak_mw": 8836.6,
+          "exports_low_mw": 230.2,
+          "exports_peak_mw": 4526.1,
+          "own_climb_mw": 2996.7,
+          "mean_demand_mw": 8809.0
+        },
+        "NE": {
+          "name": "Northeast",
+          "share_of_climb": 0.1269,
+          "d_net_mw": 4791.8,
+          "d_demand_mw": 2306.2,
+          "d_wind_mw": 8360.0,
+          "d_solar_mw": -10845.6,
+          "d_hydro_mw": 4517.3,
+          "d_thermal_mw": 183.6,
+          "d_imports_mw": 94.7,
+          "d_residual_mw": -3.8,
+          "net_low_mw": -3048.7,
+          "net_peak_mw": 1743.1,
+          "exports_low_mw": 6156.7,
+          "exports_peak_mw": 6062.0,
+          "own_climb_mw": 7931.9,
+          "mean_demand_mw": 13827.3
+        },
+        "SE": {
+          "name": "Southeast/Centre-West",
+          "share_of_climb": 0.6171,
+          "d_net_mw": 23310.1,
+          "d_demand_mw": 5337.7,
+          "d_wind_mw": 60.2,
+          "d_solar_mw": -18032.5,
+          "d_hydro_mw": 18348.5,
+          "d_thermal_mw": 965.8,
+          "d_imports_mw": 4060.8,
+          "d_residual_mw": -65.1,
+          "net_low_mw": 28005.0,
+          "net_peak_mw": 51315.1,
+          "exports_low_mw": -3407.7,
+          "exports_peak_mw": -7468.6,
+          "own_climb_mw": 23310.1,
+          "mean_demand_mw": 44682.2
+        },
+        "S": {
+          "name": "South",
+          "share_of_climb": 0.1853,
+          "d_net_mw": 6998.0,
+          "d_demand_mw": 2484.0,
+          "d_wind_mw": 227.6,
+          "d_solar_mw": -4741.6,
+          "d_hydro_mw": 6716.7,
+          "d_thermal_mw": 59.7,
+          "d_imports_mw": 220.6,
+          "d_residual_mw": 0.9,
+          "net_low_mw": 9246.3,
+          "net_peak_mw": 16244.3,
+          "exports_low_mw": -2568.9,
+          "exports_peak_mw": -2789.5,
+          "own_climb_mw": 6998.0,
+          "mean_demand_mw": 14172.0
+        },
+        "SIN": {
+          "name": "Brazil (SIN)",
+          "share_of_climb": 1.0,
+          "d_net_mw": 37773.1,
+          "d_demand_mw": 10464.3,
+          "d_wind_mw": 8704.0,
+          "d_solar_mw": -36012.9,
+          "d_hydro_mw": 36173.8,
+          "d_thermal_mw": 1559.7,
+          "d_imports_mw": 80.2,
+          "d_residual_mw": -40.6,
+          "net_low_mw": 40405.3,
+          "net_peak_mw": 78178.4,
+          "exports_low_mw": 410.3,
+          "exports_peak_mw": 330.0,
+          "own_climb_mw": 37773.1,
+          "mean_demand_mw": 81490.5
+        }
+      },
+      "closure_mw": -18.7,
+      "n_days": 365,
+      "label": "Dec 2025-Nov 2026"
+    }
+  },
+  "additivity_mw": {
+    "h1_2023": {
+      "demand": 0.0,
+      "hydro": 0.0,
+      "thermal_mixed": 0.0,
+      "wind": 0.0,
+      "solar": 0.0,
+      "interchange": 0.0
+    },
+    "h1_2024": {
+      "demand": 0.0,
+      "hydro": 0.0,
+      "thermal_mixed": 0.0,
+      "wind": 0.0,
+      "solar": 0.0,
+      "interchange": 0.0
+    },
+    "h1_2025": {
+      "demand": 0.0,
+      "hydro": 0.0,
+      "thermal_mixed": 0.0,
+      "wind": 0.0,
+      "solar": 0.0,
+      "interchange": 0.0
+    },
+    "h1_2026": {
+      "demand": 0.0,
+      "hydro": 0.0,
+      "thermal_mixed": 0.1,
+      "wind": 91.3,
+      "solar": 3.4,
+      "interchange": 0.0
+    },
+    "last12": {
+      "demand": 0.0,
+      "hydro": 0.0,
+      "thermal_mixed": 0.0,
+      "wind": 45.3,
+      "solar": 1.7,
+      "interchange": 0.0
+    }
+  },
+  "rooftop": {
+    "h1_2023": {
+      "N": {
+        "name": "North",
+        "noon_balance_solar_mw": 855.8,
+        "noon_rooftop_estimate_mw": 1008.5,
+        "noon_implied_large_plants_mw": -152.7,
+        "share_midday_hours_below_minus_0_1_gw": 0.686,
+        "midday_hours": 427
+      },
+      "NE": {
+        "name": "Northeast",
+        "noon_balance_solar_mw": 5049.2,
+        "noon_rooftop_estimate_mw": 1947.8,
+        "noon_implied_large_plants_mw": 3101.4,
+        "share_midday_hours_below_minus_0_1_gw": 0.0,
+        "midday_hours": 427
+      },
+      "S": {
+        "name": "South",
+        "noon_balance_solar_mw": 2093.1,
+        "noon_rooftop_estimate_mw": 2329.6,
+        "noon_implied_large_plants_mw": -236.4,
+        "share_midday_hours_below_minus_0_1_gw": 0.637,
+        "midday_hours": 427
+      },
+      "SE": {
+        "name": "Southeast/Centre-West",
+        "noon_balance_solar_mw": 7501.4,
+        "noon_rooftop_estimate_mw": 6092.0,
+        "noon_implied_large_plants_mw": 1409.4,
+        "share_midday_hours_below_minus_0_1_gw": 0.037,
+        "midday_hours": 427
+      },
+      "SIN_from_subsystems": {
+        "noon_balance_solar_mw": 15499.5,
+        "noon_rooftop_estimate_mw": 11377.9,
+        "noon_implied_large_plants_mw": 4121.6
+      }
+    },
+    "h1_2024": {
+      "N": {
+        "name": "North",
+        "noon_balance_solar_mw": 1139.3,
+        "noon_rooftop_estimate_mw": 1307.1,
+        "noon_implied_large_plants_mw": -167.8,
+        "share_midday_hours_below_minus_0_1_gw": 0.583,
+        "midday_hours": 1274
+      },
+      "NE": {
+        "name": "Northeast",
+        "noon_balance_solar_mw": 7300.0,
+        "noon_rooftop_estimate_mw": 2948.9,
+        "noon_implied_large_plants_mw": 4351.0,
+        "share_midday_hours_below_minus_0_1_gw": 0.0,
+        "midday_hours": 1274
+      },
+      "S": {
+        "name": "South",
+        "noon_balance_solar_mw": 3289.9,
+        "noon_rooftop_estimate_mw": 3491.2,
+        "noon_implied_large_plants_mw": -201.3,
+        "share_midday_hours_below_minus_0_1_gw": 0.564,
+        "midday_hours": 1274
+      },
+      "SE": {
+        "name": "Southeast/Centre-West",
+        "noon_balance_solar_mw": 11147.0,
+        "noon_rooftop_estimate_mw": 8536.6,
+        "noon_implied_large_plants_mw": 2610.4,
+        "share_midday_hours_below_minus_0_1_gw": 0.003,
+        "midday_hours": 1274
+      },
+      "SIN_from_subsystems": {
+        "noon_balance_solar_mw": 22876.1,
+        "noon_rooftop_estimate_mw": 16283.8,
+        "noon_implied_large_plants_mw": 6592.3
+      }
+    },
+    "h1_2025": {
+      "N": {
+        "name": "North",
+        "noon_balance_solar_mw": 1680.7,
+        "noon_rooftop_estimate_mw": 1851.2,
+        "noon_implied_large_plants_mw": -170.5,
+        "share_midday_hours_below_minus_0_1_gw": 0.577,
+        "midday_hours": 1267
+      },
+      "NE": {
+        "name": "Northeast",
+        "noon_balance_solar_mw": 9020.3,
+        "noon_rooftop_estimate_mw": 4357.3,
+        "noon_implied_large_plants_mw": 4663.0,
+        "share_midday_hours_below_minus_0_1_gw": 0.001,
+        "midday_hours": 1267
+      },
+      "S": {
+        "name": "South",
+        "noon_balance_solar_mw": 4140.2,
+        "noon_rooftop_estimate_mw": 4530.8,
+        "noon_implied_large_plants_mw": -390.6,
+        "share_midday_hours_below_minus_0_1_gw": 0.704,
+        "midday_hours": 1267
+      },
+      "SE": {
+        "name": "Southeast/Centre-West",
+        "noon_balance_solar_mw": 15234.7,
+        "noon_rooftop_estimate_mw": 11728.0,
+        "noon_implied_large_plants_mw": 3506.6,
+        "share_midday_hours_below_minus_0_1_gw": 0.009,
+        "midday_hours": 1267
+      },
+      "SIN_from_subsystems": {
+        "noon_balance_solar_mw": 30075.8,
+        "noon_rooftop_estimate_mw": 22467.3,
+        "noon_implied_large_plants_mw": 7608.5
+      }
+    },
+    "h1_2026": {
+      "N": {
+        "name": "North",
+        "noon_balance_solar_mw": 1847.0,
+        "noon_rooftop_estimate_mw": 2454.8,
+        "noon_implied_large_plants_mw": -607.8,
+        "share_midday_hours_below_minus_0_1_gw": 0.939,
+        "midday_hours": 1267
+      },
+      "NE": {
+        "name": "Northeast",
+        "noon_balance_solar_mw": 9824.5,
+        "noon_rooftop_estimate_mw": 5520.7,
+        "noon_implied_large_plants_mw": 4303.7,
+        "share_midday_hours_below_minus_0_1_gw": 0.027,
+        "midday_hours": 1267
+      },
+      "S": {
+        "name": "South",
+        "noon_balance_solar_mw": 4468.3,
+        "noon_rooftop_estimate_mw": 5436.8,
+        "noon_implied_large_plants_mw": -968.6,
+        "share_midday_hours_below_minus_0_1_gw": 0.882,
+        "midday_hours": 1267
+      },
+      "SE": {
+        "name": "Southeast/Centre-West",
+        "noon_balance_solar_mw": 16386.2,
+        "noon_rooftop_estimate_mw": 14145.0,
+        "noon_implied_large_plants_mw": 2241.1,
+        "share_midday_hours_below_minus_0_1_gw": 0.081,
+        "midday_hours": 1267
+      },
+      "SIN_from_subsystems": {
+        "noon_balance_solar_mw": 32525.9,
+        "noon_rooftop_estimate_mw": 27557.4,
+        "noon_implied_large_plants_mw": 4968.5
+      }
+    },
+    "last12": {
+      "N": {
+        "name": "North",
+        "noon_balance_solar_mw": 2393.1,
+        "noon_rooftop_estimate_mw": 2737.9,
+        "noon_implied_large_plants_mw": -344.7,
+        "share_midday_hours_below_minus_0_1_gw": 0.669,
+        "midday_hours": 2555
+      },
+      "NE": {
+        "name": "Northeast",
+        "noon_balance_solar_mw": 10855.4,
+        "noon_rooftop_estimate_mw": 6048.8,
+        "noon_implied_large_plants_mw": 4806.6,
+        "share_midday_hours_below_minus_0_1_gw": 0.013,
+        "midday_hours": 2555
+      },
+      "S": {
+        "name": "South",
+        "noon_balance_solar_mw": 4743.5,
+        "noon_rooftop_estimate_mw": 5395.1,
+        "noon_implied_large_plants_mw": -651.6,
+        "share_midday_hours_below_minus_0_1_gw": 0.751,
+        "midday_hours": 2555
+      },
+      "SE": {
+        "name": "Southeast/Centre-West",
+        "noon_balance_solar_mw": 18046.9,
+        "noon_rooftop_estimate_mw": 14849.0,
+        "noon_implied_large_plants_mw": 3197.9,
+        "share_midday_hours_below_minus_0_1_gw": 0.042,
+        "midday_hours": 2555
+      },
+      "SIN_from_subsystems": {
+        "noon_balance_solar_mw": 36038.9,
+        "noon_rooftop_estimate_mw": 29030.7,
+        "noon_implied_large_plants_mw": 7008.2
+      }
+    }
+  },
+  "rooftop_step_2023": {
+    "hours": "11:00-13:59",
+    "before": [
+      "2023-04-15",
+      "2023-04-28"
+    ],
+    "after": [
+      "2023-05-01",
+      "2023-05-14"
+    ],
+    "N": {
+      "name": "North",
+      "solar_before_mw": 3.1,
+      "solar_after_mw": 744.8,
+      "step_mw": 741.7,
+      "rooftop_estimate_mw": 910.0,
+      "step_over_estimate": 0.82
+    },
+    "NE": {
+      "name": "Northeast",
+      "solar_before_mw": 3113.8,
+      "solar_after_mw": 5109.4,
+      "step_mw": 1995.6,
+      "rooftop_estimate_mw": 2019.3,
+      "step_over_estimate": 0.99
+    },
+    "SE": {
+      "name": "Southeast/Centre-West",
+      "solar_before_mw": 2247.5,
+      "solar_after_mw": 7682.5,
+      "step_mw": 5434.9,
+      "rooftop_estimate_mw": 6148.8,
+      "step_over_estimate": 0.88
+    },
+    "S": {
+      "name": "South",
+      "solar_before_mw": 1.9,
+      "solar_after_mw": 1977.1,
+      "step_mw": 1975.2,
+      "rooftop_estimate_mw": 2343.7,
+      "step_over_estimate": 0.84
+    }
+  }
+}

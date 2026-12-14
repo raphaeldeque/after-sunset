@@ -1,0 +1,44 @@
+---
+title: "After Sunset"
+description: "How four power grids keep the lights on when solar fades: Brazil's reservoirs, California's batteries, Germany's neighbours and India's coal."
+---
+
+```{python}
+#| include: false
+import re
+import shutil
+import sys
+
+sys.path.insert(0, ".")
+import art
+import charts as ch
+
+N = ch.numbers()
+ch.DOWNLOADS.mkdir(exist_ok=True)
+for name in ("hourly.parquet", "summary.json", "validation.json"):
+    shutil.copy(ch.PROC / name, ch.DOWNLOADS / name)
+```
+
+{{< include _story/01-opening.qmd >}}
+
+{{< include _story/02-problem.qmd >}}
+
+{{< include _story/03-brazil.qmd >}}
+
+{{< include _story/04-california.qmd >}}
+
+{{< include _story/05-germany.qmd >}}
+
+{{< include _story/06-india.qmd >}}
+
+{{< include _story/07-four-ways.qmd >}}
+
+{{< include _story/08-how-we-know.qmd >}}
+
+```{python}
+#| include: false
+# Last cell: record the inputs this render used, so CI can refuse a stale frozen page (site/stamp.py).
+import stamp
+
+stamp.write()
+```

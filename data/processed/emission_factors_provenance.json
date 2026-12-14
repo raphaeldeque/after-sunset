@@ -1,0 +1,36 @@
+{
+  "BR": {
+    "ember_area": "Brazil",
+    "months": [
+      "2025-11-01",
+      "2026-10-01"
+    ],
+    "fallback_months": {}
+  },
+  "CA": {
+    "ember_area": "United States",
+    "months": [
+      "2025-11-01",
+      "2026-10-01"
+    ],
+    "fallback_months": {}
+  },
+  "DE": {
+    "ember_area": "Germany",
+    "months": [
+      "2025-12-01",
+      "2026-11-01"
+    ],
+    "fallback_months": {
+      "nuclear": "2022-05..2023-04"
+    }
+  },
+  "IN": {
+    "ember_area": "India",
+    "months": [
+      "2025-10-01",
+      "2026-09-01"
+    ],
+    "fallback_months": {}
+  }
+}

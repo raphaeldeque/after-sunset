@@ -1,0 +1,35 @@
+{
+  "clear": {
+    "date": "2026-11-03",
+    "csi": 0.9,
+    "csi_utility": 0.927,
+    "csi_rooftop": 0.888,
+    "frames": {
+      "1900": "GOES19_L2_ABI_202611031900",
+      "1930": "GOES19_L2_ABI_202611031940",
+      "2000": "GOES19_L2_ABI_202611032000",
+      "2030": "GOES19_L2_ABI_202611032030",
+      "2100": "GOES19_L2_ABI_202611032100",
+      "2130": "GOES19_L2_ABI_202611032130",
+      "2200": "GOES19_L2_ABI_202611032200"
+    }
+  },
+  "cloudy": {
+    "date": "2026-11-16",
+    "csi": 0.599,
+    "csi_utility": 0.514,
+    "csi_rooftop": 0.633,
+    "frames": {
+      "1900": "GOES19_L2_ABI_202611161900",
+      "1930": "GOES19_L2_ABI_202611161930",
+      "2000": "GOES19_L2_ABI_202611162000",
+      "2030": "GOES19_L2_ABI_202611162030",
+      "2100": "GOES19_L2_ABI_202611162100",
+      "2130": "GOES19_L2_ABI_202611162130",
+      "2200": "GOES19_L2_ABI_202611162200"
+    }
+  },
+  "month": "2026-11",
+  "agreed_gap": 0.255,
+  "rule": "Weekdays from May 2025, holidays excluded. A day counts as clear only if both solar fleets were sunny (we take the lower of their two clear-sky indices) and as cloudy only if both were cloudy (the higher of the two). In each month we take the clearest and the cloudiest such day with complete imagery; the month with the widest gap between them wins."
+}

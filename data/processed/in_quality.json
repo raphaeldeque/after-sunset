@@ -1,0 +1,274 @@
+{
+  "doi": "10.17632/y58jknpgs8.2",
+  "January 2023": {
+    "readings": 267840,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 8641,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 4,
+      "gas": 0,
+      "hydro": 4,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 2,
+      "demand": 12
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 4047.6,
+      "gas": 203.1,
+      "hydro": 1351.6,
+      "nuclear": 208.1,
+      "wind": 873.7,
+      "solar": 1151.1,
+      "demand": 5663.4
+    },
+    "hours_kept": 744,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 25,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "February 2023": {
+    "readings": 241920,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 5,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 2,
+      "demand": 18
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 13800.5,
+      "gas": 143.1,
+      "hydro": 839.7,
+      "nuclear": 117.8,
+      "wind": 447.2,
+      "solar": 5254.2,
+      "demand": 9183.3
+    },
+    "hours_kept": 672,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "March 2023": {
+    "readings": 267840,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 5,
+      "gas": 0,
+      "hydro": 7,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 9,
+      "demand": 8
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 2464.2,
+      "gas": 152.7,
+      "hydro": 1211.4,
+      "nuclear": 98.9,
+      "wind": 429.3,
+      "solar": 6007.4,
+      "demand": 3492.8
+    },
+    "hours_kept": 744,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "April 2023": {
+    "readings": 259200,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 2,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 3,
+      "demand": 8
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 3173.9,
+      "gas": 394.8,
+      "hydro": 993.9,
+      "nuclear": 176.1,
+      "wind": 318.2,
+      "solar": 2427.9,
+      "demand": 4407.4
+    },
+    "hours_kept": 720,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "May 2023": {
+    "readings": 267840,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 7,
+      "gas": 3,
+      "hydro": 1,
+      "nuclear": 0,
+      "wind": 2,
+      "solar": 4,
+      "demand": 14
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 7991.5,
+      "gas": 2329.2,
+      "hydro": 1000.6,
+      "nuclear": 249.6,
+      "wind": 1282.3,
+      "solar": 1445.5,
+      "demand": 11415.8
+    },
+    "hours_kept": 744,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "June 2023": {
+    "readings": 259200,
+    "duplicate_stamps": 0,
+    "missing_share_max": 0.0,
+    "stuck_readings_removed": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    },
+    "hours_with_mean_median_gap_over_1gw": {
+      "coal": 5,
+      "gas": 1,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 2,
+      "demand": 7
+    },
+    "max_abs_mean_minus_median_mw": {
+      "coal": 1723.3,
+      "gas": 1126.3,
+      "hydro": 618.5,
+      "nuclear": 161.4,
+      "wind": 443.9,
+      "solar": 5590.8,
+      "demand": 2391.1
+    },
+    "hours_kept": 720,
+    "values_missing": {
+      "coal": 0,
+      "gas": 0,
+      "hydro": 0,
+      "nuclear": 0,
+      "wind": 0,
+      "solar": 0,
+      "demand": 0
+    }
+  },
+  "Jan 2024 - Jun 2025": {
+    "rows": 12984,
+    "first": "2024-01-01 00:00:00",
+    "last": "2025-06-24 23:00:00",
+    "duplicate_stamps": 0,
+    "missing_hours": 0,
+    "missing_values": {
+      "demand": 0,
+      "wind": 0,
+      "solar": 0,
+      "total": 0
+    }
+  },
+  "supply_minus_demand_mw_2023": {
+    "median": 1864.6,
+    "p5": 196.6,
+    "p95": 4044.8,
+    "corr_with_coal": -0.027
+  }
+}

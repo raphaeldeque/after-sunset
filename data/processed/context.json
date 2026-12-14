@@ -1,0 +1,26 @@
+{
+ "china": {
+  "solar_share_world": 0.4121,
+  "solar_year": 2025,
+  "lon_min": 73.61,
+  "lon_max": 134.75,
+  "lon_span_deg": 61.1,
+  "solar_noon_beijing_time": {
+   "Shanghai": {
+    "lat": 31.218,
+    "lon": 121.435,
+    "solar_noon": "11:54"
+   },
+   "Ürümqi": {
+    "lat": 43.807,
+    "lon": 87.573,
+    "solar_noon": "14:10"
+   }
+  }
+ },
+ "sources": {
+  "solar": "Ember monthly electricity data (CC BY 4.0)",
+  "outlines_and_cities": "Natural Earth 1:50m (public domain)",
+  "sun": "pvlib, SPA transit times"
+ }
+}

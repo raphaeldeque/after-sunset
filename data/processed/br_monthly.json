@@ -1,0 +1,66 @@
+{
+ "by_year": {
+  "2023": {
+   "climb_jan_jun": 20.78,
+   "climb_jul_nov": 23.84,
+   "thermal_share_jan_jun": 0.0006,
+   "thermal_share_jul_nov": 0.0178,
+   "wind_rise_jan_jun": 0.64,
+   "wind_rise_jul_nov": 1.72,
+   "storage_jan_jun": 81.5,
+   "storage_jul_nov": 75.9
+  },
+  "2024": {
+   "climb_jan_jun": 27.27,
+   "climb_jul_nov": 28.99,
+   "thermal_share_jan_jun": 0.0103,
+   "thermal_share_jul_nov": 0.0691,
+   "wind_rise_jan_jun": 1.19,
+   "wind_rise_jul_nov": 4.84,
+   "storage_jan_jun": 68.8,
+   "storage_jul_nov": 54.7
+  },
+  "2025": {
+   "climb_jan_jun": 32.89,
+   "climb_jul_nov": 32.75,
+   "thermal_share_jan_jun": 0.0111,
+   "thermal_share_jul_nov": 0.031,
+   "wind_rise_jan_jun": 5.02,
+   "wind_rise_jul_nov": 9.92,
+   "storage_jan_jun": 67.8,
+   "storage_jul_nov": 58.4
+  },
+  "2026": {
+   "climb_jan_jun": 40.1,
+   "climb_jul_nov": 38.8,
+   "thermal_share_jan_jun": 0.0334,
+   "thermal_share_jul_nov": 0.049,
+   "wind_rise_jan_jun": 5.41,
+   "wind_rise_jul_nov": 9.12,
+   "storage_jan_jun": 63.5,
+   "storage_jul_nov": 63.7
+  }
+ },
+ "months": 47,
+ "first": "2023-01",
+ "last": "2026-11",
+ "hydro_share_min": {
+  "month": "2024-08",
+  "share": 0.8671
+ },
+ "hydro_share_min_excluding_that_month": 0.8949,
+ "thermal_share_max": {
+  "month": "2024-08",
+  "share": 0.0952,
+  "thermal_gw": 2.95,
+  "storage_pct": 61.8
+ },
+ "storage_min": {
+  "month": "2024-11",
+  "pct": 44.6
+ },
+ "source": {
+  "climb": "ONS hourly balance (CC BY 4.0), via metrics.py daily_BR",
+  "storage": "ONS, EAR di\u00e1rio por subsistema (CC BY 4.0), whole grid"
+ }
+}

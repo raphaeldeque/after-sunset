@@ -1,0 +1,51 @@
+[project]
+name = "after-sunset"
+version = "0.1.0"
+description = "How four power grids handle the evening after solar fades: an open hourly-data pipeline and a static site."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "pandas>=3.0",
+  "numpy>=2.0",
+  "pyarrow>=20",
+  "duckdb>=1.2",
+  "plotly>=6",
+  "pvlib>=0.12",
+  "xarray>=2025.1",
+  "netCDF4>=1.7",
+  "h5netcdf>=1.4",
+  "pyproj>=3.7",
+  "requests>=2.32",
+  "psutil>=7",
+  "statsmodels>=0.14",
+  "matplotlib>=3.10",
+  "pillow>=11",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff==0.17.6"]  # ruff pinned: its formatter changes between versions
+site = ["jupyter", "nbformat", "nbclient", "ipykernel"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["site/_site", "data"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, blind except, pyupgrade, simplify, ruff-specific
+select = ["E", "F", "W", "I", "B", "BLE", "UP", "SIM", "RUF"]
+ignore = [
+  "RUF001",  # ambiguous unicode in strings: we write en dashes and degree signs on purpose
+  "RUF002",
+  "RUF003",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+# Chart captions and notes are prose; wrapping them mid-sentence helps nobody.
+"site/*.py" = ["E501"]

@@ -1,0 +1,140 @@
+```{python}
+#| column: screen
+art.panel_day(
+    "BR",
+    anchor="brazil",
+    nav="Brazil",
+    kicker="Chapter 2",
+    title="Brazil: the water battery changes gear",
+    sub="Hydropower plants now swing by tens of gigawatts every day to follow the sun.",
+)
+```
+
+::: {.lead}
+On an average day in the first half of 2026, Brazil's hydropower plants raised their output by `{python} N["br_2026_split_hydro"].lstrip("+")` GW between the midday low and the evening peak. Three years earlier the climb was `{python} N["br_2023_split_hydro"].lstrip("+")` GW. Solar grew fast, and the reservoirs now do the evening work that batteries do in California.
+:::
+
+### An average day
+
+```{python}
+ch.typical_day("BR", "h1_2026")
+```
+
+Solar (yellow) peaks around noon at more than 30 GW. Hydro (blue) drops to make room, then climbs to its highest output of the day at about 7pm. Wind (aqua) is strongest at night, mostly from the Northeast. Thermal plants (orange) barely move: their output is almost flat across the day.
+
+### The evening climb nearly doubled in three years
+
+```{python}
+ch.net_load_then_now("BR")
+```
+
+Net load is what is left for everything except wind and solar: demand minus wind and solar output. Its daily swing, from the midday low to the evening peak, grew from `{python} N["br_2023_duck"]` GW in the first half of 2023 to `{python} N["br_2026_duck"]` GW in the first half of 2026. That is `{python} N["br_2026_duck_pct"]`% of average demand. The duck lab above shows the years in between.
+
+Behind it is fast solar growth, most of it small. ANEEL's registers list `{python} N["w_cap_rooftop"]` GW of rooftop and other small-scale solar in December 2026, more than twice the `{python} N["w_cap_utility"]` GW of large solar plants. Small systems are not dispatched by the grid operator. They produce whenever the sun shines, and the grid has to work around them.
+
+::: {.callout-how}
+**A note on the data.** Since 29 April 2023, ONS adds its own estimate of rooftop output to both demand and solar. The data dictionary does not mention it, but monthly totals jump on that date (we checked against Ember's monthly data). Net load does not change, because the estimate is added to both sides. Shares of solar in demand do change, so we never compare them across that date.
+:::
+
+### Who meets the evening climb
+
+```{python}
+ch.ramp_split("BR", "h1_2026")
+```
+
+Between the midday low and the evening peak, solar output falls by `{python} N["br_2026_split_solar"].lstrip("-")` GW and demand rises by `{python} N["br_2026_split_demand"].lstrip("+")` GW. Hydro covers most of the gap (`{python} N["br_2026_split_hydro"].lstrip("+")` GW). Wind adds `{python} N["br_2026_split_wind"].lstrip("+")` GW as the evening breeze picks up. Thermal plants add only `{python} N["br_2026_split_thermal_mixed"].lstrip("+")` GW.
+
+From 7pm to 9pm, hydro supplies `{python} N["br_2026_eve_hydro"]`% of demand, wind `{python} N["br_2026_eve_wind"]`% and thermal plants `{python} N["br_2026_eve_thermal_mixed"]`%. Plants with reservoirs can hold water back at midday and release it in the evening. Run-of-river plants cannot store much. When they are told to cut output at midday, the water may go over the spillway instead.
+
+### Through the year
+
+The comparisons on this site use January to June: the months of Ember's report, and the only months India's data covers. In Brazil, those are the months when the reservoirs fill. From mid-year to November they empty (bottom panel). The chart shows every month since January 2023.
+
+```{python}
+ch.br_monthly()
+```
+
+The evening climb is about as large in the second half of the year. From July to November 2026 it averaged `{python} N["sea_2026_climb_jul_nov"]` GW, against `{python} N["sea_2026_climb_jan_jun"]` GW from January to June. Hydro met at least `{python} N["sea_hydro_min"]`% of it in every month.
+
+Thermal plants did more as the reservoirs emptied in 2024. From July to November that year they met `{python} N["sea_2024_thermal_jul_nov"]`% of the climb, and `{python} N["sea_thermal_max"]`% in `{python} N["sea_thermal_max_month"]`. Storage reached its lowest point, `{python} N["sea_storage_min"]`% of full, in `{python} N["sea_storage_min_month"]`. A year later the reservoirs fell almost as low (`{python} N["sea_2025_12_storage"]`% in December 2025), yet thermal plants met only `{python} N["sea_2025_thermal_jul_nov"]`% of the climb from July to November. Low storage alone does not explain how much thermal power runs in the evening.
+
+Wind does more in the second half of the year. In 2025, wind output rose `{python} N["sea_2025_wind_rise_jul_nov"]` GW on average between the midday low and the evening peak from July to November, about twice the `{python} N["sea_2025_wind_rise_jan_jun"]` GW of January to June. In 2026 the figures were `{python} N["sea_2026_wind_rise_jul_nov"]` and `{python} N["sea_2026_wind_rise_jan_jun"]` GW. Wind that rises into the evening shrinks the climb that hydro and thermal plants must meet. Most of Brazil's wind capacity (`{python} N["geo_ne_wind_share"]`%) is in the Northeast.
+
+### Four regions, four roles
+
+ONS runs Brazil as one grid, but it reports four regions. For demand, each region is a group of whole states. The map shows who lives in each one and what is built there.
+
+```{python}
+ch.br_map("h1_2026")
+```
+
+The **Southeast and Centre-West** is the core of the system. It has `{python} N["geo_se_pop"]`% of Brazil's `{python} N["geo_pop_brazil_m"]` million people and `{python} N["geo_se_dem"]`% of the grid's demand, including São Paulo, Rio de Janeiro and Brasília. It also has `{python} N["geo_se_hydro_share"]`% of the hydro capacity, from Brazil's half of Itaipu on the Paraná to two large dams on the Madeira river in Rondônia, far to the west. The **Northeast** has `{python} N["geo_ne_pop"]`% of the people but only `{python} N["geo_ne_dem"]`% of demand: it uses less power per person. It has `{python} N["geo_ne_wind_share"]`% of the wind capacity and `{python} N["geo_ne_solar_share"]`% of the solar-plant capacity.
+
+The **North** covers `{python} N["geo_n_area"]`% of Brazil's land but has `{python} N["geo_n_pop"]`% of its people. It holds `{python} N["geo_n_hydro_share"]`% of the hydro capacity, most of it in two giants: Belo Monte on the Xingu and Tucuruí on the Tocantins. The **South** has `{python} N["geo_s_pop"]`% of the people, `{python} N["geo_s_dem"]`% of demand and its own dams. Capacity shares are for the plants ONS dispatches.
+
+The regional figures below must add up to the national one, so they use the average day rather than the average of daily climbs. On that average day in early 2026, net load rose `{python} N["r_2026_climb"]` GW from `{python} N["r_2026_low"]`:00 to `{python} N["r_2026_peak"]`:00.
+
+```{python}
+ch.br_regions("h1_2026")
+```
+
+- **Southeast and Centre-West: most of the climb.** `{python} N["r_2026_se_share"]`% of it, `{python} N["r_2026_se_dnet"]` GW. Half the people, and `{python} N["rt_se_roof_share"]`% of rooftop solar output at noon, are here. Since early 2023 the national climb on the average day grew by `{python} N["r_sin_growth"]` GW, and `{python} N["r_se_growth"]` GW of that came from this region.
+- **North: water for export.** Hydro in the North rises `{python} N["r_2026_n_hydro"]` GW between noon and 7pm, but the North's own net load rises only `{python} N["r_2026_n_dnet"]` GW. The rest goes to other regions: the North sends out `{python} N["r_2026_n_exp_low"]` GW at noon and `{python} N["r_2026_n_exp_peak"]` GW at 7pm. Power lines are part of the water battery.
+- **Northeast: a midday surplus.** At noon the Northeast's wind and solar exceed its own demand, so its net load is below zero (`{python} N["r_2026_ne_net_low"]` GW). It sends out `{python} N["r_2026_ne_exp_low"]` GW at that hour. Power that neither the region nor the lines south can take has to be cut: the curtailment that the 2025 reform below deals with.
+- **South: mostly its own water.** `{python} N["r_2026_s_share"]`% of the climb, met mainly by its own hydro.
+
+::: {.callout-how}
+**Two rooftop estimates that disagree.** ONS publishes its rooftop estimate twice: inside each region's solar in the hourly balance, and in its load data. When ONS began adding rooftop output on 29 April 2023, solar in the North's balance jumped from `{python} N["step_n_before"]` MW to `{python} N["step_n_after"]` MW, and in the South from `{python} N["step_s_before"]` MW to `{python} N["step_s_after"]` MW. These regions have almost no large solar plants, so their balance solar is almost all rooftop. At noon in early 2026 it was `{python} N["rt_n_gap"]`% below the load data's rooftop estimate in the North and `{python} N["rt_s_gap"]`% below in the South. Taken together, the two files imply that large plants there produced less than nothing in `{python} N["rt_n_below"]`% and `{python} N["rt_s_below"]`% of midday hours. Net load is not affected, because the balance adds its estimate to demand and solar alike. What the two files leave uncertain is the split between rooftop and large plants. See [data issue 19](#data-issues).
+:::
+
+```{python}
+#| column: screen
+art.satellite_band()
+```
+
+### Weather and the evening climb
+
+Clouds change the evening problem, as the satellite loops above show. We measured daily sunshine where Brazil's solar capacity is registered (large plants at their own locations, rooftop systems by municipality) with INPE's satellite estimate of surface solar irradiance (GL1.2, from GOES satellite images). Then we compared each day with others in the same month, to remove the seasons.
+
+```{python}
+ch.ramp_vs_sunshine()
+```
+
+On sunnier days the evening climb is larger: `{python} N["w_slope"]` GW more for each 0.1 step of the clear-sky index (95% confidence interval `{python} N["w_ci_lo"]` to `{python} N["w_ci_hi"]` GW). The sunniest fifth of days averaged `{python} N["w_q_sunny"]` GW. The cloudiest fifth averaged `{python} N["w_q_cloudy"]` GW.
+
+The difference comes from three places. On sunny days solar falls further by evening (`{python} N["w_split_diff_solar"].lstrip("+-")` GW more). Demand also climbs more from midday to evening (`{python} N["w_split_diff_demand"].lstrip("+-")` GW more). Wind helps: on those evenings it rises `{python} N["w_split_diff_wind"].lstrip("+-")` GW more than on cloudy ones. Hydro covers the rest (`{python} N["w_split_diff_hydro"].lstrip("+-")` GW more). These are associations across `{python} N["w_days"]` days, not proof of cause.
+
+::: {.callout-how}
+**How we know.** Satellite sunshine at rooftop locations tracks ONS's rooftop estimate closely (within-month correlation `{python} N["w_rooftop_r"]`). Sunshine at large plants barely tracks their reported output (`{python} N["w_utility_r"]`). The likely reason is curtailment: on sunny days the grid operator limits large plants at midday. We have not yet tested this against ONS's curtailment data. See [data issue 15](#data-issues).
+:::
+
+### Why it works this way
+
+:::: {.policy}
+**Who decides.** The Ministry of Mines and Energy (MME) sets policy. The regulator, ANEEL, writes the rules. The grid operator, ONS, decides hour by hour which large plants run. CCEE runs the power auctions. Congress has also written plant requirements into law.
+
+**Key decisions**
+
+::: {.timeline}
+- **April 2019.** Brazil ends daylight saving time ([Decreto 9.772/2019](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D9772.htm)).
+- **July 2021.** The law that privatised Eletrobras requires 8,000 MW of new gas plants in four regions. They must have at least 70% "inflexibility": that share of their output runs whether or not the grid needs it ([Lei 14.182/2021](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14182.htm), art. 1).
+- **November 2025.** A power-sector reform sets rules for energy storage. It also limits contracting under the Eletrobras law to "the need identified by sector planning" ([Lei 15.269/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15269.htm)).
+- **November 2025.** The same reform pays wind and solar plants for output cut since September 2023 because of transmission outages or reliability limits, if they sign a deal that ends their legal claims. Cuts caused by surplus power, more than demand can use, are excluded from the charge that pays for curtailment ([Lei 10.848/2004](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.848.htm), art. 1º-B and art. 10).
+- **August 2026.** The ministry's 2026 action agenda has 27 measures in three groups. One is *Atendimento à Ponta/Rampa da Carga*: meeting the peak and the load ramp. Another is meeting minimum load. Its 31 August report says ONS studies do not support daylight saving time for 2026/27 ([MME](https://www.gov.br/mme/pt-br/assuntos/secretarias/secretaria-nacional-energia-eletrica/agenda-estrategica-eletroenergetica-2026/RELATRIODEMONITORAMENTO_AGENDA__2TRIM_MINv310826vf3.pdf)).
+- **December 2026.** Brazil's first battery auctions contract 2,997 MW in 93 projects: 2,172 MW on 2 December, with national-content rules, and 824 MW on 4 December, without them. The first auction's contracts run for 15 years from August 2028. ANEEL still has to confirm the results ([ANEEL](https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-baterias-realizado-hoje-contrata-824-mw-em-baterias-e-preve-r-5-51-bilhoes-em-investimentos)).
+:::
+
+**Open questions**
+
+- Who should carry the cost of wind and solar output that the grid cannot use?
+- How much of the 8,000 MW of gas will planners now judge necessary?
+
+**What our data adds.** On the average day in early 2026, hydro met `{python} N["br_2026_split_hydro"].lstrip("+")` GW of the evening climb and thermal plants `{python} N["br_2026_split_thermal_mixed"].lstrip("+")` GW. Thermal output was almost flat across the day. Gas plants with 70% inflexibility would also run at noon, when solar output peaks. The batteries now contracted will be Brazil's first test of a different tool for the same climb.
+::::
+
+### What this data cannot see
+
+- **Fuel inside "thermal".** ONS reports gas, coal, oil, biomass and nuclear as one hourly total. We cannot say which fuel moves at sunset.
+- **Rooftop output.** It is an ONS estimate, not a meter reading, and ONS's two published estimates differ by region (issue 19).
+- **Curtailment.** Wind and solar output that was available but cut is not in these series.
+- **Water.** Reservoir levels and spillage are not part of this analysis.

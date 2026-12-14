@@ -1,0 +1,103 @@
+```{python}
+#| column: screen
+art.panel_plain(
+    anchor="how-we-know",
+    nav="How we know",
+    kicker="Behind the numbers",
+    title="How we know",
+    sub="Sources, definitions, checks, known problems, and how AI was used.",
+)
+```
+
+```{python}
+#| include: false
+import json
+
+import pandas as pd
+
+V = json.loads((ch.PROC / "validation.json").read_text())
+T = V["solar_timing"]
+# The render stops if any month we publish fails the timing check (DATA_ISSUES.md, issue 18).
+assert not T["flagged_published"], T["flagged_published"]
+timing_worst = max(abs(v) for g in ("BR", "DE", "IN") for v in T["published"][g].values())
+ca_late = [pd.Timestamp(m).strftime("%B %Y") for m in (T["flagged_eia930_ciso"][0], T["flagged_eia930_ciso"][-1])]
+issues = (ch.ROOT / "DATA_ISSUES.md").read_text().splitlines()
+n_issues = sum(1 for line in issues if re.match(r"^\| \d+ \|", line))
+hourly_mb = (ch.PROC / "hourly.parquet").stat().st_size / 1e6
+```
+
+### Method in brief
+
+- **Hourly, on local clocks.** All series are averaged to hours that start on the hour. We keep UTC and local time. Daily profiles use local time, as Ember does.
+- **Common categories.** Each publisher's fuel types are mapped to one list: nuclear, coal, gas, thermal (Brazil only, all fuels), hydro, wind, solar, batteries, pumped storage, net imports, other. Storage and imports are net: positive when they supply the grid.
+- **Net load** = demand minus wind and solar.
+- **Evening climb** = each day's evening peak of net load (4pm to midnight) minus its midday low (9am to 3pm). **Steepest 3 hours** = the largest rise over three consecutive hours, matched by clock time, never across a missing hour.
+- **Who meets the climb** = each source's output at the evening peak minus its output at the midday low, averaged over days. The residual shows how well the balance closes.
+- **Periods:** January-June 2023 and January-June 2026, to match Ember's August 2026 report. January-June 2024 and 2025 appear in the duck lab, to show the years in between; California has none (issue 18). India's data end on 24 June 2025: by source for January-June 2023, net load only for 2024 and 2025 (issue 20). Emissions by hour use the latest 12 complete months, December 2025 to November 2026 (California from 16 December 2025).
+- **Emissions:** life-cycle factors per source from Ember's monthly data for each country (United States values for California).
+- **Weather:** daily satellite irradiance (INPE GL1.2) averaged where solar capacity is registered (rooftop systems by municipality), divided by clear-sky irradiance (pvlib) to remove the seasons. Regressions use month and weekday fixed effects with Newey-West errors.
+- **Satellite loops:** GOES-19 visible images from INPE. The two example days follow a stated rule, not a choice by eye: a day counts as clear only if both solar fleets (large plants, and rooftop and small systems) were sunny, and as cloudy only if both were cloudy. Weekdays only, holidays excluded. The images then check the rule: the share of each fleet under bright cloud is measured in the first frame, and the page is not built if the cloudy day is not the cloudier one for both fleets.
+- **Art from data.** The opening landscape is Brazil's net load on an average day, from midnight to midnight, drawn as a ridge, with the sun at the average sunset time. Each chapter opens with its own average day: net load as a line, and the sources that meet its evening as coloured areas on the same scale. India's opener uses January-June 2023, the latest months with a split by source. The coloured band above the explainer is the sky at the sun's average height each hour (pvlib). The duck's eye and beak, the stars, the house lights and the sun sinking as you scroll are decoration.
+
+### Checks against Ember's published figures
+
+```{python}
+ch.validation_table()
+```
+
+Our California figure matches Ember's "more than a quarter" for 2026 and sits 0.7 points above Ember's 6.8% for 2023. Germany's noon solar share depends on how hours are averaged: 52.6% as a ratio of totals, 56.4% as an average of daily shares, against Ember's 55%. Ember does not publish which it used. India's fossil output in early 2023 matches Ember's within 1 GW at both points Ember gives.
+
+### Other checks
+
+- **Brazil:** ONS hourly hydro, summed by month, equals Ember's monthly hydro for Brazil within 0.1% in all 42 months from May 2023. The hourly balance closes to 0.0%. Timestamps were tested against the sun's position: hour-start fits (correlation 0.98 against 0.93 for hour-end, Southeast).
+- **California:** EIA-930 battery output against CAISO's own five-minute files: correlation 0.998, median difference 1 MW. CAISO's battery record of 12,990 MW (9 July 2026, 8:20pm) appears in its files as `{python} N["ca_record_mw"]` MW at `{python} N["ca_record_at"]`.
+- **Germany:** Energy-Charts against the regulator's SMARD data: correlation above 0.999 for solar, wind and demand over 4,535 hours, with no time shift.
+- **India:** every file matches the SHA-256 fingerprint Mendeley publishes for it. The control-room readings drop to zero for a minute or two a few times a month, so each hour takes the median of its 360 readings; a day-long stuck hydro reading is removed (issue 20).
+- **Timing against the sun:** for every grid and month, we compare when solar output peaks with when clear-sky sunshine peaks. Brazil, Germany and India stay within `{python} f"{timing_worst:.2f}"` hours in every month. EIA's California data run about an hour late from `{python} ca_late[0]` to `{python} ca_late[1]`, which is how we found issue 18. Every month we publish passes, and the page will not build if one fails.
+- **Two independent calculations:** `{python} len(V['two_ways'])` headline numbers were recomputed in SQL (duckdb) straight from the hourly file. `{python} N["two_ways_ok"]` match the main pipeline exactly.
+- **Downloads:** every raw file is logged with its URL, size and SHA-256 fingerprint. Satellite files are checked against the fingerprints INPE publishes.
+
+### Data issues {#data-issues}
+
+Problems we found in the source data, and in our own code, and what we did about each: `{python} n_issues` so far.
+
+```{python}
+#| output: asis
+lines = issues[1:]  # drop the file's title
+cut = next(i for i, line in enumerate(lines) if line.startswith("## "))
+print("\n".join(lines[:cut]))
+print('\n<details class="long"><summary>Each issue in full: what we saw, how we know, what we did</summary>\n')
+print("\n".join(("##" + line) if line.startswith("#") else line for line in lines[cut:]))
+print("\n</details>\n")
+```
+
+### Sources and licences
+
+```{python}
+#| output: asis
+print('<details class="long"><summary>Every source, its licence, and whether we redistribute it</summary>\n')
+ch.markdown_file("DATA_LICENCES.md", demote=2)
+print("\n</details>\n")
+```
+
+### Downloads
+
+- [Hourly data, all four grids](downloads/hourly.parquet) (Parquet, about `{python} f"{hourly_mb:.0f}"` MB): grid, hour (UTC and local), category, MW, source.
+- [Headline numbers](downloads/summary.json) and [validation results](downloads/validation.json) (JSON).
+- Every chart has a "Data table" link with its own CSV.
+
+### How AI was used
+
+This project was built with Claude Code (Anthropic), an AI coding assistant, working under the author's direction. It drafted code, tests and text, and proposed sources and methods. The author set the questions and the scope, approved the plan and reviewed the results. Choices the AI made on its own are listed, with reasons, in the project's `DECISIONS.md`. Safeguards:
+
+- tests with known answers gate every data transform;
+- headline numbers are recomputed a second way, in SQL;
+- most numbers in the text are inserted by code from the pipeline's outputs, so text and data cannot drift apart;
+- every policy statement links to its source, primary where we could read it, and is listed in a claims register with a confidence level;
+- every commit carries an AI co-author line.
+
+AI tools make mistakes. Two of the data issues above were bugs in AI-written code, caught by these checks.
+
+### About this project
+
+Built in December 2026 by Raphael Moura, a meteorologist and satellite-data specialist in Rio de Janeiro. Data: ONS, ANEEL, IBGE, INPE, EIA, Energy-Charts, Grid-India's control-room readings (via Mendeley Data) and Ember. Map outlines: Natural Earth. All code and derived data are open, in the [project's repository]({{< var repo >}}). To report an error, open an issue there.

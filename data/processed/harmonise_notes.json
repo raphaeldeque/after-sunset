@@ -1,0 +1,20 @@
+{
+  "br_interchange": {
+    "sign": -1,
+    "median_abs_residual_mw": {
+      "+1": 25.5,
+      "-1": 0.0
+    }
+  },
+  "de_trade": {
+    "sign": 1,
+    "median_abs_residual_mw": {
+      "+1": 2909.7,
+      "-1": 11053.1
+    }
+  },
+  "excluded_rows": {
+    "CA 2024-01-01 to 2025-12-15 (DATA_ISSUES.md issue 18)": 90076
+  },
+  "duplicate_rows": {}
+}

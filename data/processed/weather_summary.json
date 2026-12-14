@@ -1,0 +1,112 @@
+{
+  "n_days": 682,
+  "capacity_mw_dec2026": {
+    "utility": 23555,
+    "rooftop": 55767
+  },
+  "combined_weights": {
+    "utility": 0.297,
+    "rooftop": 0.703
+  },
+  "check1_ons_utility_vs_gl_utility": {
+    "within_month_corr": 0.072,
+    "mw_per_10_wm2": 25.5,
+    "p": 0.05202620639872941,
+    "n": 682
+  },
+  "check1_ons_rooftop_vs_gl_rooftop": {
+    "within_month_corr": 0.93,
+    "mw_per_10_wm2": 285.5,
+    "p": 0.0,
+    "n": 682
+  },
+  "check1_ons_solar_vs_gl_combined": {
+    "within_month_corr": 0.458,
+    "mw_per_10_wm2": 233.3,
+    "p": 2.229338018105518e-42,
+    "n": 682
+  },
+  "fleets_csi_within_month_corr": 0.351,
+  "fleets_csi_days": 682,
+  "check2_duck_depth_vs_csi": {
+    "mw_per_0.1_csi": 1226.0,
+    "ci95": [
+      724.1,
+      1728.0
+    ],
+    "p": 1.6919809874975755e-06,
+    "n": 682,
+    "within_month_corr": 0.219
+  },
+  "duck_depth_by_csi_anomaly_quintile_mw": {
+    "cloudiest 20%": 35324.0,
+    "2": 35461.0,
+    "3": 36161.0,
+    "4": 36282.0,
+    "sunniest 20%": 37248.0
+  },
+  "duck_split_by_csi_anomaly_quintile_mw": {
+    "cloudiest 20%": {
+      "demand": 9268.0,
+      "solar": -32366.0,
+      "wind": 6309.0,
+      "hydro": 34081.0,
+      "thermal_mixed": 1124.0,
+      "imports_net": 119.0,
+      "residual": 0.0
+    },
+    "2": {
+      "demand": 10013.0,
+      "solar": -32173.0,
+      "wind": 6725.0,
+      "hydro": 34356.0,
+      "thermal_mixed": 1095.0,
+      "imports_net": 62.0,
+      "residual": -51.0
+    },
+    "3": {
+      "demand": 10654.0,
+      "solar": -32472.0,
+      "wind": 6965.0,
+      "hydro": 35019.0,
+      "thermal_mixed": 1110.0,
+      "imports_net": 28.0,
+      "residual": 3.0
+    },
+    "4": {
+      "demand": 11225.0,
+      "solar": -32602.0,
+      "wind": 7545.0,
+      "hydro": 35204.0,
+      "thermal_mixed": 1105.0,
+      "imports_net": 22.0,
+      "residual": -49.0
+    },
+    "sunniest 20%": {
+      "demand": 11768.0,
+      "solar": -34076.0,
+      "wind": 8596.0,
+      "hydro": 36020.0,
+      "thermal_mixed": 1203.0,
+      "imports_net": 53.0,
+      "residual": -27.0
+    }
+  },
+  "check2_evening_ramp_3h_vs_csi": {
+    "mw_per_0.1_csi": 1796.7,
+    "ci95": [
+      1410.7,
+      2182.7
+    ],
+    "p": 7.332586094881062e-20,
+    "n": 682,
+    "within_month_corr": 0.321
+  },
+  "evening_ramp_3h_by_csi_anomaly_quintile_mw": {
+    "cloudiest 20%": 23858.0,
+    "2": 24038.0,
+    "3": 25112.0,
+    "4": 25506.0,
+    "sunniest 20%": 26947.0
+  }
+}

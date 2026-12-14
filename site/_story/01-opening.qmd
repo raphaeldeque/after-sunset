@@ -1,0 +1,23 @@
+```{python}
+#| column: screen
+art.panel_ridge(
+    "BR",
+    home=True,
+    anchor="top",
+    nav="Start",
+    kicker="An open-data story",
+    title="After Sunset",
+    sub="How four power grids keep the lights on when solar fades: Brazil's reservoirs, California's batteries, Germany's neighbours and India's coal.",
+)
+```
+
+::: {.lead #start}
+Solar is now the cheapest source of electricity in much of the world. It also stops at sunset, while demand often peaks in the early evening. This story uses open hourly data to show how four very different grids handle that evening, and the policy choices behind each answer.
+:::
+
+### Four grids, four answers (January to June 2026)
+
+```{python}
+#| column: page
+art.gallery()
+```

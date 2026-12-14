@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-14T13:36:41+00:00",
+  "endpoints": {
+    "grid-india.in": {
+      "status": null,
+      "ok": false,
+      "error": "ConnectionError"
+    },
+    "webapi.grid-india.in": {
+      "status": null,
+      "ok": false,
+      "error": "ConnectionError"
+    },
+    "cea.nic.in": {
+      "status": 200,
+      "ok": true
+    },
+    "npp.gov.in": {
+      "status": 200,
+      "ok": true
+    }
+  },
+  "manual_files": 0,
+  "mode": "ember_published_figures"
+}

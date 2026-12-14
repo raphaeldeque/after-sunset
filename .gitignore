@@ -1,0 +1,29 @@
+# Raw downloads: large, re-fetched by the pipeline and listed with SHA-256 in data/manifest.csv
+data/raw/
+data/manual/
+*.part
+
+# Large or cache-like processed files (rebuilt by the pipeline)
+data/processed/gl_monthly_maps.npz
+data/processed/ibge_municipality_centroids.csv
+
+# Logs and run state
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Quarto
+site/_site/
+site/.quarto/
+site/**/*_files/
+site/**/*.quarto_ipynb
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

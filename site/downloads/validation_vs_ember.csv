@@ -1,0 +1,17 @@
+Ember figure,Ours,Ember,Hours,Our definition
+"California solar + batteries, share of 7-9pm (H1 2023)",7.5%,6.8%,19:00-20:59,EIA-930: demand excl. charging (net generation - interchange)
+"California solar + batteries, share of 7-9pm (H1 2023)",7.3%,6.8%,19:00-20:59,EIA-930: demand as reported (incl. battery charging)
+"California solar + batteries, share of 7-9pm (H1 2026)",27.5%,> 25%,19:00-20:59,EIA-930: demand excl. charging (net generation - interchange)
+"California solar + batteries, share of 7-9pm (H1 2026)",26.4%,> 25%,19:00-20:59,EIA-930: demand as reported (incl. battery charging)
+"California solar + batteries, share of 7-9pm (H1 2023)",8.2%,6.8%,19:00-20:59,CAISO files (cross-check): CAISO demand
+"California solar + batteries, share of 7-9pm (H1 2023)",7.9%,6.8%,19:00-20:59,CAISO files (cross-check): total supply
+"California solar + batteries, share of 7-9pm (H1 2023)",9.4%,6.8%,19:00-20:59,CAISO files (cross-check): local generation
+"California solar + batteries, share of 7-9pm (H1 2026)",28.8%,> 25%,19:00-20:59,CAISO files (cross-check): CAISO demand
+"California solar + batteries, share of 7-9pm (H1 2026)",28.4%,> 25%,19:00-20:59,CAISO files (cross-check): total supply
+"California solar + batteries, share of 7-9pm (H1 2026)",34.8%,> 25%,19:00-20:59,CAISO files (cross-check): local generation
+Germany solar share at noon (H1 2026),56.4%,55.0%,12:00-12:59,"public load, mean of daily shares"
+Germany solar share at noon (H1 2026),52.6%,55.0%,12:00-12:59,public load
+Germany solar share at noon (H1 2026),47.3%,55.0%,12:00-12:59,public generation
+Germany solar share at noon (H1 2026),60.0%,55.0%,12:00-12:59,total load incl. self-consumption (total solar)
+"India fossil generation, average day (GW) (H1 2023)",134.2 GW,135 GW,13:00-13:59,"coal and lignite plus gas, NLDC SCADA, hourly medians"
+"India fossil generation, average day (GW) (H1 2023)",145.7 GW,146 GW,17:00-06:59,"coal and lignite plus gas, NLDC SCADA, hourly medians"

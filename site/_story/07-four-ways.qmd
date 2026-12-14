@@ -1,0 +1,62 @@
+```{python}
+#| column: screen
+art.panel_layers(
+    anchor="four-ways",
+    nav="Compared",
+    kicker="Chapter 6",
+    title="Four ways through sunset",
+    sub="Same problem, four answers, different costs and risks.",
+)
+```
+
+### Side by side
+
+| | Brazil | California | Germany | India |
+|---|---|---|---|---|
+| Main evening resource | Hydropower with reservoirs | Batteries, then imports | Wind, coal, imports, pumped storage | Coal, then hydro |
+| Evening climb of net load, Jan-Jun 2026 | `{python} N["br_2026_duck"]` GW (`{python} N["br_2026_duck_pct"]`% of demand) | `{python} N["ca_2026_duck"]` GW (`{python} N["ca_2026_duck_pct"]`%) | `{python} N["de_2026_duck"]` GW (`{python} N["de_2026_duck_pct"]`%) | Jan-Jun 2025: `{python} N["in_2025_duck"]` GW (`{python} N["in_2025_duck_pct"]`%). 2026: not measured |
+| Steepest 3 hours | `{python} N["br_2026_ramp"]` GW | `{python} N["ca_2026_ramp"]` GW | `{python} N["de_2026_ramp"]` GW | `{python} N["in_2025_ramp"]` GW (Jan-Jun 2025) |
+| Largest share at 7-9pm | Hydro `{python} N["br_2026_eve_hydro"]`% | Batteries `{python} N["ca_2026_eve_battery"]`% | Wind `{python} N["de_2026_eve_wind"]`%, coal `{python} N["de_2026_eve_coal"]`% | Coal `{python} N["in_2023_eve_coal"]`% (Jan-Jun 2023) |
+| Carbon intensity, noon → 8pm (g CO₂e/kWh, last 12 months) | `{python} N["br_co2_noon"]` → `{python} N["br_co2_20h"]` | `{python} N["ca_co2_noon"]` → `{python} N["ca_co2_20h"]` | `{python} N["de_co2_noon"]` → `{python} N["de_co2_20h"]` | `{python} N["in_co2_noon_2023"]` → `{python} N["in_co2_20h_2023"]` (Jan-Jun 2023) |
+| What the hourly data cannot see | Which thermal fuel runs | Rooftop solar behind the meter | Batteries | Anything after June 2025; the split by source after 2023 |
+
+```{python}
+ch.duck_compare("h1_2026")
+```
+
+California's net load swings by more than its average demand every day. In gigawatts, India's climb is the largest (`{python} N["in_2025_duck"]` GW in early 2025, the latest we could measure), then Brazil's. Germany's sits in between as a share of demand, and it is cushioned by trade with its neighbours.
+
+### Clean noon, dirtier evening?
+
+```{python}
+ch.emissions_by_hour("last12")
+```
+
+In Brazil, the evening is about as clean as noon: hydro replaces solar, and both have low life-cycle emissions. In California, carbon intensity roughly doubles from noon to 8pm, as gas and imports return. In Germany it rises by about three quarters, as coal and gas fill in. India is not in the chart, because its data end in 2025. In early 2023 its intensity rose from `{python} N["in_co2_noon_2023"]` g at noon to `{python} N["in_co2_20h_2023"]` g at 8pm, from a much higher base. The figures cover generation inside each area. They leave out imports and storage, which carry the emissions of wherever their power came from.
+
+### What other countries can learn
+
+Each grid met the same problem with what it already had, then wrote rules to fill the gaps.
+
+- **Existing hydro can act as a daily battery.** Brazil's reservoirs follow the sun because one operator dispatches every large plant. It depends on rain and on central planning.
+- **Procurement orders can build storage fast.** California ordered 11,500 MW of new capacity in 2021, after the 2020 outages. By early 2026, batteries met `{python} N["ca_2026_eve_battery"]`% of demand from 7pm to 9pm.
+- **Neighbours are a resource.** Germany exports at noon and imports in the evening. That works only while neighbours have power to spare at that hour.
+- **Old plants can flex, within limits.** India's evening climb reached `{python} N["in_2025_duck"]` GW in early 2025. In 2023, coal met more than half of it and hydro most of the rest. India's rules now push for deeper turndown and for new storage.
+- **Prices can move the problem.** India's solar-hour tariffs, California's export credits and Germany's negative-price rule each push demand or output towards the hours when the grid needs it.
+
+Each answer carries a different risk: hydro depends on rain, batteries on how many hours they last, imports on neighbours' choices, and coal on emissions and wear.
+
+### Why not China?
+
+China produced `{python} N["cn_solar_share"]`% of the world's solar electricity in 2025 (Ember), so it would be the obvious fifth grid. We searched in English and Chinese and found no open, measured hourly data by source, for the country or for its provinces. The official statistics we found are monthly or coarser. Ember's own report estimates China's hourly shape "from representative profiles", scaled to its monthly solar share. The open hourly datasets we found are modelled: one recent set of provincial load curves is "derived from meteorological variables" ([Yi and others, 2026](https://doi.org/10.1038/s41597-026-07327-8)). A China chapter would rest on a model, not on measurements.
+
+China also keeps one official time, Beijing time, across `{python} N["cn_lon_span"]` degrees of longitude. Averaged over 2025, the sun was highest at `{python} N["cn_noon_shanghai"]` in Shanghai and at `{python} N["cn_noon_urumqi"]` in Ürümqi. A national average day would blend evenings that start more than two hours apart.
+
+### What to watch in 2027
+
+- **Brazil.** ANEEL's confirmation of the December battery auctions. The El Niño that MME added to its agenda in August 2026: evening hydro depends on rain. The yearly decision on daylight saving time.
+- **California.** Whether new batteries last longer into the night, and how the earlier end of federal credits for new solar changes the midday surplus.
+- **Germany.** The coal exit review, now expected in late spring or early summer 2027. Results of the second capacity tender, expected by 23 February 2027.
+- **India.** Tenders under the 92 GWh storage scheme, and how many states apply solar-hour tariffs.
+
+Every policy statement in this story has a row in the project's claims register (`CLAIMS.csv`), with its source, date and how we checked it.

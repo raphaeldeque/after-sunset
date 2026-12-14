@@ -1,0 +1,88 @@
+```{python}
+#| column: screen
+art.panel_day(
+    "IN",
+    anchor="india",
+    nav="India",
+    kicker="Chapter 5",
+    title="India: coal bends, then climbs",
+    sub="Coal and hydro step back at midday and climb again after sunset.",
+    window="h1_2023",
+)
+```
+
+::: {.lead}
+Grid-India's website refused connections from Brazil, and we did not try to get around that. But its control room's own readings are open: researchers at IIT Guwahati and POWERGRID deposited them on Mendeley Data under CC BY 4.0. They show India's grid by source to December 2023, and demand, wind and solar to `{python} N["in_last_day"]`. For 2026 we quote Ember.
+:::
+
+### An average day in 2023
+
+```{python}
+ch.typical_day("IN", "h1_2023")
+```
+
+Coal (red) supplies most of India's power at every hour. Solar (yellow) peaks around noon, and fossil output falls to `{python} N["in_2023_h13_fossil"]` GW at 1pm. By 7pm it is back up to `{python} N["in_2023_h19_fossil"]` GW. These readings match Ember's for the same months: `{python} N["in_ember_1pm_ours"]` GW of fossil output at 1pm against Ember's `{python} N["in_ember_1pm"]` GW, and `{python} N["in_ember_night_ours"]` GW on average from 5pm to 7am against the `{python} N["in_ember_night"]` GW that Ember's figures imply.
+
+### Who meets the evening climb
+
+```{python}
+ch.ramp_split("IN", "h1_2023")
+```
+
+Between the midday low and the evening peak, coal adds `{python} N["in_2023_split_coal"].lstrip("+")` GW and hydro `{python} N["in_2023_split_hydro"].lstrip("+")` GW. Hydro supplies only `{python} N["in_2023_eve_hydro"]`% of demand from 7pm to 9pm, against `{python} N["in_2023_eve_coal"]`% for coal. Yet it covers `{python} f'{100 * float(N["in_2023_split_hydro"]) / float(N["in_2023_duck"]):.0f}'`% of the climb. "Coal" is the short answer for India's evenings. Coal and hydro is the accurate one.
+
+### The climb grew by two thirds in two years
+
+```{python}
+ch.net_load_then_now("IN", before="h1_2023", after="h1_2025")
+```
+
+The evening climb of net load averaged `{python} N["in_2023_duck"]` GW a day in early 2023, `{python} N["in_2024_duck"]` GW in 2024 and `{python} N["in_2025_duck"]` GW in 2025, to 24 June. That is `{python} N["in_2025_duck_pct"]`% of average demand. The 2024-2025 file has no split by source, so we cannot say how much of the extra climb coal met.
+
+### 2026: Ember's figures
+
+```{python}
+ch.tiles([
+    ("Fossil generation at 1pm", "125 GW", "Average day, Jan-Jun 2026. Around 10 GW below the 135 GW of Jan-Jun 2023."),
+    ("Fossil generation at 7pm", "174 GW", "The evening peak on the same average day."),
+    ("Average, 5pm to 7am", "168 GW", "Up 22 GW from Jan-Jun 2023."),
+])
+```
+
+In Ember's words: "After sunset, however, India uses more coal than ever." The gap between the midday low and the evening peak "stood at nearly 50 GW in H1 2026, the equivalent of more than 70 new coal power units." And: "On the sunniest days, coal power in India is already hitting a technical minimum, forcing wind and solar curtailment to keep coal plants online at midday." Ember's 50 GW is a swing in fossil output. Our climb is in net load, which hydro and other sources also meet, so the two are not the same measure.
+
+Source: Kostantsa Rangelova, [*Batteries have unlocked the era of anytime solar*](https://ember-energy.org/latest-insights/batteries-have-unlocked-the-era-of-anytime-solar), Ember, 12 August 2026, CC BY-SA 4.0. Figures are Ember's, not ours.
+
+### What this means
+
+India's coal plants do part of the work that reservoirs do in Brazil and batteries do in California. They turn down at midday and back up in the evening. Coal units are built to run steadily. Running them at low output for hours wears them and lowers their efficiency, and there is a floor below which a unit cannot safely go.
+
+### Why it works this way
+
+:::: {.policy}
+**Who decides.** The Ministry of Power sets policy. The Central Electricity Authority (CEA) sets technical standards and plans the system. Central and state regulators set tariffs. Grid-India runs the national grid. State distribution companies buy most of the power.
+
+**Key decisions**
+
+::: {.timeline}
+- **January 2023.** A CEA regulation asks coal units to be able to run down to 40% of their rated output, phased in by a CEA plan ([CEA](https://cea.nic.in/regulations/central-electricity-authority-flexible-operation-of-coal-based-thermal-power-generating-units-regulations-2023/?lang=en)).
+- **June 2023.** Time-of-day tariffs: during solar hours set by each state, prices must be at least 20% below the normal tariff, and peak prices at least 10% to 20% above it. Commercial and industrial users of 10 kW and above come first, from April 2024 ([Ministry of Power, via PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=1934673)).
+- **February 2025.** The Ministry of Power advises that future solar tenders include two-hour storage equal to 10% of the solar capacity ([pv magazine](https://www.pv-magazine.com/2025/02/20/india-mandates-co-locating-energy-storage-with-solar-projects/)).
+- **June 2025.** A second funding round supports 30 GWh of batteries, and transmission-charge waivers for storage are extended ([Energy-Storage.news](https://www.energy-storage.news/india-adds-30gwh-to-vgf-battery-storage-support-scheme-extends-transmission-charge-waivers/)).
+- **November 2026.** The Cabinet approves ₹14,500 crore to support 92 GWh of storage by 2030-31: 60 GWh of pumped hydro, 30 GWh of batteries and 2 GWh of other technologies ([PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2332486)).
+:::
+
+**Open questions**
+
+- How low can coal units go, and at what cost in wear and efficiency?
+- Will states set solar-hour tariffs that move enough demand to midday?
+
+**What our data adds.** In early 2023, coal met `{python} N["in_2023_split_coal"].lstrip("+")` GW of a `{python} N["in_2023_duck"]` GW evening climb, and hydro `{python} N["in_2023_split_hydro"].lstrip("+")` GW. By early 2025 the climb was `{python} N["in_2025_duck"]` GW. If the 30 GWh of batteries in the 2026 scheme were built as two-hour systems, they could deliver about 15 GW for two hours: under a third of the 2025 climb.
+::::
+
+### What this data cannot see
+
+- **Anything after `{python} N["in_last_day"]`,** and the split by source after December 2023.
+- **Who published it.** The files are a researchers' deposit of Grid-India's control-room readings, not an official release. The deposit's title says it runs to June 2025, and its description says to December 2023 (How we know, issue 20).
+- **Glitches.** The readings drop to zero for a minute or two a few times a month, and the hydro reading was stuck at zero for a day in January 2023. We use the median of each hour and drop stuck readings.
+- **Trade and small sources.** The six totals add up to slightly more than demand: a median of `{python} N["in_gap_median"]` GW. Exchanges with Nepal, Bhutan and Bangladesh, and sources outside these totals, are not shown separately.
