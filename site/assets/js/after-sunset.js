@@ -67,6 +67,9 @@
     bar.appendChild(inner);
     bar.appendChild(prog);
     document.body.appendChild(bar);
+    // Its height, for things that stick under it (the explainer's picture on phones).
+    function railHeight() { root.style.setProperty("--rail-h", bar.offsetHeight + "px"); }
+    railHeight();
 
     var ticking = false, last = -1;
     function update() {
@@ -95,7 +98,7 @@
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", function () { railHeight(); update(); });
     update();
   }
 
@@ -129,24 +132,31 @@
       var spec = node.nextElementSibling;
       if (!spec) return;
       if (!window.Plotly) { window.setTimeout(function () { draw(node); }, 250); return; } // still loading
-      var fig = JSON.parse(spec.textContent);
-      var m = (fig.layout && fig.layout.meta) || {}, w = node.clientWidth || 600;
+      var fig = JSON.parse(spec.textContent), L = fig.layout = fig.layout || {};
+      var m = L.meta || {}, w = node.clientWidth || 600;
       if (m.aspect) {  // maps: height follows width, so a phone gets no empty band
-        fig.layout.height = Math.min(m.maxHeight || 9999, Math.round(w * m.aspect + (m.extra || 0)));
-        node.style.minHeight = fig.layout.height + "px";
+        L.height = Math.min(m.maxHeight || 9999, Math.round(w * m.aspect + (m.extra || 0)));
       }
-      if (m.narrow && w < (m.narrow.below || 560)) {  // small screens: shorter labels, smaller marks
-        if (m.narrow.annotations) fig.layout.annotations = m.narrow.annotations;
-        (m.narrow.restyle || []).forEach(function (r) {
-          var tr = fig.data[r[0]];
-          Object.keys(r[1]).forEach(function (path) {
-            var keys = path.split("."), o = tr;
-            for (var i = 0; i < keys.length - 1; i++) { o[keys[i]] = o[keys[i]] || {}; o = o[keys[i]]; }
-            o[keys[keys.length - 1]] = r[1][path];
-          });
-        });
+      if (m.narrow && w < (m.narrow.below || 560)) {  // phones: tighter margins, labels that fit
+        if (m.narrow.annotations) L.annotations = m.narrow.annotations;
+        setPaths(L, m.narrow.layout || {});
+        (m.narrow.restyle || []).forEach(function (r) { setPaths(fig.data[r[0]], r[1]); });
       }
-      window.Plotly.newPlot(node, fig.data, fig.layout, { displayModeBar: false, responsive: true, scrollZoom: false });
+      if (L.height) node.style.minHeight = L.height + "px";
+      // A swipe over a chart must scroll the page, so nothing zooms or pans; a tap shows values.
+      L.dragmode = false;
+      ["xaxis", "yaxis"].forEach(function (k) { L[k] = L[k] || {}; });
+      Object.keys(L).forEach(function (k) { if (/^[xy]axis\d*$/.test(k)) L[k].fixedrange = true; });
+      window.Plotly.newPlot(node, fig.data, L, {
+        displayModeBar: false, responsive: true, scrollZoom: false, doubleClick: false, showTips: false
+      });
+    }
+    function setPaths(obj, paths) {  // {"margin.l": 34} sets obj.margin.l
+      Object.keys(paths).forEach(function (path) {
+        var keys = path.split("."), o = obj;
+        for (var i = 0; i < keys.length - 1; i++) { o[keys[i]] = o[keys[i]] || {}; o = o[keys[i]]; }
+        o[keys[keys.length - 1]] = paths[path];
+      });
     }
     once($$(".plotly-lazy"), draw, { rootMargin: "900px 0px" });
   }
@@ -154,8 +164,11 @@
   // ---------------------------------------------------------------- scrollytelling explainer
   function scrolly() {
     $$(".scrolly").forEach(function (sec) {
-      var layers = $$(".ly", sec), steps = $$(".scrolly-step", sec);
+      var layers = $$(".ly", sec), steps = $$(".scrolly-step", sec), graphic = $(".scrolly-graphic", sec);
+      var cur = 0, ticking = false;
       function set(n) {
+        if (n === cur) return;
+        cur = n;
         sec.setAttribute("data-step", n);
         layers.forEach(function (l) {
           var from = +(l.getAttribute("data-from") || 1), to = +(l.getAttribute("data-to") || 99);
@@ -165,13 +178,26 @@
         });
         steps.forEach(function (s) { s.classList.toggle("active", +s.getAttribute("data-step") === n); });
       }
-      if (!hasIO) return; // without it, every layer stays visible: the final picture
+      // A step starts when its top passes a line. Side by side (desktop), the line is just below
+      // the middle of the screen. Stacked (phones), the picture stays at the top and the cards
+      // pass beneath it, so the line sits in the space under the picture.
+      function update() {
+        ticking = false;
+        var vh = window.innerHeight, line = 0.55 * vh;
+        if (window.getComputedStyle(sec).display !== "grid") {
+          var gb = graphic.getBoundingClientRect().bottom;
+          line = gb + 0.4 * Math.max(0, vh - gb);
+        }
+        var n = 1;
+        steps.forEach(function (s) { if (s.getBoundingClientRect().top <= line) n = +s.getAttribute("data-step"); });
+        set(n);
+      }
       sec.classList.add("live");
-      set(1);
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) set(+en.target.getAttribute("data-step")); });
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      steps.forEach(function (s) { obs.observe(s); });
+      update();
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener("resize", update);
     });
   }
 

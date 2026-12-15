@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 (December 2026)
+
+Phones, after a reader's report: the charts zoomed when touched, the explainer's picture sat behind its text, and the charts were cramped.
+
+- Touch: a swipe over a chart now scrolls the page. Before, Plotly's drag-to-zoom caught the swipe and cropped the chart (17 of 18 charts in a touch test; only the map scrolled). Zoom, pan and double-tap reset are off on every chart; a tap still shows the values.
+- Explainer ("The problem") on phones: the picture now sticks just under the chapter bar, and each text card scrolls up into the space below it, then passes beneath it. Before, the cards covered the lower half of the picture and the chapter bar covered its top. A step starts when its card reaches the space under the picture. The data note moves below the last card, so a card fits under the picture on a 375 x 667 screen.
+- Charts on phones use 75-85% of the screen width (was 25-62%). Cards have less padding. Keys sit in HTML above each chart, next to the marks, in place of Plotly legends that stacked one entry per row below the axis. Bar charts put each name above its bar. Line charts drop their end labels on phones, since the key names the lines. The unit sits above the axis in place of a rotated title.
+- Two line charts (net load then and now, carbon intensity by hour) drew their lines across a third of the plot on phones: Plotly widened the time axis to fit the end labels. The hour axis now has a set range, and on desktop the labels sit in the margin.
+- Shorter subtitles where the key now carries the detail. The sunshine chart's group names no longer turn sideways and clip. Its regression moves to the note. The map's long notes open on request.
+
 ## 0.3.2 (December 2026)
 
 - Overview cards ("Four grids, four answers") show each chapter's opening picture, with the sources that meet the evening in colour and a one-line key, instead of the same twilight ridge for every grid. One function draws the picture for both the chapter and its card. Each card has its own scale; the note under the cards says so.

@@ -262,6 +262,7 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
 .scrolly-fig { margin: 0; background: #fff; border-radius: 18px; padding: 1rem 1rem 0.7rem; box-shadow: $card-shadow; }
 .scrolly-svg { display: block; width: 100%; height: auto; }
 .scrolly-svg.narrow { display: none; }
+.scrolly-note-narrow { display: none; }
 .sc-leader { stroke: $ink; stroke-width: 1.5; }
 .scrolly-step { min-height: 62vh; display: flex; align-items: center; }
 .step-card {
@@ -295,11 +296,23 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
   .scrolly-svg.narrow .sc-label { font-size: 25px; }
   .scrolly-svg.narrow .sc-inlabel { font-size: 27px; }
   .scrolly-svg.narrow .sc-big { font-size: 46px; }
-  .scrolly-graphic { top: 0.5rem; z-index: 1; }
-  .scrolly-steps { position: relative; z-index: 2; padding: 0 0 20vh; margin-top: -10vh; }
-  .scrolly-step { min-height: 85vh; align-items: flex-end; padding-bottom: 6vh; }
-  .step-card { background: rgba(255, 255, 255, 0.96); }
-  .scrolly.live .step-card { opacity: 0.92; }
+  // Phones: the picture stays in view just under the chapter bar, on an opaque band, and the
+  // text cards scroll up into the space below it, then pass beneath it.
+  .scrolly-graphic { top: 0.5rem; z-index: 3; background: $body-bg; padding-bottom: 0.5rem; }
+  .js .scrolly-graphic { top: var(--rail-h, 2.8rem); }
+  .scrolly-graphic::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1.4rem; pointer-events: none;
+    background: linear-gradient($body-bg, rgba($body-bg, 0));
+  }
+  .scrolly-fig { padding: 0.6rem 0.6rem 0.4rem; }
+  .scrolly-fig .scrolly-note { display: none; }
+  .scrolly-note-narrow { display: block; margin: 0 0.2rem; }
+  .scrolly-svg.narrow { max-height: 42vh; }  // short phones: the picture shrinks so a card fits below
+  .scrolly-steps { position: relative; z-index: 1; padding: 1.2rem 0 24vh; margin-top: 0; }
+  .scrolly-step { min-height: 54vh; align-items: flex-start; }
+  .step-card { padding: 0.95rem 1.05rem; font-size: 1rem; line-height: 1.55; }
+  #quarto-document-content .step-title { font-size: 1.15rem; }
+  .scrolly.live .step-card { opacity: 0.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scrolly.live .ly, .scrolly.live .ly path.drawn, .js .panel .rim, .js .panel .sun-group, .js .reveal { transition: none !important; }
@@ -312,6 +325,28 @@ figure.chart { background: #fff; border-radius: 18px; padding: 1.15rem 1.15rem 0
 .chart-sub { color: $ink2; font-size: 0.9rem; line-height: 1.45; margin: 0.3rem 0 0.5rem; }
 .chart-note { color: $ink2; font-size: 0.78rem; margin-top: 0.3rem; }
 .plotly-lazy { width: 100%; }
+// The key sits between the subtitle and the plot, so it stays next to the marks it names.
+.chart-key {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.15rem 0 0.4rem;
+  font: 500 0.8rem/1.3 "Inter", sans-serif; color: $ink2;
+  .k { display: inline-flex; align-items: center; gap: 0.4rem; }
+  i { display: inline-block; flex: none; }
+  .sw { width: 0.75rem; height: 0.75rem; border-radius: 2px; }
+  .ln { width: 1.3rem; height: 0; border-top: 2px solid $ink; }
+  .ln.dot { border-top-style: dotted; border-top-width: 3px; }
+  .ln.dash { border-top-style: dashed; }
+  .dia { width: 0.55rem; height: 0.55rem; margin: 0 0.1rem; transform: rotate(45deg); }
+}
+details.chart-more { margin-top: 0.35rem; font-size: 0.78rem; color: $ink2; }
+details.chart-more summary { cursor: pointer; font-weight: 600; color: #a8401f; }
+details.chart-more p { margin: 0.3rem 0 0; }
+// Phones: the card gives the plot more of the screen; the text keeps a little inset.
+@media (max-width: 640px) {
+  figure.chart { margin-left: -0.6rem; margin-right: -0.6rem; padding: 0.9rem 0.55rem 0.7rem; border-radius: 14px; }
+  .chart-title, .chart-sub, .chart-key, .chart-note, details.chart-more { padding: 0 0.3rem; }
+  .chart-title { font-size: 1.05rem; }
+  .chart-sub { font-size: 0.86rem; }
+}
 details.table-view { margin: 0.2rem 0 1.6rem; font-size: 0.85rem; }
 details.table-view summary { color: #a8401f; cursor: pointer; font-weight: 600; }
 .table-scroll { overflow-x: auto; }

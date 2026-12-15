@@ -1196,13 +1196,19 @@ def scrolly(grid: str = "BR", window: str = "h1_2026") -> None:
             f"{other_lab} (GW)": net - hyd,
         }
     ).round(2)
+    note = (
+        f"{html.escape(ch.SOURCE_NOTE[grid])} Mean of {s['n_days']} complete days, local time. "
+        "Sky band: the sky's colour at the sun's average height each hour (pvlib). Eye and beak are decoration."
+    )
+    # On phones the picture sticks to the top of the screen, so its note moves below the last step
+    # (the stylesheet shows one copy or the other), leaving more room for the text cards.
     display(
         HTML(
             f'<section class="scrolly" data-step="{len(steps)}" aria-label="How the duck forms">'
             f'<div class="scrolly-graphic"><figure class="scrolly-fig">{svg}'
-            f'<figcaption class="chart-note">{html.escape(ch.SOURCE_NOTE[grid])} Mean of {s["n_days"]} complete days, local time. '
-            "Sky band: the sky's colour at the sun's average height each hour (pvlib). Eye and beak are decoration.</figcaption>"
-            f'</figure></div><div class="scrolly-steps">{step_html}</div></section>'
+            f'<figcaption class="chart-note scrolly-note">{note}</figcaption>'
+            f'</figure></div><div class="scrolly-steps">{step_html}'
+            f'<p class="chart-note scrolly-note-narrow">{note}</p></div></section>'
             + ch.table_html(tab, f"explainer_{grid}_{window}", "The average day drawn above.")
         )
     )

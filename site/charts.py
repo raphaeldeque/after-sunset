@@ -63,7 +63,6 @@ SOURCE_NOTE = {
     ),
 }
 REGION_ORDER = ("SE", "S", "NE", "N")
-CONFIG = {"displayModeBar": False, "responsive": True, "scrollZoom": False}
 HOURS = [f"{h:02d}:00" for h in range(24)]
 HOUR_TICKS = dict(tickvals=HOURS[::6], ticktext=["midnight", "6am", "noon", "6pm"], tickangle=0)
 
@@ -109,9 +108,17 @@ def _layout(fig: go.Figure, height: int = 420, ytitle: str = "GW") -> go.Figure:
         legend=dict(orientation="h", x=0, y=-0.14, yanchor="top", font=dict(color=INK2, size=12)),
         bargap=0.18,
         barcornerradius=3,
+        # No drag-to-zoom or pan: on a phone a swipe over a chart must scroll the page.
+        # A tap still shows the values. after-sunset.js enforces the same on every chart.
+        dragmode=False,
     )
     fig.update_xaxes(
-        showgrid=False, linecolor=AXIS, ticks="outside", tickcolor=AXIS, tickfont=dict(color=INK2)
+        showgrid=False,
+        linecolor=AXIS,
+        ticks="outside",
+        tickcolor=AXIS,
+        tickfont=dict(color=INK2),
+        fixedrange=True,
     )
     fig.update_yaxes(
         gridcolor=GRID,
@@ -120,8 +127,90 @@ def _layout(fig: go.Figure, height: int = 420, ytitle: str = "GW") -> go.Figure:
         zerolinewidth=1,
         tickfont=dict(color=INK2),
         title=dict(text=ytitle, font=dict(color=INK2, size=12)),
+        fixedrange=True,
     )
     return fig
+
+
+def key_html(items: list[tuple[str, str, str]]) -> str:
+    """The chart's key, in HTML above the plot: (mark, colour, label).
+    Marks: "sw" (a swatch, for bars), "ln" (a line; "ln dot" and "ln dash" for those styles),
+    "dia" (a diamond marker). It wraps like text, so on a phone it stays next to the plot;
+    a Plotly legend there stacks one entry per row under the axis."""
+    out = []
+    for mark, color, lab in items:
+        style = f"border-top-color:{color}" if mark.startswith("ln") else f"background:{color}"
+        out.append(f'<span class="k"><i class="{mark}" style="{style}"></i>{html.escape(lab)}</span>')
+    return f'<div class="chart-key">{"".join(out)}</div>'
+
+
+def narrow(fig: go.Figure, layout: dict | None = None, annotations: list | None = None) -> go.Figure:
+    """A phone layout, applied by after-sunset.js when the chart is under 560 px wide.
+    `layout` maps Plotly attribute paths ("margin.l", "yaxis.title.text") to values;
+    `annotations`, if given, replaces the chart's annotations."""
+    meta = dict(fig.layout.meta or {})
+    n = dict(meta.get("narrow") or {})
+    n.setdefault("below", 560)
+    if layout:
+        n["layout"] = {**n.get("layout", {}), **layout}
+    if annotations is not None:
+        n["annotations"] = [a if isinstance(a, dict) else a.to_plotly_json() for a in annotations]
+    meta["narrow"] = n
+    fig.update_layout(meta=meta)
+    return fig
+
+
+def unit_label(text: str, margin_l: int) -> dict:
+    """On phones the rotated axis title goes; the unit sits above the axis, at the left edge."""
+    return dict(
+        text=text,
+        xref="paper",
+        yref="paper",
+        x=0,
+        y=1,
+        xanchor="left",
+        yanchor="bottom",
+        xshift=-margin_l + 1,
+        yshift=3,
+        showarrow=False,
+        font=dict(color=INK2, size=11),
+    )
+
+
+def labels_above(cats: list[str], texts: list[str], band: int, gap: float) -> list[dict]:
+    """Phones: horizontal bars get their names above the bar, so the bars can use the full width.
+    `band` is the height in px of one category on the narrow chart and `gap` its bargap."""
+    lift = band * (1 - gap) / 2 + 1
+    return [
+        dict(
+            text=t,
+            xref="paper",
+            x=0,
+            xanchor="left",
+            xshift=3,
+            yref="y",
+            y=c,
+            yanchor="bottom",
+            yshift=lift,
+            showarrow=False,
+            font=dict(color=INK, size=12.5),
+            bgcolor=SURFACE,  # the zero line passes behind the name, not through it
+            borderpad=1,
+        )
+        for c, t in zip(cats, texts, strict=True)
+    ]
+
+
+def ribbon_narrow(fig: go.Figure) -> list[dict]:
+    """The sky ribbon's annotations for a phone: the sunset label moves to the left of its
+    marker, since sunset always falls late in the day, near the narrow chart's right edge."""
+    out = []
+    for a in fig.layout.annotations:
+        a = a.to_plotly_json()
+        if str(a.get("text", "")).startswith("sunset"):
+            a.update(xanchor="right", xshift=-8)
+        out.append(a)
+    return out
 
 
 def table_html(df: pd.DataFrame, name: str, caption: str) -> str:
@@ -138,20 +227,36 @@ def table_html(df: pd.DataFrame, name: str, caption: str) -> str:
     )
 
 
-def show(fig: go.Figure, title: str, subtitle: str, note: str, table: pd.DataFrame, name: str) -> None:
-    """Title and notes in HTML (they wrap on phones), the chart, then its table view.
+def show(
+    fig: go.Figure,
+    title: str,
+    subtitle: str,
+    note: str,
+    table: pd.DataFrame,
+    name: str,
+    key: list[tuple[str, str, str]] | None = None,
+    more: str | None = None,
+) -> None:
+    """Title, key and notes in HTML (they wrap on phones), the chart, then its table view.
     The figure travels as JSON; after-sunset.js draws it when it nears the screen, so a long
-    page stays fast. Without scripts, the table view still holds every value."""
+    page stays fast. Without scripts, the table view still holds every value. `more` holds
+    detail that would bury the chart on a phone: it opens on request."""
     spec = fig.to_json().replace("</", "<\\/")
     height = fig.layout.height or 420
+    extra = (
+        f'<details class="chart-more"><summary>More about this data</summary><p>{html.escape(more)}</p></details>'
+        if more
+        else ""
+    )
     display(
         HTML(
             f'<figure class="chart" aria-label="{html.escape(title)}">'
             f'<div class="chart-title">{html.escape(title)}</div>'
             f'<div class="chart-sub">{html.escape(subtitle)}</div>'
-            f'<div class="plotly-lazy" id="chart-{name}" style="min-height:{height}px"></div>'
+            + (key_html(key) if key else "")
+            + f'<div class="plotly-lazy" id="chart-{name}" style="min-height:{height}px"></div>'
             f'<script type="application/json" class="plotly-spec">{spec}</script>'
-            f'<figcaption class="chart-note">{html.escape(note)}</figcaption></figure>'
+            f'<figcaption class="chart-note">{html.escape(note)}</figcaption>{extra}</figure>'
             + table_html(table, name, title)
         )
     )
@@ -214,7 +319,7 @@ def tiles(items: list[tuple[str, str, str]]) -> None:
 
 
 # ------------------------------------------------------------------ charts
-def typical_day(grid: str, window: str = "h1_2026", net_load: bool = True, height: int = 440) -> None:
+def typical_day(grid: str, window: str = "h1_2026", net_load: bool = True, height: int = 410) -> None:
     """Stacked hourly supply by source (negatives below zero), demand and net load as lines."""
     t = typical(grid, window)
     cols = supply_cols(t)
@@ -245,21 +350,29 @@ def typical_day(grid: str, window: str = "h1_2026", net_load: bool = True, heigh
             hovertemplate="%{y:.1f} GW",
         )
     _layout(fig, height=height)
-    fig.update_layout(barmode="relative", hovermode="x unified")
-    fig.update_xaxes(**HOUR_TICKS)
+    fig.update_layout(barmode="relative", hovermode="x unified", showlegend=False)
+    # A set range: left to autorange, Plotly widens the axis to fit the sunset label.
+    fig.update_xaxes(**HOUR_TICKS, range=[-0.5, 23.5])
     sky_ribbon(fig, grid, window, bars=True)
+    narrow(
+        fig,
+        {"height": height - 50, "margin.l": 34, "margin.r": 8, "yaxis.title.text": ""},
+        [*ribbon_narrow(fig), unit_label("GW", 34)],
+    )
     s = summary()[grid][window]
     title = f"{GRIDS[grid]}: an average day, {WINDOWS[window]}"
     sub = (
-        "Supply by source (columns, GW) and demand (line), by hour of the day in local time. "
+        "Supply by source and demand, GW, for each hour of the day in local time. "
         "Below zero: exports, battery charging or pumping. Top band: the sky over the day."
-        + (" Dotted line: net load, demand minus wind and solar." if net_load else "")
     )
+    key = [("sw", COLOR[c], label(c, grid)) for c in cols] + [("ln", INK, "Demand")]
+    if net_load:
+        key.append(("ln dot", INK, "Net load: demand minus wind and solar"))
     note = f"{SOURCE_NOTE[grid]} Mean of {s['n_days']} complete days."
     tab = t[[*cols, "demand"] + (["net_load"] if net_load else [])].copy()
     tab.insert(0, "hour", HOURS)
     tab.columns = ["Hour"] + [label(c, grid) for c in cols] + ["Demand"] + (["Net load"] if net_load else [])
-    show(fig, title, sub, note, tab.round(2), f"typical_{grid}_{window}")
+    show(fig, title, sub, note, tab.round(2), f"typical_{grid}_{window}", key=key)
 
 
 def ramp_split(grid: str, window: str = "h1_2026") -> None:
@@ -302,6 +415,20 @@ def ramp_split(grid: str, window: str = "h1_2026") -> None:
     )
     fig.update_yaxes(gridcolor=SURFACE, zeroline=False)
     fig.update_layout(margin=dict(l=128, r=12, t=8, b=40), showlegend=False)
+    names = [label(k, grid) for k in order]
+    band, gap = 56, 0.6
+    narrow(
+        fig,
+        {
+            "height": 14 + 40 + band * len(order),
+            "bargap": gap,
+            "margin.l": 6,
+            "margin.r": 6,
+            "margin.t": 14,
+            "yaxis.showticklabels": False,
+        },
+        labels_above(names, names, band, gap),
+    )
     d = s["ramp_split_mw"]
     title = f"{GRIDS[grid]}: what changes between the midday low and the evening peak, {WINDOWS[window]}"
     sub = (
@@ -359,21 +486,40 @@ def br_regions(window: str = "h1_2026") -> None:
         hovertemplate="%{customdata}: net load rises %{x:.1f} GW<extra></extra>",
         cliponaxis=False,
     )
-    _layout(fig, height=360, ytitle="")
-    fig.update_layout(
-        barmode="relative",
-        margin=dict(l=170, r=16, t=8, b=40),
-        legend=dict(orientation="h", y=-0.18, x=0, font=dict(size=12)),
-    )
+    _layout(fig, height=310, ytitle="")
+    fig.update_layout(barmode="relative", margin=dict(l=170, r=16, t=8, b=40), showlegend=False)
     fig.update_xaxes(title=dict(text="GW", font=dict(color=INK2, size=12)), zeroline=True, zerolinecolor=INK2)
     fig.update_yaxes(gridcolor=SURFACE, zeroline=False)
+    band, gap = 60, 0.58
+    above = [
+        f"<b>{names[k]}</b>  +{regs[k]['d_net_mw'] / 1000:.1f} GW ({100 * regs[k]['share_of_climb']:.0f}%)"
+        for k in order
+    ]
+    narrow(
+        fig,
+        {
+            "height": 14 + 40 + band * len(order),
+            "bargap": gap,
+            "margin.l": 6,
+            "margin.r": 10,
+            "margin.t": 14,
+            "yaxis.showticklabels": False,
+        },
+        labels_above(cats, above, band, gap),
+    )
     lo, hi = r["hour_low"], r["hour_peak"]
     title = f"Brazil's evening climb, region by region, {WINDOWS[window]}"
     sub = (
         f"Change from {lo}:00 to {hi}:00 on an average day, GW: the national low and peak of net load. "
-        f"Diamonds, and the figures under each name: how much each region's net load rises, and its share "
+        f"Diamonds, and the figures by each name: how much each region's net load rises, and its share "
         f"of the national {r['climb_mw'] / 1000:.1f} GW. Bars: what met it in that region."
     )
+    key = [
+        ("sw", COLOR["hydro"], "Hydro"),
+        ("sw", COLOR["thermal_mixed"], "Thermal (all fuels)"),
+        ("sw", COLOR["imports_net"], "Power from other regions (minus: sent out)"),
+        ("dia", INK, "Rise in the region's net load"),
+    ]
     note = (
         "Data: ONS hourly balance by subsystem (CC BY). The Southeast includes the Centre-West. A negative green "
         "bar means the region sent more power to the others in the evening. Mean of "
@@ -392,7 +538,7 @@ def br_regions(window: str = "h1_2026") -> None:
             f"Sent out at {hi}:00 (GW)": [regs[k]["exports_peak_mw"] / 1000 for k in order[::-1]],
         }
     )
-    show(fig, title, sub, note, tab.round(1), f"br_regions_{window}")
+    show(fig, title, sub, note, tab.round(1), f"br_regions_{window}", key=key)
 
 
 # Region tints for the map: light neutrals, so the plant dots keep the source colours.
@@ -533,7 +679,7 @@ def br_map(window: str = "h1_2026") -> None:
         showlegend=False,
         cliponaxis=False,
     )
-    wide, narrow = [], []
+    wide, narrow_ann = [], []
     for reg in ("N", "NE", "SE", "S"):
         r = regs[reg]
         (lx, ly), target = REGION_LABEL[reg]
@@ -567,7 +713,9 @@ def br_map(window: str = "h1_2026") -> None:
                     "standoff": 2,
                 }
             )
-        narrow.append({**wide[-1], "text": f"<b>{NARROW_NAME[reg]}</b>", "font": dict(color=INK, size=10)})
+        narrow_ann.append(
+            {**wide[-1], "text": f"<b>{NARROW_NAME[reg]}</b>", "font": dict(color=INK, size=10)}
+        )
     fig.update_layout(annotations=wide)
     _layout(fig, height=640, ytitle="")
     plot_aspect = (MAP_Y[1] - MAP_Y[0]) / ((MAP_X[1] - MAP_X[0]) * math.cos(math.radians(MAP_LAT0)))
@@ -584,7 +732,7 @@ def br_map(window: str = "h1_2026") -> None:
             maxHeight=660,
             narrow=dict(
                 below=560,
-                annotations=narrow,
+                annotations=narrow_ann,
                 restyle=[
                     *[
                         [first_plant + i, {"marker.sizeref": float(2.0 * big / (15**2))}]
@@ -614,19 +762,22 @@ def br_map(window: str = "h1_2026") -> None:
     sq, u10 = pl["small_squares"], pl["solar_under_10kw"]
     joined = pd.Timestamp(g["joined"]["date_local"])
     note = (
-        "Regions: ONS load-interruption records, which name each state's region, checked against ONS load data "
-        f"(CC BY 4.0). Roraima, the last state connected, has counted in the North since {joined.day} "
-        f"{joined:%B %Y}. Other data: IBGE 2022 census, ANEEL SIGA generation register (ODbL), Natural Earth "
-        "(public domain). Rooftop solar is not shown: it has its own register. ONS counts Tocantins's demand in "
-        f"the North, but its three large dams ({to_mw / 1000:.1f} GW) in the Southeast and Centre-West. "
-        f"{pl['without_coordinates']['plants']} small plants ({pl['without_coordinates']['mw']:.0f} MW) have no "
-        f"coordinates in the register and are not drawn. Squares under {pl['min_square_mw']:.0f} MW are not drawn "
-        "either; the satellite images use the same rule, on quarter-degree squares. For solar they are "
-        f"{sq['solar']['small_squares']} of {sq['solar']['squares']} squares but hold "
-        f"{sq['solar']['small_share']:.1%} of the capacity; {sq['solar']['small_only_under_10kw']} of them hold only "
-        f"systems under 10 kW (the register lists {u10['plants']:,}, {u10['top_state_plants']:,} of them in "
-        f"{u10['top_state_name']}). For hydro and wind they hold {sq['hydro']['small_share']:.1%} and "
-        f"{sq['wind']['small_share']:.1%}."
+        "Data: ONS (CC BY 4.0), IBGE 2022 census, ANEEL SIGA generation register (ODbL), Natural Earth "
+        "(public domain). Rooftop solar is not shown: it has its own register. Table: capacity of the plants "
+        "ONS dispatches, by the region ONS assigns them to."
+    )
+    more = (
+        "Regions: ONS load-interruption records, which name each state's region, checked against ONS load data. "
+        f"Roraima, the last state connected, has counted in the North since {joined.day} {joined:%B %Y}. "
+        f"ONS counts Tocantins's demand in the North, but its three large dams ({to_mw / 1000:.1f} GW) in the "
+        f"Southeast and Centre-West. {pl['without_coordinates']['plants']} small plants "
+        f"({pl['without_coordinates']['mw']:.0f} MW) have no coordinates in the register and are not drawn. "
+        f"Squares under {pl['min_square_mw']:.0f} MW are not drawn either; the satellite images use the same rule, "
+        f"on quarter-degree squares. For solar they are {sq['solar']['small_squares']} of "
+        f"{sq['solar']['squares']} squares but hold {sq['solar']['small_share']:.1%} of the capacity; "
+        f"{sq['solar']['small_only_under_10kw']} of them hold only systems under 10 kW (the register lists "
+        f"{u10['plants']:,}, {u10['top_state_plants']:,} of them in {u10['top_state_name']}). For hydro and wind "
+        f"they hold {sq['hydro']['small_share']:.1%} and {sq['wind']['small_share']:.1%}."
     )
     rows = []
     for reg in REGION_ORDER:
@@ -645,21 +796,15 @@ def br_map(window: str = "h1_2026") -> None:
             }
         )
     tab = pd.DataFrame(rows)
-    show(
-        fig,
-        title,
-        sub,
-        note + " Table: capacity of the plants ONS dispatches, by the region ONS assigns them to.",
-        tab.round(1),
-        "br_regions_map",
-    )
+    show(fig, title, sub, note, tab.round(1), "br_regions_map", more=more)
 
 
 def net_load_then_now(grid: str, before: str = "h1_2023", after: str = "h1_2026") -> None:
     """Net load on an average day, two periods, same scale."""
     a, b = typical(grid, before), typical(grid, after)
     fig = go.Figure()
-    for t, w, color in ((a, before, INK2), (b, after, INK)):
+    pairs = ((a, before, INK2), (b, after, INK))
+    for t, w, color in pairs:
         fig.add_scatter(
             x=HOURS,
             y=t["net_load"].round(2),
@@ -669,6 +814,19 @@ def net_load_then_now(grid: str, before: str = "h1_2023", after: str = "h1_2026"
             hovertemplate="%{y:.1f} GW",
             showlegend=False,
         )
+    _layout(fig, height=360)
+    fig.update_layout(hovermode="x unified", margin=dict(r=110))
+    # A set range, so the end labels sit in the margin. Left to autorange, Plotly widens the
+    # axis to fit them inside the plot, and on a phone the lines shrank to a third of the width.
+    fig.update_xaxes(**HOUR_TICKS, range=[0, 23])
+    sky_ribbon(fig, grid, after, bars=False)
+    # Phones: no end labels (the key above names the lines), so the plot gets the width.
+    narrow(
+        fig,
+        {"margin.l": 34, "margin.r": 10, "yaxis.title.text": ""},
+        [*ribbon_narrow(fig), unit_label("GW", 34)],
+    )
+    for t, w, color in pairs:
         fig.add_annotation(
             x=HOURS[-1],
             y=t["net_load"].iloc[-1],
@@ -678,10 +836,6 @@ def net_load_then_now(grid: str, before: str = "h1_2023", after: str = "h1_2026"
             xshift=4,
             font=dict(color=color, size=12),
         )
-    _layout(fig, height=360)
-    fig.update_layout(hovermode="x unified", margin=dict(r=110))
-    fig.update_xaxes(**HOUR_TICKS)
-    sky_ribbon(fig, grid, after, bars=False)
     sa, sb = summary()[grid][before], summary()[grid][after]
     title = f"{GRIDS[grid]}: net load on an average day, {WINDOWS[before]} and {WINDOWS[after]}"
     sub = (
@@ -691,7 +845,8 @@ def net_load_then_now(grid: str, before: str = "h1_2023", after: str = "h1_2026"
     tab = pd.DataFrame(
         {"Hour": HOURS, WINDOWS[before]: a["net_load"].values, WINDOWS[after]: b["net_load"].values}
     )
-    show(fig, title, sub, SOURCE_NOTE[grid], tab.round(2), f"net_load_{grid}_{before}_{after}")
+    key = [("ln", INK2, WINDOWS[before]), ("ln", INK, WINDOWS[after])]
+    show(fig, title, sub, SOURCE_NOTE[grid], tab.round(2), f"net_load_{grid}_{before}_{after}", key=key)
 
 
 def emissions_by_hour(window: str = "last12") -> None:
@@ -700,6 +855,7 @@ def emissions_by_hour(window: str = "last12") -> None:
     fig = go.Figure()
     rows = {"Hour": HOURS}
     dash = {"DE": "solid", "CA": "dash", "BR": "dot"}
+    key: list[tuple[str, str, str]] = []
     for g in ("DE", "CA", "BR"):
         e = s[g][window].get("emissions_g_per_kwh", {})
         if not e:
@@ -724,10 +880,16 @@ def emissions_by_hour(window: str = "last12") -> None:
             xshift=4,
             font=dict(color=INK, size=12),
         )
+        key.append(("ln" + {"solid": "", "dash": " dash", "dot": " dot"}[dash[g]], INK, GRIDS[g]))
     _layout(fig, height=380, ytitle="g CO₂e per kWh")
     fig.update_layout(hovermode="x unified", margin=dict(r=90))
-    fig.update_xaxes(**HOUR_TICKS)
+    fig.update_xaxes(**HOUR_TICKS, range=[0, 23])  # set, so the end labels sit in the margin
     fig.update_yaxes(rangemode="tozero")
+    narrow(
+        fig,
+        {"margin.l": 36, "margin.r": 10, "margin.t": 26, "yaxis.title.text": ""},
+        [unit_label("g CO₂e per kWh", 36)],
+    )
     title = f"Carbon intensity of supply by hour, {WINDOWS[window]}"
     sub = "Grams of CO₂-equivalent per kWh supplied, life-cycle factors, local time. Excludes imports and storage."
     note = (
@@ -735,7 +897,7 @@ def emissions_by_hour(window: str = "last12") -> None:
         "Generation: ONS, EIA-930, energy-charts.info."
         + (" California's hours start on 16 Dec 2025 (How we know, issue 18)." if window == "last12" else "")
     )
-    show(fig, title, sub, note, pd.DataFrame(rows), f"emissions_by_hour_{window}")
+    show(fig, title, sub, note, pd.DataFrame(rows), f"emissions_by_hour_{window}", key=key)
 
 
 def ramp_vs_sunshine() -> None:
@@ -743,6 +905,7 @@ def ramp_vs_sunshine() -> None:
     w = json.loads((PROC / "weather_summary.json").read_text())
     q = w["evening_ramp_3h_by_csi_anomaly_quintile_mw"]
     names = ["Cloudiest fifth", "Second", "Middle", "Fourth", "Sunniest fifth"]
+    ticks = ["Cloudiest<br>fifth", "Second", "Middle", "Fourth", "Sunniest<br>fifth"]
     vals = [v / 1000 for v in q.values()]
     fig = go.Figure(
         go.Bar(
@@ -758,16 +921,20 @@ def ramp_vs_sunshine() -> None:
     )
     _layout(fig, height=340)
     fig.update_yaxes(rangemode="tozero")
+    fig.update_xaxes(tickvals=names, ticktext=ticks, tickangle=0)
     fig.update_layout(showlegend=False, margin=dict(t=24))
+    narrow(fig, {"margin.l": 34, "margin.r": 6, "yaxis.title.text": ""}, [unit_label("GW", 34)])
     c2 = w["check2_evening_ramp_3h_vs_csi"]
     title = "Brazil: the evening ramp on cloudy and sunny days, 2025-2026"
     sub = (
-        "Largest 3-hour rise in net load each evening, GW, averaged within five groups of days ranked by "
-        "satellite sunshine over the solar fleet (compared with the same month). "
-        f"Regression: +{c2['mw_per_0.1_csi'] / 1000:.1f} GW per 0.1 of clear-sky index "
-        f"(95% CI {c2['ci95'][0] / 1000:.1f} to {c2['ci95'][1] / 1000:.1f}), {c2['n']} days."
+        "Largest 3-hour rise in net load each evening, GW. Days fall into five equal groups, from cloudiest "
+        "to sunniest, by satellite sunshine over the solar plants compared with other days of the same month."
     )
-    note = "Sunshine: INPE GL1.2 daily irradiance (CC BY 4.0) at ANEEL-registered solar sites. Ramp: ONS."
+    note = (
+        f"Regression on all {c2['n']} days: +{c2['mw_per_0.1_csi'] / 1000:.1f} GW per 0.1 of clear-sky index "
+        f"(95% CI {c2['ci95'][0] / 1000:.1f} to {c2['ci95'][1] / 1000:.1f}). "
+        "Sunshine: INPE GL1.2 daily irradiance (CC BY 4.0) at ANEEL-registered solar sites. Ramp: ONS."
+    )
     tab = pd.DataFrame({"Group of days": names, "Evening 3-hour ramp (GW)": vals})
     show(fig, title, sub, note, tab.round(2), "br_ramp_by_sunshine")
 
@@ -854,21 +1021,21 @@ def br_monthly() -> None:
         "Wind's rise into the evening, GW",
         "Reservoirs, % of full",
     )
-    narrow = [
+    short_heads = [
         {**a.to_plotly_json(), "text": t, "font": dict(color=INK, size=11)}
         for a, t in zip(fig.layout.annotations, short, strict=True)
     ]
-    _layout(fig, height=600, ytitle="")
+    _layout(fig, height=560, ytitle="")
     fig.update_layout(
-        meta=dict(narrow=dict(below=560, annotations=narrow)),
         barmode="relative",
         bargap=0.12,
         barcornerradius=2,
         hovermode="x unified",
         hoversubplots="axis",
         margin=dict(l=44, r=12, t=28, b=40),
-        legend=dict(orientation="h", x=0, y=-0.06, yanchor="top"),
+        showlegend=False,
     )
+    narrow(fig, {"margin.l": 40, "margin.r": 6}, short_heads)
     fig.update_xaxes(
         range=[f"{years[0]}-01-01", f"{years[-1]}-12-01"],
         dtick="M12",
@@ -901,7 +1068,8 @@ def br_monthly() -> None:
             "Reservoirs (% of full)": m["storage_pct"],
         }
     )
-    show(fig, title, sub, note, tab.round(2), "br_monthly")
+    key = [("sw", COLOR[k], label(k)) for k in ("hydro", "thermal_mixed", "imports_net")]
+    show(fig, title, sub, note, tab.round(2), "br_monthly", key=key)
 
 
 def shares_table(window: str = "h1_2026", which: str = "evening_mix_7_9pm") -> pd.DataFrame:
@@ -1139,6 +1307,22 @@ def duck_compare(window: str = "h1_2026") -> None:
         title=dict(text="% of average demand", font=dict(color=INK2, size=12)), rangemode="tozero"
     )
     fig.update_yaxes(gridcolor=SURFACE, zeroline=False)
+    band, gap = 54, 0.56
+    names = [r[0] for r in rows]
+    narrow(
+        fig,
+        {
+            "height": 14 + 40 + band * len(rows),
+            "bargap": gap,
+            "margin.l": 6,
+            "margin.r": 6,
+            "margin.t": 14,
+            "yaxis.showticklabels": False,
+            # Room past the longest bar for its value label, which sits outside the bar.
+            "xaxis.range": [0, 1.5 * max(r[1] for r in rows)],
+        },
+        labels_above(names, names, band, gap),
+    )
     title = f"How far net load climbs each evening, {WINDOWS[window]}"
     sub = "Average daily rise from the midday low (9am-3pm) to the evening peak (4pm-midnight), as a share of the day's average demand."
     note = (

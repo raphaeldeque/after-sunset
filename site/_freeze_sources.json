@@ -56,7 +56,7 @@
  "site/_story/06-india.qmd": "6996f0b7708e394d7626b54d2412f84abc58f3fb1362c631ffb8a1cb7f53619e",
  "site/_story/07-four-ways.qmd": "12857056f4183c1d7ef403ddeb0ba577a782c4a1936b3ee111a640770a989d5d",
  "site/_story/08-how-we-know.qmd": "ffa12e754c29ae19acce3a106b9b21227a716991dd003589b52b29e8676f6e43",
- "site/art.py": "8b7ee903517a83d649281bad6304e7a79339da1058818e77ea887a20cdc08f1f",
+ "site/art.py": "a4693d41b475020daf9218e7eadc79ff79ac5d4967587151c163e28aa358fd59",
  "site/assets/imagery/2026-11-03_1900.webp": "3f64abf6275239667639e5cb2436b4cad91dacd262786b07a2d21e638fcf459e",
  "site/assets/imagery/2026-11-03_1930.webp": "2b415adc3cab014a69fd30ef941a76e4e178d16cb746fb62fed83b69252e0042",
  "site/assets/imagery/2026-11-03_2000.webp": "524e479d4ac1b7101f3c2aa2a4918d89ab2e59a7d96e1cf81c1cb7dfcf0bf68b",
@@ -74,6 +74,6 @@
  "site/assets/imagery/2026-11-16_2200.webp": "899815bba9a12bd8c56e3e6618a4543f6e487c604ed49907ace58b044319ca20",
  "site/assets/imagery/2026-11-16_sunset.webp": "a4dfa4fcbf3656fb71c8214971125a9b59a228deede50eac5dabdedcf8b64136",
  "site/assets/imagery/index.json": "766cb841c21e0ac24a15fe6dcd03b2a777261d7ab609a487d1369031bbbe5e56",
- "site/charts.py": "807a0db9a2b3c65bfc344644f26e5a8b39c39a827bcdf09eb1f281db503f43f9",
+ "site/charts.py": "7eedba4ed6be2c225fe4afca9551e0f6f0a3b03f9478393248ec2ec2ea8a1eaa",
  "site/index.qmd": "855502d4c4e78a9a8dc470a95766a91da38850ee12809aafdd0bbf045159b090"
 }
