@@ -18,12 +18,14 @@ Every issue below was found while building this project, and each one was checke
 | 12 | INPE STAC | The GL1.2 catalogue lists some days more than once | Parallel downloads raced; 2 files logged with wrong hashes | Fixed: per-file locks, publisher checksums |
 | 13 | Grid-India | Official hourly data unreachable from this machine | No official India hourly series | India uses the control room's readings deposited on Mendeley Data (issue 20); 2026 figures are Ember's, labelled |
 | 14 | EIA-930 | Column names changed between the 2023 and 2025 files | Solar, wind and hydro silently empty for 2023 | Handled: both schemas mapped |
-| 15 | ONS (MMGD) | Satellite sunlight explains ONS's rooftop estimate well (r = 0.93) but barely tracks utility-scale output (r = 0.07) | A weather model of "solar output" fits only half the fleet | Documented; curtailment is one likely cause, not yet tested; issue 19 is another |
+| 15 | ONS (MMGD) | Satellite sunlight explains ONS's rooftop estimate well (r = 0.93) but barely tracks utility-scale output (r = 0.07) | A weather model of "solar output" fits only half the fleet | Explained (Dec 2026): curtailment. What the large plants could have produced tracks sunlight at r = 0.96; what they produced, at 0.24 |
 | 16 | CAISO | Terms of use restrict republishing material or information from its website | CAISO-based hourly data cannot go into an open dataset | Published data use EIA-930 (US public domain); CAISO files only for checks |
 | 17 | EIA-930 vs CAISO | For the same area, EIA-930 shows 12% less solar and 21% less wind than CAISO's files, no biomass, and geothermal only from 2025 | California shares depend on the source | Documented; every California figure names its source |
 | 18 | EIA-930 | From at least Jan 2024 to 2 Dec 2025, California's hourly data run about one hour late against the sun. Up to 15 Dec 2025, they also count a block that peaks at midday as natural gas | Profiles shifted by an hour; midday demand too high, so the duck looks shallower | Handled: those dates are dropped for California; a timing check runs on every grid and month |
-| 19 | ONS balance vs ONS load API | ONS publishes two rooftop estimates, and by region they disagree. In the North and South, where almost all solar is rooftop, the balance's solar at noon is 25% and 18% below the load API's rooftop estimate (Jan-Jun 2026) | Large-plant solar computed as balance solar minus the API estimate goes below zero in most midday hours there; any rooftop/large-plant split is biased | Documented; net load unaffected; next step: check against ONS plant-level generation |
+| 19 | ONS balance vs ONS load API | ONS publishes two rooftop estimates, and by region they disagree. In the North and South, where almost all solar is rooftop, the balance's solar at noon is 25% and 18% below the load API's rooftop estimate (Jan-Jun 2026) | Large-plant solar computed as balance solar minus the API estimate goes below zero in most midday hours there; any rooftop/large-plant split is biased | Explained (Dec 2026): before 20 Jun 2026 the balance's estimate ran 2% to 22% below the load API's (national, by month); from 20 Jun they agree (issue 22). Large-plant output is now measured (issue 21) |
 | 20 | Mendeley (NLDC SCADA, India) | A researchers' deposit, not an official release. Its title and description disagree on coverage; readings drop to zero for a minute or two several times a month; one tag stuck at zero for a day | Hourly means off by up to 14 GW; a day of hydro reads zero | Handled: hourly medians, stuck runs removed, files checked against published SHA-256; coverage stated |
+| 21 | ONS curtailment (constrained-off) | Half-hour stamps mark the START of the period, unlike the load API (issue 4). Solar files start in April 2024. In 62 solar half-hours ONS gives a cut (GNRa) but no reason | Read as end stamps, plant output would sit 30 minutes early | Handled: start stamps, checked against the hourly balance on every run; those 62 half-hours count no cut (0.01% of the cut energy) |
+| 22 | ONS balance | On 20 Jun 2026 ONS raised the rooftop estimate inside the hourly balance by about a quarter. Midday solar and demand both rose by about 4 GW from that day | Midday solar shares and demand levels break on that date; net load does not | Documented. Brazil's noon emission intensity over Dec 2025-Nov 2026 is about 1% lower than on the old basis |
 
 ## 1. ONS balance: rooftop solar enters load and solar on 29 Apr 2023
 
@@ -97,9 +99,15 @@ Daily GL1.2 sunlight at the places where panels are (`weather.py`, month fixed e
 - Utility-scale output (ONS balance solar minus the rooftop estimate) vs sunlight at the big plants (ANEEL SIGA): within-month correlation 0.07.
 - Example: from 3 to 21 Oct 2025 the satellite shows sunlight over the big plants falling from 296 to 155 W/m². ONS's total solar barely moves (11.4 to 10.6 GW), because the rooftop estimate rises.
 
-The likely reason is curtailment: on sunny days ONS limits big plants at midday, which caps their output (see the noon dip in issue 4). We have not yet tested this against ONS's curtailment dataset. A first sunlight index weighted only by utility plants gave R² = 0.0004 against total solar. The cause was ours: most of Brazil's solar is rooftop, in other places.
+**Tested (Dec 2026).** ONS's curtailment files (issue 21) give, for every large plant ONS can limit and every half-hour, what the plant produced and what it could have produced without the limit. Within-month correlation with daily sunlight at the big plants, 682 days:
 
-Issue 19 (14 Dec 2026) offers a second explanation, which we have not yet separated from the first: our large-plant series is the balance's solar minus the load API's rooftop estimate, so any difference between ONS's two rooftop estimates lands in it.
+| Large-plant series | r |
+|---|---|
+| Balance solar minus the load API's rooftop estimate (our first series) | 0.07 |
+| What the plants produced (curtailment files) | 0.24 |
+| What the plants could have produced: output plus curtailment | 0.96 |
+
+The satellite sees the plants' weather: their potential output follows it closely. Curtailment flattens what they actually produce, because on sunny days ONS cuts them at midday. The step from 0.07 to 0.24 is issue 19: our first series subtracted one rooftop estimate from a balance that carried another. For solar, ONS computes the reference from the irradiance each plant reports (99% of it in June 2026, issue 21), so the 0.96 is also an indirect check of GL1.2 against ground measurements.
 
 ## 16. CAISO: terms of use restrict republishing
 
@@ -153,7 +161,11 @@ ONS adds its rooftop estimate ("MMGD") to load and solar in the hourly balance f
 
 *Effect.* Net load is unaffected: the balance adds its own estimate to load and solar alike. Anything that splits solar between rooftop and large plants is affected: the large-plant series in issue 15, the midday dip in large-plant output, and any regional split.
 
-*What we do.* Documented, and the site says so where the split is used. Next step: compare both estimates with ONS's plant-level generation and its curtailment data. A question for ONS: which estimate is current, and why do the two differ?
+*Measured plants (Dec 2026).* ONS's curtailment files measure the large solar plants directly (issue 21). Balance solar minus those plants leaves the balance's own rooftop estimate, plus any small plants outside ONS's control. At noon in Jan-Jun 2026 that came to 75% of the load API's estimate in the North, 77% in the Northeast, 82% in the South and 82% in the Southeast: the same gap in every region. Nationally the large plants produced 10.4 GW at noon, against 5.0 GW implied by subtracting the API's estimate.
+
+*What changed.* Month by month (`br_curtailment.json`, `rooftop_ratio`), the national ratio moved between 0.78 and 0.98 from April 2024 to May 2026, and has stayed between 0.98 and 0.99 since July 2026. The step came on 20 June 2026 (issue 22). From that day the two estimates agree.
+
+*What we do.* The site quotes the gap for Jan-Jun 2026, when it was largest, and says it closed on 20 June 2026. Large-plant figures come from the curtailment files, not from the subtraction. Still open, a question for ONS: which basis is right for the months before the change?
 
 ## 20. India: a researchers' deposit of the control room's readings
 
@@ -168,6 +180,28 @@ ONS adds its rooftop estimate ("MMGD") to load and solar in the hourly balance f
 *Category.* NLDC's "thermal only" total excludes gas; we map it to coal (coal and lignite). Coal plus gas matches Ember's fossil figure within 1 GW.
 
 *Effect.* India has a split by source for Jan-Jun 2023, and net load only for Jan-Jun 2024 and Jan-Jun 2025 (to 24 June, 175 days). Days without a split keep their other sources missing, never zero (a test covers this). For 2026 the India chapter quotes Ember.
+
+## 21. ONS curtailment files: start stamps, and a few cuts without a reason
+
+*What they are.* ONS's datasets `restricao_coff_fotovoltaica` and `restricao_coff_eolica_usi` (CC BY), one Parquet file per month (solar from April 2024, wind from October 2021). For every plant or plant group ONS can limit (types I, II-B and II-C) and every half-hour: verified output, a reference output (what the plant could have produced without the limit, estimated under ONS's operating rule RO-AO.BR.13), and, when ONS limited it, the reason: ENE (energy: more power than the grid can use), REL (external: outages), CNF (reliability) or PAR (grid-access terms). We read 90 solar and 182 wind units from April 2024 to November 2026: 3,220,560 and 7,250,928 half-hours.
+
+*Where the solar reference comes from.* ONS's plant-level detail files (`restricao_coff_fotovoltaica_detail`) give each plant's estimated output and its source. The pipeline checks one month, June 2026 (`br_curtailment.json`, `checks.solar_reference_source`). In plant groups holding 99.4% of the reference energy, each group's reference equals the sum of its plants' estimates, and 99% of that energy came from the irradiance each plant reports, through its irradiance-to-power curve. The rest came from past output or the plant's certified energy ("garantia física"). We did not check wind.
+
+*Our definition.* Cut = reference minus verified, floored at zero, in half-hours with a limit. Potential = verified + cut. That is ONS's own "geração não realizada apurada" (GNRa). The two agree exactly for wind. For solar they agree except in 62 half-hours, one plant group on each of four days (13 Sep 2024, 25 May 2025, 7 Jun 2025, 24 Feb 2026), where ONS gives a GNRa but no reason. We count no cut there: 0.01% of the cut energy.
+
+*Timing.* The load API stamps each half-hour at its end (issue 4). These files stamp it at its start. Read that way, the Northeast's solar reference output has the same daily centroid as the hourly balance's Northeast solar (-0.7 minutes over the whole period, -10.7 to +4.7 by month). Read as end stamps, it would sit 31 minutes early. `curtailment.py` runs this check every time and records it; a test checks that it finds the right reading.
+
+*Coverage.* Large plants only. Rooftop systems and small plants outside ONS's control are not in these files. The files hold no solar plants in the North or South.
+
+## 22. ONS balance: a larger rooftop estimate from 20 June 2026
+
+*What.* Balance solar minus the large plants (issue 21) leaves the balance's own rooftop estimate, plus any small plants outside ONS's control. At 10:00-14:59, all four regions, it was 79% of the load API's estimate in the 30 days before 20 June 2026 and 98% in the 30 days after. Day by day the ratio jumps from 0.77 on 19 June to 0.97 on 20 June and stays near 1.
+
+*Which estimate moved.* Per W/m² of satellite sunlight at rooftop locations (`weather_summary.json`), the load API's estimate was 41.8 MW before and 41.5 MW after. The balance's went from 32.9 to 40.8 MW: up 24%. The balance's demand moved with it. Against the load API's total load (which includes rooftop), balance demand was -7.1 GW at midday before and -3.2 GW after, while the night-time gap barely moved (-2.3 and -2.6 GW). The dataset page and its data dictionary (version 1.0, 2 May 2023) do not mention it.
+
+*Effect.* As in issue 1, the same amount enters solar and demand, so net load, the evening climb and the duck depth are unaffected. Midday solar shares and demand levels break on 20 June 2026. Jan-Jun 2026 has 11 days after the change. Dec 2025-Nov 2026 has 164. Brazil's noon emission intensity over Dec 2025-Nov 2026 is 91.9 g/kWh as published; with the step taken out of noon solar it would be 92.8 g/kWh (`br_curtailment.json`, `rooftop_step_effect`). The 8pm figure is unaffected.
+
+*What we do.* Documented; the published series keep ONS's values.
 
 ## Smaller notes
 

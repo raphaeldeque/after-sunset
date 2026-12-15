@@ -38,7 +38,7 @@ In Brazil, the evening is about as clean as noon: hydro replaces solar, and both
 
 Each grid met the same problem with what it already had, then wrote rules to fill the gaps.
 
-- **Existing hydro can act as a daily battery.** Brazil's reservoirs follow the sun because one operator dispatches every large plant. It depends on rain and on central planning.
+- **Existing hydro can act as a daily battery, up to a point.** Brazil's reservoirs follow the sun because one operator dispatches every large plant. It depends on rain and on central planning. It does not absorb all of the midday surplus: in early 2026 ONS cut `{python} N["cu_h1_2026_share"]`% of what large wind and solar plants could have produced, `{python} N["cu_h1_2026_surplus"]`% of it because the grid had more power than it could use.
 - **Procurement orders can build storage fast.** California ordered 11,500 MW of new capacity in 2021, after the 2020 outages. By early 2026, batteries met `{python} N["ca_2026_eve_battery"]`% of demand from 7pm to 9pm.
 - **Neighbours are a resource.** Germany exports at noon and imports in the evening. That works only while neighbours have power to spare at that hour.
 - **Old plants can flex, within limits.** India's evening climb reached `{python} N["in_2025_duck"]` GW in early 2025. In 2023, coal met more than half of it and hydro most of the rest. India's rules now push for deeper turndown and for new storage.
@@ -54,9 +54,12 @@ China also keeps one official time, Beijing time, across `{python} N["cn_lon_spa
 
 ### What to watch in 2027
 
-- **Brazil.** ANEEL's confirmation of the December battery auctions. The El Niño that MME added to its agenda in August 2026: evening hydro depends on rain. The yearly decision on daylight saving time.
-- **California.** Whether new batteries last longer into the night, and how the earlier end of federal credits for new solar changes the midday surplus.
-- **Germany.** The coal exit review, now expected in late spring or early summer 2027. Results of the second capacity tender, expected by 23 February 2027.
-- **India.** Tenders under the 92 GWh storage scheme, and how many states apply solar-hour tariffs.
+Each item links to the best public place to follow it.
+
+- **Brazil: El Niño and the reservoirs.** El Niño will likely stay very strong until February (79%, INPE), and the government has brought 1.8 GW of new gas plants forward to August 2027. Evening hydro depends on the reservoirs: [ONS reservoir levels](https://www.ons.org.br/paginas/energia-agora/reservatorios) (in Portuguese).
+- **Brazil: who pays for batteries.** A bill awaiting a vote in the Chamber of Deputies would move part of the cost of battery auctions from generators to consumers. The rapporteur's draft also pays wind and solar plants for some output cut in surplus hours: [PL 3716/2026](https://www.camara.leg.br/propostas-legislativas/2639692) (in Portuguese).
+- **California: the end of solar credits.** New solar and wind must be running by the end of 2027 to keep federal tax credits, unless construction began by 4 July 2026. Midday solar charges the evening batteries: [CAISO's live supply chart, batteries included](https://www.caiso.com/todays-outlook/supply).
+- **Germany: gas plants and coal.** Results of the second tender for new backup plants are due by 23 February 2027. All 11 winners of the first were gas plants. The coal exit review follows in late spring or early summer: [Bundesnetzagentur tenders](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Kapazitaetsmarkt/Ausschreibung/start.html) (in German).
+- **India: batteries against coal.** India added a record 13.8 GWh of batteries in the first nine months of 2026, and a new scheme supports 92 GWh of storage by 2030-31: [CEA's monthly battery reports](https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10046&title=Status%20of%20BESS%20Projects&lang=en).
 
 Every policy statement in this story has a row in the project's claims register (`CLAIMS.csv`), with its source, date and how we checked it.

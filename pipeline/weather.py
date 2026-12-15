@@ -10,7 +10,9 @@
    CSI removes the seasons, so it measures clouds, not the calendar.
 3. Check 1 (does the satellite see what the grid reports?), with month fixed effects:
    utility output (ONS balance solar minus ONS rooftop estimate) vs the utility index, and the
-   ONS rooftop estimate vs the rooftop index.
+   ONS rooftop estimate vs the rooftop index. Since Dec 2026 also the solar plants ONS
+   dispatches, measured (curtailment.py): their output, and what they could have produced
+   without ONS's limits (output plus curtailment), vs the utility index (DATA_ISSUES 15).
 4. Check 2: daily duck depth and evening ramp vs the combined CSI, with month and weekday
    fixed effects and Newey-West (HAC) errors, because neighbouring days are correlated.
 5. Case days for the imagery: the clearest and cloudiest weekday of the month with the widest
@@ -152,6 +154,25 @@ def ons_daily() -> pd.DataFrame:
     return out.rename_axis("date").reset_index()
 
 
+def plants_daily() -> pd.DataFrame:
+    """Daily mean (MW) of the solar plants ONS dispatches: measured output, and output plus
+    curtailment ("potential"), from curtailment.py. Complete days only."""
+    p = C.PROCESSED / "br_curtailment_hourly.parquet"
+    if not p.exists():
+        return pd.DataFrame(columns=["date", "plants_verified", "plants_potential"])
+    h = pd.read_parquet(p, filters=[("kind", "==", "solar")])
+    nat = h.groupby("ts_local")[["verified", "potential"]].sum()
+    nat["date"] = nat.index.date
+    g = nat.groupby("date").agg(["mean", "count"])
+    out = pd.DataFrame(
+        {
+            "plants_verified": g[("verified", "mean")].where(g[("verified", "count")] == 24),
+            "plants_potential": g[("potential", "mean")].where(g[("potential", "count")] == 24),
+        }
+    )
+    return out.rename_axis("date").reset_index()
+
+
 def within_month(df: pd.DataFrame, col: str) -> pd.Series:
     return df[col] - df.groupby("month")[col].transform("mean")
 
@@ -187,7 +208,7 @@ def build() -> dict:
     fs["cs_combined"] = sum(fs[f"cs_{k}"] * cap[k] for k in FLEETS) / wsum
     fs["csi"] = fs["gl_combined"] / fs["cs_combined"]
 
-    df = fs.merge(ons_daily(), on="date", how="left")
+    df = fs.merge(ons_daily(), on="date", how="left").merge(plants_daily(), on="date", how="left")
     dly = pd.read_parquet(C.PROCESSED / "metrics" / "daily_BR.parquet")
     df = df.merge(dly, on="date", how="left")
     dt = pd.to_datetime(df["date"])
@@ -200,7 +221,13 @@ def build() -> dict:
         "combined_weights": {k: round(v / wsum, 3) for k, v in cap.items()},
     }
     # Check 1: does the satellite see what ONS reports? (month fixed effects)
-    for ons_col, k in (("ons_utility", "utility"), ("ons_rooftop", "rooftop"), ("ons_solar", "combined")):
+    for ons_col, k in (
+        ("ons_utility", "utility"),
+        ("ons_rooftop", "rooftop"),
+        ("ons_solar", "combined"),
+        ("plants_verified", "utility"),
+        ("plants_potential", "utility"),
+    ):
         q = df.dropna(subset=[ons_col, f"gl_{k}"])
         if len(q) < 60:
             continue
@@ -211,6 +238,26 @@ def build() -> dict:
             "p": float(fit.pvalues[f"gl_{k}"]),
             "n": int(fit.nobs),
         }
+    # Which rooftop estimate moved on 20 June 2026 (DATA_ISSUES 22)? Each one per unit of
+    # satellite sunshine at rooftop locations, 30 days either side. The balance's estimate is
+    # its solar minus the plants ONS dispatches (curtailment.py).
+    if df["plants_verified"].notna().any():
+        step = pd.Timestamp("2026-06-20")
+        dd = pd.to_datetime(df["date"])
+        per = {}
+        for label, m in (
+            ("before", (dd < step) & (dd >= step - pd.Timedelta(days=30))),
+            ("after", (dd >= step) & (dd < step + pd.Timedelta(days=30))),
+        ):
+            q = df[m]
+            per[label] = {
+                "load_data_mw_per_wm2": round(float((q["ons_rooftop"] / q["gl_rooftop"]).mean()), 1),
+                "balance_mw_per_wm2": round(
+                    float(((q["ons_solar"] - q["plants_verified"]) / q["gl_rooftop"]).mean()), 1
+                ),
+                "days": len(q),
+            }
+        res["rooftop_estimates_per_wm2_around_2026_06_20"] = per
     # Do the two fleets see the same weather? Within-month correlation of their daily clear-sky
     # index (large plants vs rooftop and small systems).
     q = df.dropna(subset=["csi_utility", "csi_rooftop"])

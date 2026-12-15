@@ -2,7 +2,7 @@
 
 How four power grids get through the evening when solar output fades: Brazil with its reservoirs, California with batteries, Germany with its neighbours and pumped storage, India with coal. Built from open hourly data, checked against published numbers, with the policy choices behind each approach.
 
-Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.4, data to December 2026)
+Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.5, data to December 2026)
 
 ## What is here
 
@@ -27,11 +27,11 @@ Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.4, data to 
 ```bash
 conda env create -f environment.yml
 conda activate after-sunset
-python -m pipeline run --all      # about 5.4 GB on the first run, 4.9 GB of it satellite files
+python -m pipeline run --all      # about 6.2 GB on the first run, 5.1 GB of it satellite files
 pytest
 ```
 
-Stages: ingest, harmonise, metrics, regions, geo, seasons, context, weather, imagery, validate, site, report. Each can run alone, e.g. `python -m pipeline run --stage metrics`. Each stage checks free memory before it starts (and free disk before large downloads), and records its status in `logs/` and `RUN_REPORT.md`.
+Stages: ingest, harmonise, metrics, regions, curtailment, geo, seasons, context, weather, imagery, validate, site, report. Each can run alone, e.g. `python -m pipeline run --stage metrics`. Each stage checks free memory before it starts (and free disk before large downloads), and records its status in `logs/` and `RUN_REPORT.md`.
 
 The site renders from frozen outputs (`site/_freeze`), so GitHub Actions can publish it without downloading data (`.github/workflows/site.yml`). Each render records what it read (`site/stamp.py`), and CI refuses to publish a frozen page older than its inputs. `scripts/publish.sh` created the repository and turned on GitHub Pages. Changing, refreshing and publishing: `MAINTAINING.md`.
 

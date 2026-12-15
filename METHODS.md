@@ -49,7 +49,7 @@ Life-cycle factors (g CO₂e/kWh) come from Ember's monthly data. We take the ge
 
 1. **Sunlight at the panels.** INPE's GL1.2 daily mean surface irradiance (0.04° grid), read where solar capacity is registered and weighted by capacity. Large plants: ANEEL SIGA coordinates, counted from their start date. Rooftop and small systems: ANEEL's distributed-generation register by municipality, placed at IBGE municipal centroids, with fixed weights (the register has no connection dates). Combined index: both, weighted by December 2026 capacity.
 2. **Clear-sky index** = sunlight index ÷ clear-sky daily mean at the same places (pvlib, Ineichen model). It removes the seasons, so it measures clouds.
-3. **Check 1.** Does the satellite see what the grid reports? Daily ONS solar output against the matching index, compared within each month.
+3. **Check 1.** Does the satellite see what the grid reports? Daily ONS solar output against the matching index, compared within each month. For the large plants, three series: balance solar minus the load API's rooftop estimate, the plants' output in ONS's curtailment files, and that output plus what ONS cut (section 11).
 4. **Check 2.** Daily evening climb and steepest three hours against the clear-sky index. Ordinary least squares with month and weekday fixed effects. Standard errors are Newey-West (HAC, 7 lags), because neighbouring days are alike.
 5. **Imagery days.** Weekdays from May 2025, holidays excluded. The two fleets often see different weather (within-month correlation of their daily clear-sky indices: 0.35), so a day counts as clear only if both were sunny (the lower of the two indices) and as cloudy only if both were cloudy (the higher of the two). In each month, the clearest and the cloudiest such day with complete imagery; the month with the widest gap between them wins. The index is a daily mean, while the loops show only 16:00 to 19:00.
 
@@ -67,7 +67,8 @@ GOES-19 ABI band 2 (red, 0.64 µm, 1 km), Level-2 Cloud and Moisture Imagery ref
 - **Two ways.** Seven headline numbers are computed with pandas and again with DuckDB SQL. They must match.
 - **Across sources.** EIA-930 against CAISO's own five-minute files (California). Energy-Charts against SMARD (Germany). ONS monthly totals against Ember's monthly data (Brazil).
 - **Closure.** For each hour, demand minus all reported supply. Reported as percentiles per grid.
-- **Tests.** `pytest`: known-answer ramps, DST days, the source mappings, the download manifest, the memory guard.
+- **Curtailment.** Our cut against ONS's own figure (GNRa), the files' time stamps against the hourly balance, and the solar reference against ONS's plant-level detail (section 11).
+- **Tests.** `pytest`: known-answer ramps, DST days, the source mappings, the download manifest, the memory guard, the curtailment cut and timing.
 
 ## 8. What the method cannot do
 
@@ -86,3 +87,15 @@ ONS's hourly balance comes for each subsystem (North, Northeast, Southeast/Centr
 
 Seven files from the Mendeley deposit (Jan-Jun 2023 monthly workbooks and the Jan 2024-Jun 2025 hourly workbook), each checked against Mendeley's SHA-256. In the 2023 workbooks, columns are found by SCADA tag name. Runs of 30 minutes or more of identical readings are removed, and each hour takes the median of its readings, if it has at least 90% of them. NLDC's "thermal only" maps to coal (coal and lignite); gas, hydro and nuclear map directly. Days from 2024 report only demand, wind and solar: they give net load and the evening climb, but no split by source, and their other sources stay missing. Timestamps are Indian Standard Time, hour start, checked against the sun like every other grid. Details and faults: DATA_ISSUES.md, issue 20.
 
+## 11. Curtailment, Brazil (`pipeline/curtailment.py`)
+
+ONS publishes, for every large wind and solar plant it can limit (types I, II-B and II-C) and every half-hour, the verified output, a reference output and, when it limited the plant, the reason (datasets `restricao_coff_fotovoltaica` and `restricao_coff_eolica_usi`, CC BY; solar from April 2024, wind from October 2021). The reference is ONS's estimate of what the plant could have produced without the limit (operating rule RO-AO.BR.13).
+
+- **Cut** = reference minus verified, floored at zero, in half-hours with a reason. It matches ONS's own "geração não realizada apurada" (GNRa), except in 62 solar half-hours where ONS gives a GNRa but no reason (DATA_ISSUES.md, issue 21). **Potential** = verified + cut.
+- **Reasons.** Surplus energy (ENE), reliability (CNF), external outages (REL) and grid-access terms (PAR). Each half-hour's cut goes to the reason ONS records for it.
+- **Time.** The files stamp each half-hour at its start. Every run checks this: the Northeast's solar reference, read both ways, against the balance's Northeast solar. Read as start stamps, the two daily centroids agree to within a minute. Plants are summed in each half-hour, then each hour takes the mean of its two half-hours.
+- **Windows.** Jan-Jun 2026 (the headline), Jan-Jun 2025 and the last 12 months. Share cut = cut ÷ potential, both summed over the window, so it is weighted by energy.
+- **Where the solar reference comes from.** For one month (June 2026), each plant group's reference is compared with the sum of its plants' estimates in ONS's plant-level detail file (`restricao_coff_fotovoltaica_detail`), and the estimates are split by the source ONS gives for them.
+- **Rooftop check.** Balance solar minus the plants' verified output leaves the balance's rooftop estimate plus any small plants outside the files. It is compared with the load API's rooftop estimate at 10:00-14:59, by month and day by day around 20 June 2026 (DATA_ISSUES.md, issues 19 and 22).
+
+Outputs: `br_curtailment_hourly.parquet` (hourly, by region and source: verified output, cut by reason, potential) and `br_curtailment.json` (checks, timing, windows, monthly totals, the rooftop comparison).

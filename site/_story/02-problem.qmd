@@ -28,6 +28,8 @@ For scale, Brazil's average evening climb of `{python} N["br_2026_duck"]` GW is 
 
 Each grid in this story leans on a different mix of these. Brazil uses its reservoirs. California uses batteries and imports. Germany uses its neighbours, pumped storage and coal. India uses coal.
 
+Midday power that no one can use or store is wasted: the grid operator orders wind and solar plants to produce less. This is called curtailment. In early 2026 Brazil cut `{python} N["cu_h1_2026_share"]`% of what its large wind and solar plants could have produced.
+
 ### How fast is "fast"?
 
 We measure two things each day, in each grid:

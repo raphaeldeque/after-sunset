@@ -26,6 +26,30 @@
     "p": 2.229338018105518e-42,
     "n": 682
   },
+  "check1_plants_verified_vs_gl_utility": {
+    "within_month_corr": 0.245,
+    "mw_per_10_wm2": 76.3,
+    "p": 6.358542171539312e-12,
+    "n": 682
+  },
+  "check1_plants_potential_vs_gl_utility": {
+    "within_month_corr": 0.96,
+    "mw_per_10_wm2": 198.4,
+    "p": 0.0,
+    "n": 682
+  },
+  "rooftop_estimates_per_wm2_around_2026_06_20": {
+    "before": {
+      "load_data_mw_per_wm2": 41.8,
+      "balance_mw_per_wm2": 32.9,
+      "days": 30
+    },
+    "after": {
+      "load_data_mw_per_wm2": 41.5,
+      "balance_mw_per_wm2": 40.8,
+      "days": 28
+    }
+  },
   "fleets_csi_within_month_corr": 0.351,
   "fleets_csi_days": 682,
   "check2_duck_depth_vs_csi": {

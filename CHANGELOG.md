@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.5 (December 2026)
+
+- "What to watch in 2027" is shorter and keeps to the issues most likely to shape each grid's evenings in 2027: El Niño and Brazil's reservoirs, the bill on who pays for Brazil's batteries, the end of US federal credits for new solar, Germany's gas-plant tender and coal exit review, and India's battery build-out. Each item links to the best public place to follow it: ONS, the Chamber of Deputies, CAISO, the Bundesnetzagentur and CEA. The daylight saving item is gone: Brazil ended it in 2019 and it is not a live debate. New rows in the claims register: BR-16 to BR-19 and IN-08.
+- Brazil's August 2026 timeline entry now says ONS studies do not support *bringing back* daylight saving time.
+- Brazil: curtailment, from ONS's curtailment files (CC BY). For each large wind and solar plant ONS can limit, and every half-hour, they give what the plant produced, ONS's estimate of what it could have produced, and why ONS limited it. In Jan-Jun 2026 ONS cut 18% of what these plants could have produced (14.2 TWh); over Dec 2025-Nov 2026, 22%. Two-thirds of the cut was surplus energy, which the 2025 reform does not compensate. A new chart shows the cut by hour on the average day. New stage `curtailment`, ingest step `ons_coff`, outputs `br_curtailment_hourly.parquet` and `br_curtailment.json`.
+- Data issue 15 explained: the large plants' potential output tracks satellite sunshine at r = 0.96, what they produced at 0.24. Data issue 19 explained: before 20 June 2026 the balance carried a rooftop estimate 2% to 22% below the load API's (national, by month); from that day the two agree. New issues: 21 (the curtailment files) and 22 (the 20 June 2026 step). The Brazil chapter's rooftop note, weather note and limitations use the measured plant output. The explainer, the lessons in chapter 6 and the methods chapter mention curtailment too.
+- README and MAINTAINING: a first run downloads about 6.2 GB, not 5.4 GB.
+
 ## 0.3.4 (December 2026)
 
 - The duck lab ("Watch the duck grow") is gone. The explainer builds the duck step by step and each chapter opens with its grid's average day, so an animated section before the chapters was one step too many. Its CSV download goes with it. The January-June 2024 and 2025 figures it drew stay in `data/processed/summary.json`, and Brazil's monthly chart shows every month since January 2023.

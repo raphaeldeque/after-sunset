@@ -1072,6 +1072,63 @@ def br_monthly() -> None:
     show(fig, title, sub, note, tab.round(2), "br_monthly", key=key)
 
 
+def br_curtailment(window: str = "h1_2026") -> None:
+    """Brazil: wind and solar output that ONS cut, by hour of the average day, stacked by source.
+    The reasons for the cuts go in the note and the table, so colours keep one meaning: source."""
+    r = json.loads((PROC / "br_curtailment.json").read_text())
+    w = r["windows"][window]
+    d = w["average_day_mw"]
+    fig = go.Figure()
+    for k in ("wind", "solar"):
+        fig.add_bar(
+            x=HOURS,
+            y=[round(v / 1000, 2) for v in d[k]["cut"]],
+            name=label(k),
+            marker=dict(color=COLOR[k], line=dict(color=SURFACE, width=1)),
+            hovertemplate="%{y:.1f} GW",
+        )
+    height = 360
+    _layout(fig, height=height)
+    fig.update_layout(barmode="relative", hovermode="x unified", showlegend=False)
+    fig.update_xaxes(**HOUR_TICKS, range=[-0.5, 23.5])
+    sky_ribbon(fig, "BR", window, bars=True)
+    narrow(
+        fig,
+        {"height": height - 40, "margin.l": 34, "margin.r": 8, "yaxis.title.text": ""},
+        [*ribbon_narrow(fig), unit_label("GW", 34)],
+    )
+    b = w["both"]
+    rs = b["cut_by_reason_share"]
+    title = f"Brazil: wind and solar output the grid operator cut, {WINDOWS[window]}"
+    sub = (
+        "Average day, GW, by hour in Brasília time, for the large plants that ONS can limit. "
+        f"At noon, {100 * b['noon_share_cut']:.0f}% of what they could have produced was cut."
+    )
+    note = (
+        "Data: ONS curtailment files ('restrição por constrained-off'), CC BY. Cut: ONS's estimate of what "
+        "a plant could have produced without the limit, minus what it produced, "
+        f"in half-hours when ONS limited it. Reasons over the period: surplus {100 * rs['ENE']:.0f}%, "
+        f"reliability {100 * rs['CNF']:.0f}%, grid outages {100 * rs['REL']:.0f}%. Rooftop systems are not covered."
+    )
+    both = d["both"]
+    tab = pd.DataFrame(
+        {
+            "Hour": HOURS,
+            "Wind cut (GW)": [v / 1000 for v in d["wind"]["cut"]],
+            "Solar cut (GW)": [v / 1000 for v in d["solar"]["cut"]],
+            "Cut for surplus (GW)": [v / 1000 for v in both["cut_ENE"]],
+            "Cut for reliability (GW)": [v / 1000 for v in both["cut_CNF"]],
+            "Cut for grid outages (GW)": [v / 1000 for v in both["cut_REL"]],
+            "Could have produced (GW)": [v / 1000 for v in both["potential"]],
+            "Share cut (%)": [
+                100 * c / p if p else 0.0 for c, p in zip(both["cut"], both["potential"], strict=True)
+            ],
+        }
+    )
+    key = [("sw", COLOR[k], label(k)) for k in ("wind", "solar")]
+    show(fig, title, sub, note, tab.round(2), f"br_curtailment_{window}", key=key)
+
+
 def shares_table(window: str = "h1_2026", which: str = "evening_mix_7_9pm") -> pd.DataFrame:
     s = summary()
     rows = []
@@ -1150,6 +1207,21 @@ def numbers() -> dict[str, str]:
             "w_cap_utility": f"{w['capacity_mw_dec2026']['utility'] / 1000:.1f}",
         }
     )
+    # Large plants measured by ONS (curtailment.py): output, and output plus curtailment.
+    n["w_plants_r"] = f"{w['check1_plants_verified_vs_gl_utility']['within_month_corr']:.2f}"
+    n["w_potential_r"] = f"{w['check1_plants_potential_vs_gl_utility']['within_month_corr']:.2f}"
+    pw = w["rooftop_estimates_per_wm2_around_2026_06_20"]
+    n["rs_step_pct"] = (
+        f"{100 * (pw['after']['balance_mw_per_wm2'] / pw['before']['balance_mw_per_wm2'] - 1):.0f}"
+    )
+    n["rs_api_before"], n["rs_api_after"] = (
+        f"{pw['before']['load_data_mw_per_wm2']:.1f}",
+        f"{pw['after']['load_data_mw_per_wm2']:.1f}",
+    )
+    n["rs_bal_before"], n["rs_bal_after"] = (
+        f"{pw['before']['balance_mw_per_wm2']:.1f}",
+        f"{pw['after']['balance_mw_per_wm2']:.1f}",
+    )
     sp = w["duck_split_by_csi_anomaly_quintile_mw"]
     lo, hi = sp["cloudiest 20%"], sp["sunniest 20%"]
     for k in ("demand", "solar", "wind", "hydro"):
@@ -1221,6 +1293,40 @@ def numbers() -> dict[str, str]:
         n[f"step_{sub.lower()}_ratio"] = f"{100 * st[sub]['step_over_estimate']:.0f}"
     roof_tot = sum(rt[s]["noon_rooftop_estimate_mw"] for s in ("N", "S", "NE", "SE"))
     n["rt_se_roof_share"] = f"{100 * rt['SE']['noon_rooftop_estimate_mw'] / roof_tot:.0f}"
+    # Curtailment of the large wind and solar plants ONS dispatches (curtailment.py).
+    cu = json.loads((PROC / "br_curtailment.json").read_text())
+    for win in ("h1_2026", "last12"):
+        x, k = cu["windows"][win], f"cu_{win}"
+        b = x["both"]
+        n[f"{k}_share"] = pct(b["share_cut"])
+        n[f"{k}_twh"] = f"{b['cut_twh']:.1f}"
+        n[f"{k}_wind_twh"] = f"{x['wind']['cut_twh']:.1f}"
+        n[f"{k}_solar_share"] = pct(x["solar"]["share_cut"])
+        n[f"{k}_wind_share"] = pct(x["wind"]["share_cut"])
+        n[f"{k}_peak"] = gw(b["peak_cut_mw"])
+        n[f"{k}_peak_h"] = f"{b['peak_cut_hour']}"
+        n[f"{k}_noon"] = gw(b["noon_cut_mw"])
+        n[f"{k}_noon_share"] = pct(b["noon_share_cut"])
+        n[f"{k}_eve"] = gw(b["eve_7_9pm_cut_mw"])
+        for rc, rn in (("ENE", "surplus"), ("CNF", "reliability"), ("REL", "outages")):
+            n[f"{k}_{rn}"] = pct(b["cut_by_reason_share"][rc])
+        n[f"{k}_ne_noon"] = gw(x["ne_noon"]["cut_mw"])
+        n[f"{k}_ne_noon_share"] = pct(x["ne_noon"]["share_cut"])
+    n["cu_h1_2025_share"] = pct(cu["windows"]["h1_2025"]["both"]["share_cut"])
+    ck = [cu["checks"][k] for k in ("solar", "wind")]
+    if any((c["gnra_minus_cut_max_abs_mw_where_limited"] or 0) > 0.01 for c in ck):
+        raise ValueError("ONS's GNRa no longer matches our cut where ONS set a limit (DATA_ISSUES 21)")
+    n["cu_gnra_mismatch"] = f"{sum(c['gnra_rows_not_limited'] + c['limited_rows_without_gnra'] for c in ck)}"
+    n["cu_rows_m"] = f"{sum(c['rows'] for c in ck) / 1e6:.1f}"
+    n["cu_timing_min"] = f"{abs(cu['timing']['start']['centroid_minus_balance_min']):.1f}"
+    rv = cu["rooftop_vs_plants"]["h1_2026"]["SIN_from_subsystems"]
+    n["rs_plants_noon"] = gw(rv["noon_dispatched_plants_mw"])
+    n["rs_old_implied"] = gw(rv["noon_implied_large_plants_old_mw"])
+    n["rs_rest_pct"] = pct(rv["rest_over_estimate"])
+    rr = cu["rooftop_ratio"]
+    n["rs_ratio_before"], n["rs_ratio_after"] = pct(rr["ratio_30d_before"]), pct(rr["ratio_30d_after"])
+    g = rr["balance_demand_minus_load_data_mw"]
+    n["rs_demand_step"] = gw(g["after"]["midday_10_14_mw"] - g["before"]["midday_10_14_mw"])
     # The region map: people, demand and plants by region (pipeline/geo.py).
     geo = json.loads((PROC / "br_geo.json").read_text())
     dem = region_demand_shares("h1_2026")

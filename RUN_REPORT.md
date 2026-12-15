@@ -1,6 +1,6 @@
 # Run report
 
-Written 2026-12-14 15:39 UTC by `python -m pipeline run`. Code version: 1675d8b India measured hourly; Brazil by region, with a map of the four grid regions (plus uncommitted changes).
+Written 2026-12-15 03:11 UTC by `python -m pipeline run`. Code version: 4a4ce42 Remove the duck lab (0.3.4) (plus uncommitted changes).
 
 ## Stages
 
@@ -9,14 +9,16 @@ Written 2026-12-14 15:39 UTC by `python -m pipeline run`. Code version: 1675d8b 
 | harmonise | ok | 2026-12-14T13:37:12+00:00 | 4.1 | 13.21 | 13.21 |
 | metrics | ok | 2026-12-14T13:37:16+00:00 | 5.0 | 12.88 | 12.88 |
 | validate | ok | 2026-12-14T13:37:22+00:00 | 14.2 | 12.88 | 12.88 |
-| report | ok | 2026-12-14T15:39:41+00:00 | 0.0 | 12.7 | 12.7 |
-| ingest | ok | 2026-12-14T13:36:40+00:00 | 31.9 | 13.57 | 13.57 |
+| report | ok | 2026-12-15T02:39:02+00:00 | 0.0 | 6.23 | 6.23 |
+| ingest | ok | 2026-12-15T02:27:57+00:00 | 14.1 | 6.59 | 6.59 |
 | imagery | ok | 2026-12-14T01:21:44+00:00 | 17.5 | 13.83 | 13.78 |
-| weather | ok | 2026-12-14T00:47:05+00:00 | 84.0 | 14.11 | 14.07 |
-| regions | ok | 2026-12-14T13:37:21+00:00 | 1.1 | 13.07 | 13.07 |
-| geo | ok | 2026-12-14T15:19:48+00:00 | 7.0 | 12.95 | 12.93 |
+| weather | ok | 2026-12-15T02:16:39+00:00 | 94.2 | 6.03 | 6.03 |
+| regions | ok | 2026-12-15T02:16:33+00:00 | 1.4 | 6.8 | 6.8 |
+| geo | ok | 2026-12-14T18:40:40+00:00 | 5.8 | 11.36 | 11.35 |
 | seasons | ok | 2026-12-14T15:26:16+00:00 | 1.3 | 12.76 | 12.74 |
 | context | ok | 2026-12-14T15:35:47+00:00 | 0.6 | 12.67 | 12.67 |
+| site | ok | 2026-12-15T03:10:35+00:00 | 15.4 | 6.02 | 6.02 |
+| curtailment | ok | 2026-12-15T03:10:14+00:00 | 6.4 | 5.98 | 5.96 |
 
 ## Headline numbers
 
@@ -69,27 +71,29 @@ California battery record, 2026-07-09: 12,994 MW at 20:20 (reported: 12,990 MW a
 
 ## Downloads
 
-2348 download records, 7.65 GB in total.
-By status: 200 2005, backfill 343.
+2411 download records, 7.83 GB in total.
+By status: 200 2068, backfill 343.
 
 ## Tests
 
-Last saved test run: `78 passed, 6 warnings in 1.13s`
+Last saved test run: `88 passed, 6 warnings in 1.31s`
 
 ## Output files
 
 | File | Size (kB) | Modified (UTC) |
 |---|---:|---|
-| br_geo.json | 6 | 2026-12-14 15:19 |
-| br_map_cities.json | 0 | 2026-12-14 15:19 |
+| br_curtailment.json | 63 | 2026-12-15 03:10 |
+| br_curtailment_hourly.parquet | 3,043 | 2026-12-15 03:10 |
+| br_geo.json | 7 | 2026-12-14 18:40 |
+| br_map_cities.json | 0 | 2026-12-14 18:40 |
 | br_monthly.csv | 4 | 2026-12-14 15:26 |
 | br_monthly.json | 2 | 2026-12-14 15:26 |
-| br_plants_cells.csv | 46 | 2026-12-14 15:19 |
-| br_pv_rooftop.parquet | 195 | 2026-12-14 00:47 |
-| br_pv_utility.parquet | 595 | 2026-12-14 00:47 |
-| br_regions.json | 23 | 2026-12-14 13:37 |
+| br_plants_cells.csv | 24 | 2026-12-14 18:40 |
+| br_pv_rooftop.parquet | 195 | 2026-12-15 02:16 |
+| br_pv_utility.parquet | 353 | 2026-12-15 02:16 |
+| br_regions.json | 23 | 2026-12-15 02:16 |
 | br_rooftop_est.parquet | 1,017 | 2026-12-14 13:37 |
-| br_states.geojson | 113 | 2026-12-14 15:19 |
+| br_states.geojson | 113 | 2026-12-14 18:40 |
 | ca_side.parquet | 328 | 2026-12-14 13:37 |
 | case_days.json | 1 | 2026-12-14 01:22 |
 | closure.csv | 1 | 2026-12-14 13:37 |
@@ -97,7 +101,7 @@ Last saved test run: `78 passed, 6 warnings in 1.13s`
 | de_side.parquet | 450 | 2026-12-14 13:37 |
 | emission_factors.json | 1 | 2026-12-10 19:24 |
 | emission_factors_provenance.json | 1 | 2026-12-10 19:24 |
-| gl_monthly_maps.npz | 9,954 | 2026-12-14 00:48 |
+| gl_monthly_maps.npz | 9,954 | 2026-12-15 02:17 |
 | harmonise_notes.json | 0 | 2026-12-14 13:37 |
 | hourly.parquet | 5,192 | 2026-12-14 13:37 |
 | ibge_municipality_centroids.csv | 260 | 2026-12-10 19:56 |
@@ -107,5 +111,5 @@ Last saved test run: `78 passed, 6 warnings in 1.13s`
 | summary.json | 43 | 2026-12-14 13:37 |
 | validation.json | 17 | 2026-12-14 13:37 |
 | validation.md | 9 | 2026-12-14 13:37 |
-| weather_daily.parquet | 153 | 2026-12-14 00:48 |
-| weather_summary.json | 2 | 2026-12-14 00:48 |
+| weather_daily.parquet | 167 | 2026-12-15 02:18 |
+| weather_summary.json | 3 | 2026-12-15 02:18 |

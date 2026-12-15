@@ -66,7 +66,8 @@ def balance(years: list[int]) -> pd.DataFrame:
 
 
 def rooftop_by_subsystem() -> pd.DataFrame:
-    """ONS's rooftop estimate (MMGD) per subsystem and local hour, from the load API.
+    """ONS's rooftop estimate (MMGD) and total load (incl. MMGD) per subsystem and local hour,
+    from the load API.
 
     The API's half-hours are labelled by their end (harmonise.py): shift back 30 minutes,
     then floor, so 12:30 and 13:00 both belong to hour 12. Area "SECO" is subsystem SE.
@@ -75,12 +76,14 @@ def rooftop_by_subsystem() -> pd.DataFrame:
 
     c = ons.load_carga()
     if c.empty:
-        return pd.DataFrame(columns=["subsystem", "ts_local", "rooftop"])
+        return pd.DataFrame(columns=["subsystem", "ts_local", "rooftop", "load_global"])
     c["hour_utc"] = (c["ts_utc"] - pd.Timedelta(minutes=30)).dt.floor("h")
-    g = c.groupby(["cod_areacarga", "hour_utc"])["val_cargammgd"].mean().reset_index()
+    g = c.groupby(["cod_areacarga", "hour_utc"])[["val_cargammgd", "val_cargaglobal"]].mean().reset_index()
     g["ts_local"] = g["hour_utc"].dt.tz_convert(ons.TZ).dt.tz_localize(None)
     g["subsystem"] = g["cod_areacarga"].replace({"SECO": "SE"})
-    return g[["subsystem", "ts_local", "val_cargammgd"]].rename(columns={"val_cargammgd": "rooftop"})
+    return g[["subsystem", "ts_local", "val_cargammgd", "val_cargaglobal"]].rename(
+        columns={"val_cargammgd": "rooftop", "val_cargaglobal": "load_global"}
+    )
 
 
 def average_day(b: pd.DataFrame, start: date, end: date) -> pd.DataFrame:

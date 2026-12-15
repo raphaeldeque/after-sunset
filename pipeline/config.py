@@ -99,6 +99,17 @@ ONS_BALANCO = ONS_S3 + "/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEM
 ONS_CARGA_API = "https://apicarga.ons.org.br/prd/cargaverificada"
 ONS_EAR = ONS_S3 + "/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_{year}.parquet"  # stored energy, daily
 ONS_CARGA_AREAS = ["N", "NE", "SECO", "S"]  # "SIN" carries no MMGD estimate; sum subsystems
+# Curtailment ("constrained-off") of the wind and solar plants ONS dispatches, half-hourly, CC-BY.
+ONS_COFF = {
+    "solar": ONS_S3 + "/restricao_coff_fotovoltaica_tm/RESTRICAO_COFF_FOTOVOLTAICA_{y}_{m:02d}.parquet",
+    "wind": ONS_S3 + "/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_{y}_{m:02d}.parquet",
+}
+COFF_START = date(2024, 4, 1)  # first month of the solar files (wind files start in Oct 2021)
+# Plant-level solar detail: one month, to check where the reference output comes from.
+ONS_COFF_DETAIL = (
+    ONS_S3 + "/restricao_coff_fotovoltaica_detail_tm/RESTRICAO_COFF_FOTOVOLTAICA_DETAIL_{y}_{m:02d}.parquet"
+)
+COFF_DETAIL_MONTH = date(2026, 6, 1)
 
 CAISO_HISTORY = "https://www.caiso.com/outlook/history/{ymd}/{kind}.csv"
 EIA930_BULK = "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_{y}_{half}.csv"

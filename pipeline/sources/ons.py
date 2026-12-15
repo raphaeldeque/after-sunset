@@ -4,6 +4,8 @@
 * Half-hourly verified load API, which includes ONS's estimate of distributed (mostly
   rooftop) generation, "MMGD", inside load since 29 Apr 2023.
 * Daily stored energy in reservoirs by subsystem ("EAR"), CC-BY.
+* Curtailment ("restrição por constrained-off") of the wind and solar plants ONS dispatches,
+  half-hourly by plant or plant group, one Parquet file per month, CC-BY.
 """
 
 from __future__ import annotations
@@ -120,3 +122,88 @@ def load_carga(areas: list[str] | None = None) -> pd.DataFrame:
         "val_consistencia",
     ]
     return df[keep].sort_values(["cod_areacarga", "ts_utc"]).reset_index(drop=True)
+
+
+COFF_COLS = [
+    "id_subsistema",
+    "id_ons",  # plant or plant-group code, used only to count them
+    "din_instante",
+    "val_geracao",
+    "val_geracaoreferencia",
+    "cod_razaorestricao",
+    "val_geracaonaorealizadaapurada",  # ONS's own cut estimate (GNRa); not in every file
+]
+
+
+def download_coff(start: date, end: date) -> list[Path]:
+    """Curtailment files, one per source and month. Recent months are fetched again,
+    because ONS revises them (the files are rebuilt twice a day)."""
+    jobs = [(k, m0, m1) for k in C.ONS_COFF for (m0, m1) in months(start, end)]
+
+    def one(job):
+        k, m0, m1 = job
+        url = C.ONS_COFF[k].format(y=m0.year, m=m0.month)
+        dest = DIR / "coff" / k / url.rsplit("/", 1)[1]
+        return fetch(url, dest, min_bytes=10_000, refresh=not settled(m1))
+
+    paths, failed = pmap(one, jobs, "ons_coff_download", max_workers=4)
+    if failed:
+        raise RuntimeError(f"ONS curtailment: {len(failed)} files failed: {failed[:3]}")
+    return paths
+
+
+def coff_detail_path(month: date) -> Path:
+    url = C.ONS_COFF_DETAIL.format(y=month.year, m=month.month)
+    return DIR / "coff" / "solar_detail" / url.rsplit("/", 1)[1]
+
+
+def download_coff_detail(month: date) -> Path:
+    """One month of ONS's plant-level solar detail: each plant's estimated output and where
+    the estimate comes from (DATA_ISSUES 21)."""
+    url = C.ONS_COFF_DETAIL.format(y=month.year, m=month.month)
+    m1 = months(month, month)[0][1]
+    return fetch(url, coff_detail_path(month), min_bytes=10_000, refresh=not settled(m1))
+
+
+def load_coff_detail(month: date) -> pd.DataFrame:
+    cols = {
+        "id_ons_conjuntousina": "group",
+        "din_instante": "ts_local",
+        "val_geracaoestimada": "estimate",
+        "nom_origemgeracaoreferencia": "origin",
+    }
+    d = pd.read_parquet(coff_detail_path(month), columns=list(cols)).rename(columns=cols)
+    d["ts_local"] = pd.to_datetime(d["ts_local"])
+    d["origin"] = d["origin"].astype("string").str.strip()
+    return d
+
+
+def load_coff(kind: str, start: date, end: date) -> pd.DataFrame:
+    """Half-hourly curtailment records for one source ("solar" or "wind"), one row per plant
+    or plant group and half-hour, stamped at the START of the half-hour (DATA_ISSUES 21)."""
+    import pyarrow.parquet as pq
+
+    frames = []
+    for m0, _ in months(start, end):
+        p = DIR / "coff" / kind / C.ONS_COFF[kind].format(y=m0.year, m=m0.month).rsplit("/", 1)[1]
+        cols = [c for c in COFF_COLS if c in pq.read_schema(p).names]
+        frames.append(pd.read_parquet(p, columns=cols))
+    d = pd.concat(frames, ignore_index=True)
+    if "val_geracaonaorealizadaapurada" not in d:
+        d["val_geracaonaorealizadaapurada"] = float("nan")
+    d = d.rename(
+        columns={
+            "id_subsistema": "subsystem",
+            "din_instante": "ts_local",
+            "val_geracao": "verified",
+            "val_geracaoreferencia": "reference",
+            "cod_razaorestricao": "reason",
+            "val_geracaonaorealizadaapurada": "gnra",
+        }
+    )
+    d["subsystem"] = d["subsystem"].astype("string").str.strip()
+    d["ts_local"] = pd.to_datetime(d["ts_local"])
+    d["reason"] = d["reason"].astype("string").str.strip()
+    return d[
+        (d["ts_local"] >= pd.Timestamp(start)) & (d["ts_local"] < pd.Timestamp(end) + pd.Timedelta(days=1))
+    ]

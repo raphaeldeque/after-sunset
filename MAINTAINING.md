@@ -51,7 +51,7 @@ Each chart is a function in `site/charts.py`, called from a chapter. Colours and
 python -m pipeline run --all
 ```
 
-- The first run downloads about 5.4 GB, 4.9 GB of it satellite files. Later runs fetch again only files that can still change, such as 2026's ONS files, EIA-930's July to December 2026 file and recent Energy-Charts months; the rest come from the local copies. Every download is listed with its SHA-256 in `data/manifest.csv`.
+- The first run downloads about 6.2 GB, 5.1 GB of it satellite files. Later runs fetch again only files that can still change, such as 2026's ONS files, EIA-930's July to December 2026 file and recent Energy-Charts months; the rest come from the local copies. Every download is listed with its SHA-256 in `data/manifest.csv`.
 - Each stage checks free memory before it starts and records its status in `logs/` and `RUN_REPORT.md`. A failed stage is recorded, and the stages that do not depend on it continue.
 
 After a refresh:
@@ -78,7 +78,7 @@ India's measured data end in June 2025 (the Mendeley Data deposit, data issue 20
 
 | Source | Used for | Code | Known changes |
 |---|---|---|---|
-| ONS open data (Parquet files, load API) | Brazil: hourly by source, regions, reservoirs | `pipeline/sources/ons.py` | One file per year; region codes padded with spaces in the reservoir files |
+| ONS open data (Parquet files, load API) | Brazil: hourly by source, regions, reservoirs, curtailment | `pipeline/sources/ons.py` | One file per year (curtailment: one per month); region codes padded with spaces in the balance and reservoir files |
 | ANEEL | Plant capacity and places, rooftop register | `pipeline/sources/aneel.py` | Decimal commas and points in coordinates |
 | IBGE | Census population | `pipeline/sources/ibge.py` | |
 | INPE STAC | Satellite sunlight (GL1.2) and images (GOES-19) | `pipeline/sources/inpe_stac.py` | Daily sunlight arrives about two days late |

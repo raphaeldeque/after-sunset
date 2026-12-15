@@ -33,6 +33,13 @@ def ingest_ons():
     ons.download_carga(date(2023, 5, 1), C.LAST12.end)
 
 
+def ingest_ons_coff():
+    from .sources import ons
+
+    ons.download_coff(C.COFF_START, C.LAST12.end)
+    ons.download_coff_detail(C.COFF_DETAIL_MONTH)
+
+
 def ingest_caiso():
     from .sources import caiso
 
@@ -95,6 +102,7 @@ def ingest_india():
 
 INGEST = {
     "ons": ingest_ons,
+    "ons_coff": ingest_ons_coff,
     "caiso": ingest_caiso,
     "eia": ingest_eia,
     "germany": ingest_germany,
@@ -139,6 +147,12 @@ def stage_regions(only=None):
     from . import regions
 
     regions.build()
+
+
+def stage_curtailment(only=None):
+    from . import curtailment
+
+    curtailment.build()
 
 
 def stage_geo(only=None):
@@ -210,6 +224,7 @@ STAGES = {
     "harmonise": stage_harmonise,
     "metrics": stage_metrics,
     "regions": stage_regions,
+    "curtailment": stage_curtailment,
     "geo": stage_geo,
     "seasons": stage_seasons,
     "context": stage_context,
