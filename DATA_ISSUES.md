@@ -51,7 +51,7 @@ Cross-check with Ember's monthly data (`validation.md`): ONS hourly hydro summed
 
 ## 4. ONS load API: half-hour stamps mark the period end (our bug, fixed)
 
-The verified-load API (`carga verificada`, half-hourly) labels each half-hour by its end: the first stamp of each local day is 00:30. We first floored stamps to the hour, which made the rooftop estimate 30 minutes early. The symptom: balance solar minus rooftop estimate peaked at 08:00 and went negative at 17:00. After the fix, balance solar centres at 11:55 local and the rooftop estimate at 12:06. Their difference is a broad 7 to 9.5 GW curve from 07:00 to 15:00, consistent with utility-scale solar. It dips at noon (9.5 GW at 08:00, 7.0 GW at 12:00), which is a likely sign of midday curtailment.
+The verified-load API (`carga verificada`, half-hourly) labels each half-hour by its end: the first stamp of each local day is 00:30. We first floored stamps to the hour, which made the rooftop estimate 30 minutes early. The symptom: balance solar minus rooftop estimate peaked at 08:00 and went negative at 17:00. After the fix, balance solar centres at 11:55 local and the rooftop estimate at 12:06. Their difference is a broad 7 to 9.5 GW curve from 07:00 to 15:00, consistent with utility-scale solar. It dips at noon (9.5 GW at 08:00, 7.0 GW at 12:00). We first read the dip as a likely sign of midday curtailment. ONS's curtailment files (issue 21) show it is not: the plants' measured output has no noon dip (10.4 GW at 12:00 in Jan-Jun 2026, 11.2 GW at 14:00). The subtraction runs low when rooftop output peaks (issue 19). Curtailment flattens the plants' output instead: they could have produced 14.5 GW at noon.
 
 ## 5. CAISO: daylight saving days
 
