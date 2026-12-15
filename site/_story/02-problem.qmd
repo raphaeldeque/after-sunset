@@ -36,8 +36,3 @@ We measure two things each day, in each grid:
 - **The steepest three hours:** the largest rise in net load over any three consecutive hours in the afternoon and evening.
 
 Both are shown in gigawatts and as a share of that day's average demand, so large and small grids can be compared. Then we check which sources changed their output between the midday low and the evening peak. That is accounting, not cause: it shows who met the climb, not why.
-
-```{python}
-#| column: screen
-art.duck_lab()
-```

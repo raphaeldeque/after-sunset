@@ -41,16 +41,7 @@ SKY = [
     (50, "#fdf2dc"),
     (90, "#fef8ec"),
 ]
-WINDOW_YEARS = {"h1_2023": "2023", "h1_2024": "2024", "h1_2025": "2025", "h1_2026": "2026"}
 SOURCE = {"BR": "ONS", "CA": "EIA-930", "DE": "Energy-Charts", "IN": "NLDC SCADA via Mendeley Data"}
-# Why a grid has no ridge for a year (the pipeline drops those dates: config.EXCLUDED).
-GAP_NOTE = {
-    "CA": (
-        "No reliable data for California in {year}. EIA-930's figures for January 2024 to mid-December 2025 "
-        "run about an hour late and count a midday block as gas, so we leave them out (How we know, issue 18)."
-    ),
-    "IN": "No data for India in {year}: the measured series we found ends on 24 June 2025 (How we know, issue 20).",
-}
 
 
 # ------------------------------------------------------------------ sun and sky
@@ -821,75 +812,6 @@ def gallery() -> None:
     )
 
 
-# ------------------------------------------------------------------ the duck lab
-def duck_lab() -> None:
-    """Interactive: each grid's duck by year, morphing between states (after-sunset.js draws it)."""
-    s = ch.summary()
-    data: dict = {"years": list(WINDOW_YEARS.values()), "grids": {}}
-    rows = []
-    for g in ("BR", "CA", "DE", "IN"):
-        states, gaps = [], {}
-        for win, year in WINDOW_YEARS.items():
-            if win not in s[g]:
-                gaps[year] = GAP_NOTE.get(g, "No data for {name} in {year}.").format(
-                    name=ch.GRIDS[g], year=year
-                )
-                rows.append({"Grid": ch.GRIDS[g], "Months": _cfg().WINDOWS[win].label})
-                continue
-            x = s[g][win]
-            st = {
-                "year": year,
-                "label": _cfg().WINDOWS[win].label,
-                "v": [round(float(a), 2) for a in _norm(g, win)],
-                "gw": round(x["duck_depth_mw"] / 1000, 1),
-                "pct": round(x["duck_depth_pct"]),
-                "sun": round(sunset_hour(g, win), 3),
-            }
-            states.append(st)
-            rows.append(
-                {
-                    "Grid": ch.GRIDS[g],
-                    "Months": st["label"],
-                    "Evening climb (GW)": st["gw"],
-                    "Evening climb (% of average demand)": st["pct"],
-                }
-            )
-        data["grids"][g] = {"name": ch.GRIDS[g], "states": states, "gaps": gaps}
-    table = ch.table_html(
-        pd.DataFrame(rows).astype({"Evening climb (% of average demand)": "Int64"}),
-        "duck_lab_climbs",
-        "Average daily evening climb of net load, January to June of each year. Data: ONS, EIA-930, Energy-Charts, "
-        "NLDC SCADA via Mendeley Data (India, 2025 to 24 June). Blank: no reliable data (California 2024 and 2025, "
-        "How we know, issue 18) or none found (India 2026, issue 20).",
-    )
-    buttons = "".join(
-        f'<button type="button" data-grid="{g}" aria-pressed="{str(g == "BR").lower()}">{gd["name"]}</button>'
-        for g, gd in data["grids"].items()
-    )
-    last = len(data["years"]) - 1
-    payload = json.dumps(data, separators=(",", ":"))
-    display(
-        HTML(
-            '<section class="duck-lab" aria-label="Duck lab"><div class="lab-inner">'
-            '<div class="as-kicker">Duck lab</div><div class="lab-title">Watch the duck grow</div>'
-            '<p class="lab-intro">Pick a grid and a year, or press play. The ridge is net load on an average January-to-June '
-            "day, as a share of that grid's average demand, so shapes compare across grids and years. "
-            "The dashed line is 2023.</p>"
-            f'<div class="lab-controls"><div class="lab-grids" role="group" aria-label="Grid">{buttons}</div>'
-            '<div class="lab-years"><button type="button" class="lab-play">Play</button>'
-            f'<input type="range" min="0" max="{last}" step="1" value="{last}" aria-label="Year">'
-            f'<output class="lab-year">{data["years"][last]}</output></div></div>'
-            '<div class="lab-stage"><svg class="lab-svg" viewBox="0 0 1000 440" role="img" '
-            'aria-label="Duck lab: net load ridge for the selected grid and year" xmlns="http://www.w3.org/2000/svg"></svg>'
-            '<div class="lab-readout"><div class="lab-num" aria-hidden="true"></div><div class="lab-sub" aria-live="polite"></div></div></div>'
-            '<p class="lab-note">Evening climb: the average of each day\'s rise from the midday low (9am-3pm) to the '
-            "evening peak (4pm-midnight). Data: ONS, EIA-930, Energy-Charts, NLDC SCADA via Mendeley Data. "
-            "Eye and beak are decoration.</p>"
-            f'{table}<script type="application/json" class="duck-lab-data">{payload}</script></div></section>'
-        )
-    )
-
-
 # ------------------------------------------------------------------ satellite band
 def _fleet_split() -> dict:
     """How often the two solar fleets see different weather (weekdays from May 2025, the imagery
@@ -968,10 +890,10 @@ def satellite_band() -> None:
     hi_v, lo_v = max(top["csi_utility"], top["csi_rooftop"]), min(top["csi_utility"], top["csi_rooftop"])
     display(
         HTML(
-            '<section class="sat-band" id="from-space"><div class="lab-inner">'
+            '<section class="sat-band" id="from-space"><div class="band-inner">'
             '<div class="as-kicker">Seen from space</div>'
-            '<div class="lab-title">Night sweeps across Brazil\'s two solar fleets</div>'
-            '<p class="lab-intro">GOES-19 visible images (band 2, red light) from 16:00 to 19:00 Brasília time, '
+            '<div class="band-title">Night sweeps across Brazil\'s two solar fleets</div>'
+            '<p class="band-intro">GOES-19 visible images (band 2, red light) from 16:00 to 19:00 Brasília time, '
             "about every 30 minutes, on a clear and a cloudy weekday in the same month. Under each, two checks. "
             "First, each fleet's clear-sky index for the day: the sunlight that reached the ground (INPE's "
             "GL1.2 estimate), as a share of what a cloudless sky would give. 1.00 means cloudless. Second, the "
@@ -982,12 +904,12 @@ def satellite_band() -> None:
             f'<li><span class="k-ring" aria-hidden="true"></span><span><b>Rooftop and other small systems</b>, '
             f"{cap['rooftop']:.1f} GW, spread across the country. Most are in the South and Southeast.</span></li></ul>"
             f'<div class="sat-grid">{"".join(figs)}</div>'
-            '<p class="lab-intro sat-after">The two fleets often see different weather. Comparing days within the '
+            '<p class="band-intro sat-after">The two fleets often see different weather. Comparing days within the '
             f"same month, their daily sunlight correlates at only {ws['fleets_csi_within_month_corr']:.2f} "
             f"({ws['fleets_csi_days']} days). On {sp['share']:.0%} of weekdays their indices differ by more than "
             f"0.2. The widest gap came on {pd.Timestamp(top['date']):%-d %B %Y}: {hi_f} {hi_v:.2f}, {lo_f} "
             f"{lo_v:.2f}. That is why the two days above had to be clear, or cloudy, for both fleets.</p>"
-            f'<p class="lab-note">How the days were picked: {html.escape(case.get("rule", ""))} The index used in '
+            f'<p class="band-note">How the days were picked: {html.escape(case.get("rule", ""))} The index used in '
             f"the analysis weights the fleets by capacity, so rooftop and small systems count for {weight:.0%}. "
             "It is a daily mean; the loops show only the last hours of daylight, and dark areas late in a loop "
             "are night, not clear sky. So we also measured cloud in the images themselves. "

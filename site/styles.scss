@@ -198,56 +198,19 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
 .js .duck-gallery .reveal.in:nth-child(3) { transition-delay: 0.16s; }
 .js .duck-gallery .reveal.in:nth-child(4) { transition-delay: 0.24s; }
 
-// ---------------------------------------------------------------- dark bands: duck lab, satellite
-.duck-lab, .sat-band {
+// ---------------------------------------------------------------- dark band: satellite
+.sat-band {
   color: $cream;
   margin: 4rem 0 0;
   padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  background: linear-gradient(180deg, #0b0d1f 0%, #11142a 100%);
   a { color: $gold; }
 }
-.duck-lab {
-  background:
-    radial-gradient(ellipse 45% 55% at var(--sun-x, 75%) 92%, rgba(255, 190, 110, 0.5), rgba(236, 116, 85, 0.22) 42%, rgba(236, 116, 85, 0) 72%),
-    linear-gradient(180deg, #0e1128 0%, #1b1a45 60%, #33285c 100%);
-  transition: background-position 0.9s;
-}
-.sat-band { background: linear-gradient(180deg, #0b0d1f 0%, #11142a 100%); }
-.lab-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-.lab-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; margin: 0.4rem 0 0.7rem; }
-.lab-intro { max-width: 44rem; color: rgba(247, 239, 224, 0.86); }
-.lab-note { font-size: 0.78rem; color: rgba(247, 239, 224, 0.62); margin-top: 0.8rem; }
-.lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 2rem; margin: 1.4rem 0 0.8rem; }
-.lab-grids { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.lab-grids button, .lab-play {
-  font: 600 0.88rem/1 "Inter", sans-serif; color: $cream; background: rgba(247, 239, 224, 0.06);
-  border: 1px solid rgba(247, 239, 224, 0.3); border-radius: 999px; padding: 0.55rem 1rem; cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-  &:hover { border-color: $gold; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-}
-.lab-grids button[aria-pressed="true"] { background: $gold; color: $night; border-color: $gold; }
-.lab-years { display: flex; align-items: center; gap: 0.8rem; }
-.lab-years input[type="range"] { width: min(240px, 50vw); accent-color: $gold; }
-.lab-year { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; font-weight: 600; color: $gold; min-width: 3.2rem; }
-.lab-stage { position: relative; }
-.lab-svg { display: block; width: 100%; height: auto; }
-.lab-grid { stroke: rgba(247, 239, 224, 0.14); stroke-dasharray: 3 6; }
-.lab-axis { fill: rgba(247, 239, 224, 0.62); font: 500 13px "Inter", sans-serif; }
-.lab-water { stroke: $gold; stroke-opacity: 0.35; }
-.lab-rim { stroke: $gold; stroke-width: 3; stroke-linecap: round; }
-.lab-ghost { stroke: $cream; stroke-opacity: 0.55; stroke-width: 1.6; stroke-dasharray: 7 7; }
-.lab-svg path, .lab-svg circle, .lab-svg .duck-face { transition: opacity 0.4s ease; }
-.duck-lab.is-gap .lab-svg path:not(.lab-ghost), .duck-lab.is-gap .lab-svg circle, .duck-lab.is-gap .lab-svg .duck-face { opacity: 0; }
-.duck-lab.is-gap .lab-num { font-size: clamp(1.4rem, 3.4vw, 2.2rem); color: rgba(247, 239, 224, 0.72); }
-.lab-readout { position: absolute; top: 2%; right: 1%; text-align: right; pointer-events: none; max-width: 46%; }
-.lab-num { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 5.4vw, 3.6rem); line-height: 1; color: $gold; font-variant-numeric: tabular-nums; }
-.lab-sub { font-size: 0.88rem; color: rgba(247, 239, 224, 0.82); margin-top: 0.35rem; }
-@media (max-width: 640px) {
-  .lab-readout { position: static; text-align: left; max-width: none; margin-bottom: 0.4rem; }
-}
-.duck-lab details.table-view summary, .sat-band details.table-view summary { color: $gold; }
-.duck-lab table.data-table th, .duck-lab table.data-table td { border-bottom-color: rgba(247, 239, 224, 0.15); color: $cream; }
-.duck-lab .table-note { color: rgba(247, 239, 224, 0.62); }
+.band-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+.band-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; margin: 0.4rem 0 0.7rem; }
+.band-intro { max-width: 44rem; color: rgba(247, 239, 224, 0.86); }
+.band-note { font-size: 0.78rem; color: rgba(247, 239, 224, 0.62); margin-top: 0.8rem; }
+.sat-band details.table-view summary { color: $gold; }
 .sat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
 .sat-grid figure { margin: 0; }
 .sat-grid img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }

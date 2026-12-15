@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 (December 2026)
+
+- The duck lab ("Watch the duck grow") is gone. The explainer builds the duck step by step and each chapter opens with its grid's average day, so an animated section before the chapters was one step too many. Its CSV download goes with it. The January-June 2024 and 2025 figures it drew stay in `data/processed/summary.json`, and Brazil's monthly chart shows every month since January 2023.
+
 ## 0.3.3 (December 2026)
 
 Phones, after a reader's report: the charts zoomed when touched, the explainer's picture sat behind its text, and the charts were cramped.

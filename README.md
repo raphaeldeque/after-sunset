@@ -2,7 +2,7 @@
 
 How four power grids get through the evening when solar output fades: Brazil with its reservoirs, California with batteries, Germany with its neighbours and pumped storage, India with coal. Built from open hourly data, checked against published numbers, with the policy choices behind each approach.
 
-Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.3, data to December 2026)
+Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.4, data to December 2026)
 
 ## What is here
 
@@ -12,7 +12,7 @@ Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.3, data to 
 | `tests/` | Known-answer tests for the metrics, downloads and source mappings |
 | `data/manifest.csv` | Every downloaded file: URL, size, SHA-256, time |
 | `data/processed/` | Harmonised hourly data, metrics, validation results |
-| `site/` | The Quarto site: one scrolling page (`index.qmd`, chapters in `_story/`), chart code (`charts.py`), art drawn from the data (`art.py`), scroll and duck-lab script (`assets/js/`), frozen outputs, downloads |
+| `site/` | The Quarto site: one scrolling page (`index.qmd`, chapters in `_story/`), chart code (`charts.py`), art drawn from the data (`art.py`), page script (`assets/js/`), frozen outputs, downloads |
 | `METHODS.md` | Definitions of every metric and check |
 | `DATA_ISSUES.md` | Problems found in the source data, and what we did about each |
 | `DATA_LICENCES.md` | Source licences and what is redistributed |

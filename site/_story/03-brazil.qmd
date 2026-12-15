@@ -28,7 +28,7 @@ Solar (yellow) peaks around noon at more than 30 GW. Hydro (blue) drops to make 
 ch.net_load_then_now("BR")
 ```
 
-Net load is what is left for everything except wind and solar: demand minus wind and solar output. Its daily swing, from the midday low to the evening peak, grew from `{python} N["br_2023_duck"]` GW in the first half of 2023 to `{python} N["br_2026_duck"]` GW in the first half of 2026. That is `{python} N["br_2026_duck_pct"]`% of average demand. The duck lab above shows the years in between.
+Net load is what is left for everything except wind and solar: demand minus wind and solar output. Its daily swing, from the midday low to the evening peak, grew from `{python} N["br_2023_duck"]` GW in the first half of 2023 to `{python} N["br_2026_duck"]` GW in the first half of 2026. That is `{python} N["br_2026_duck_pct"]`% of average demand. The monthly chart below shows every month in between.
 
 Behind it is fast solar growth, most of it small. ANEEL's registers list `{python} N["w_cap_rooftop"]` GW of rooftop and other small-scale solar in December 2026, more than twice the `{python} N["w_cap_utility"]` GW of large solar plants. Small systems are not dispatched by the grid operator. They produce whenever the sun shines, and the grid has to work around them.
 
