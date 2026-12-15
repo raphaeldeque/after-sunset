@@ -1,0 +1,22 @@
+```{python}
+#| column: screen
+art.panel_plain(
+    anchor="watch-2027",
+    nav="2027",
+    kicker="Chapter 7",
+    title="What to watch in 2027",
+    sub="Five decisions and risks that will shape these evenings next year.",
+)
+```
+
+::: {.watch-intro}
+Status as of mid-December 2026. Each item ties to a number from this story and links to the best public place to follow it.
+:::
+
+::: {.watch}
+- **Brazil: El Niño and the reservoirs.** El Niño will likely stay very strong until February (79%, INPE), and the government has brought 1.8 GW of new gas plants forward to August 2027. As the reservoirs emptied in 2024, thermal plants met up to `{python} N["sea_thermal_max"]`% of the evening climb (`{python} N["sea_thermal_max_month"]`). Follow: [ONS reservoir levels](https://www.ons.org.br/paginas/energia-agora/reservatorios) (in Portuguese).
+- **Brazil: who pays for batteries.** A bill awaiting a vote in the Chamber of Deputies would move part of the cost of battery auctions from generators to consumers. The rapporteur's draft also pays wind and solar plants for some output cut in surplus hours. Surplus made up `{python} N["cu_h1_2026_surplus"]`% of what ONS cut in early 2026. Follow: [PL 3716/2026](https://www.camara.leg.br/propostas-legislativas/2639692) (in Portuguese).
+- **California: the end of solar credits.** New solar and wind must be running by the end of 2027 to keep federal tax credits, unless construction began by 4 July 2026. Midday solar charges the batteries that met `{python} N["ca_2026_eve_battery"]`% of demand from 7pm to 9pm in early 2026. Follow: [CAISO's live supply chart, batteries included](https://www.caiso.com/todays-outlook/supply).
+- **Germany: gas plants and coal.** Results of the second tender for new backup plants are due by 23 February 2027. All 11 winners of the first were gas plants. The coal exit review follows in late spring or early summer. Coal met `{python} N["de_2026_split_coal"].lstrip("+")` GW of the evening climb in early 2026. Follow: [Bundesnetzagentur tenders](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Kapazitaetsmarkt/Ausschreibung/start.html) (in German).
+- **India: batteries against coal.** India added a record 13.8 GWh of batteries in the first nine months of 2026, and a new scheme supports 92 GWh of storage by 2030-31. Its evening climb was `{python} N["in_2025_duck"]` GW in early 2025. Follow: [CEA's monthly battery reports](https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10046&title=Status%20of%20BESS%20Projects&lang=en).
+:::

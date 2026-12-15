@@ -28,17 +28,20 @@ hourly_mb = (ch.PROC / "hourly.parquet").stat().st_size / 1e6
 
 ### Method in brief
 
-- **Hourly, on local clocks.** All series are averaged to hours that start on the hour. We keep UTC and local time. Daily profiles use local time, as Ember does.
-- **Common categories.** Each publisher's fuel types are mapped to one list: nuclear, coal, gas, thermal (Brazil only, all fuels), hydro, wind, solar, batteries, pumped storage, net imports, other. Storage and imports are net: positive when they supply the grid.
-- **Net load** = demand minus wind and solar.
-- **Evening climb** = each day's evening peak of net load (4pm to midnight) minus its midday low (9am to 3pm). **Steepest 3 hours** = the largest rise over three consecutive hours, matched by clock time, never across a missing hour.
-- **Who meets the climb** = each source's output at the evening peak minus its output at the midday low, averaged over days. The residual shows how well the balance closes.
-- **Periods:** January-June 2023 and January-June 2026, to match Ember's August 2026 report. Brazil's monthly chart shows every month from January 2023. California leaves out January 2024 to mid-December 2025, when EIA-930's data run about an hour late (issue 18). India's data end on 24 June 2025: by source for January-June 2023, net load only for 2024 and 2025 (issue 20). Emissions by hour use the latest 12 complete months, December 2025 to November 2026 (California from 16 December 2025).
+- **Hourly, on local clocks.** Every series is averaged to hours that start on the hour. Daily profiles use local time, as Ember does.
+- **Net load** = demand minus wind and solar. **Evening climb** = each day's evening peak of net load (4pm to midnight) minus its midday low (9am to 3pm). **Who meets the climb** = each source's output at the evening peak minus its output at the midday low, averaged over days.
+- **Periods:** January to June 2023 and 2026, to match Ember's August 2026 report, with the exceptions listed in the full method.
+
+::: {.fold summary="Full method"}
+- **Common categories.** Each publisher's fuel types are mapped to one list: nuclear, coal, gas, thermal (Brazil only, all fuels), hydro, wind, solar, batteries, pumped storage, net imports, other. Storage and imports are net: positive when they supply the grid. UTC is kept alongside local time.
+- **Steepest 3 hours** = the largest rise over three consecutive hours, matched by clock time, never across a missing hour. In "who meets the climb", the residual shows how well the balance closes.
+- **Period exceptions.** Brazil's monthly chart shows every month from January 2023. California leaves out January 2024 to mid-December 2025, when EIA-930's data run about an hour late (issue 18). India's data end on 24 June 2025: by source for January-June 2023, net load only for 2024 and 2025 (issue 20). Emissions by hour use the latest 12 complete months, December 2025 to November 2026 (California from 16 December 2025).
 - **Emissions:** life-cycle factors per source from Ember's monthly data for each country (United States values for California).
 - **Curtailment (Brazil):** ONS's curtailment files give, for each large wind and solar plant it can limit and each half-hour, what the plant produced, ONS's estimate of what it could have produced, and the reason for any limit. Cut = the estimate minus output, in half-hours with a limit. Share cut = cut over output plus cut, summed over the period.
 - **Weather:** daily satellite irradiance (INPE GL1.2) averaged where solar capacity is registered (rooftop systems by municipality), divided by clear-sky irradiance (pvlib) to remove the seasons. Regressions use month and weekday fixed effects with Newey-West errors.
 - **Satellite loops:** GOES-19 visible images from INPE. The two example days follow a stated rule, not a choice by eye: a day counts as clear only if both solar fleets (large plants, and rooftop and small systems) were sunny, and as cloudy only if both were cloudy. Weekdays only, holidays excluded. The images then check the rule: the share of each fleet under bright cloud is measured in the first frame, and the page is not built if the cloudy day is not the cloudier one for both fleets.
-- **Art from data.** The opening landscape is Brazil's net load on an average day, from midnight to midnight, drawn as a ridge, with the sun at the average sunset time. Each chapter opens with its own average day: net load as a line, and the sources that meet its evening as coloured areas on the same scale. India's opener uses January-June 2023, the latest months with a split by source. The coloured band above the explainer is the sky at the sun's average height each hour (pvlib). The duck's eye and beak, the stars, the house lights and the sun sinking as you scroll are decoration.
+- **Art from data.** The opening landscape is Brazil's net load on an average day, from midnight to midnight, drawn as a ridge, with the sun at the average sunset time. Each chapter opens with its own average day: net load as a line, and the sources that meet its evening as coloured areas on the same scale. India's opener uses January-June 2023, the latest months with a split by source. The coloured band above the explainer is the sky at the sun's average height each hour (pvlib). The duck's eye and beak, the stars, the house lights, the water and the sun sinking as you scroll are decoration.
+:::
 
 ### Checks against Ember's published figures
 
@@ -46,10 +49,9 @@ hourly_mb = (ch.PROC / "hourly.parquet").stat().st_size / 1e6
 ch.validation_table()
 ```
 
-Our California figure matches Ember's "more than a quarter" for 2026 and sits 0.7 points above Ember's 6.8% for 2023. Germany's noon solar share depends on how hours are averaged: 52.6% as a ratio of totals, 56.4% as an average of daily shares, against Ember's 55%. Ember does not publish which it used. India's fossil output in early 2023 matches Ember's within 1 GW at both points Ember gives.
+Our California figure matches Ember's "more than a quarter" for 2026 and sits 0.7 points above Ember's 6.8% for 2023. Germany's noon solar share is 52.6% as a ratio of totals and 56.4% as an average of daily shares, against Ember's 55%; Ember does not publish which it used. India's fossil output in early 2023 matches Ember's within 1 GW at both points Ember gives.
 
-### Other checks
-
+::: {.fold summary="Other checks"}
 - **Brazil:** ONS hourly hydro, summed by month, equals Ember's monthly hydro for Brazil within 0.1% in all 42 months from May 2023. The hourly balance closes to 0.0%. Timestamps were tested against the sun's position: hour-start fits (correlation 0.98 against 0.93 for hour-end, Southeast). In ONS's curtailment files, our cut equals ONS's own figure in all but `{python} N["cu_gnra_mismatch"]` of `{python} N["cu_rows_m"]` million plant half-hours. Read as marking the start of each half-hour, the files line up with the hourly balance: their daily centres differ by `{python} N["cu_timing_min"]` minutes (issue 21).
 - **California:** EIA-930 battery output against CAISO's own five-minute files: correlation 0.998, median difference 1 MW. CAISO's battery record of 12,990 MW (9 July 2026, 8:20pm) appears in its files as `{python} N["ca_record_mw"]` MW at `{python} N["ca_record_at"]`.
 - **Germany:** Energy-Charts against the regulator's SMARD data: correlation above 0.999 for solar, wind and demand over 4,535 hours, with no time shift.
@@ -57,47 +59,51 @@ Our California figure matches Ember's "more than a quarter" for 2026 and sits 0.
 - **Timing against the sun:** for every grid and month, we compare when solar output peaks with when clear-sky sunshine peaks. Brazil, Germany and India stay within `{python} f"{timing_worst:.2f}"` hours in every month. EIA's California data run about an hour late from `{python} ca_late[0]` to `{python} ca_late[1]`, which is how we found issue 18. Every month we publish passes, and the page will not build if one fails.
 - **Two independent calculations:** `{python} len(V['two_ways'])` headline numbers were recomputed in SQL (duckdb) straight from the hourly file. `{python} N["two_ways_ok"]` match the main pipeline exactly.
 - **Downloads:** every raw file is logged with its URL, size and SHA-256 fingerprint. Satellite files are checked against the fingerprints INPE publishes.
+:::
 
 ### Data issues {#data-issues}
 
-Problems we found in the source data, and in our own code, and what we did about each: `{python} n_issues` so far.
+We logged `{python} n_issues` problems in the source data and in our own code, each with what we did about it. Four shaped the results:
+
+- **California's hourly data ran an hour late** in EIA-930 from January 2024 to December 2025, so those months are left out (issue 18).
+- **Brazil's rooftop estimate moved twice.** ONS added it to demand and solar in April 2023 without saying so in its data dictionary, and raised it by about a quarter in June 2026. Net load is unaffected, and solar shares are never compared across those dates (issues 1 and 22).
+- **Two sources could not be republished or reached.** CAISO's terms restrict republishing, and Grid-India's website refused our connections, so the open data use EIA-930 and the control-room readings deposited on Mendeley Data (issues 13, 16 and 20).
+- **Large solar plants track the sunshine only weakly** (within-month correlation `{python} N["w_plants_r"]`), because ONS cuts them on sunny middays (issue 15).
 
 ```{python}
 #| output: asis
 lines = issues[1:]  # drop the file's title
 cut = next(i for i, line in enumerate(lines) if line.startswith("## "))
+print(f'\n<details class="fold"><summary>All {n_issues} issues, one line each</summary>\n')
 print("\n".join(lines[:cut]))
-print('\n<details class="long"><summary>Each issue in full: what we saw, how we know, what we did</summary>\n')
+print("\n</details>\n")
+print('\n<details class="fold"><summary>Each issue in full: what we saw, how we know, what we did</summary>\n')
 print("\n".join(("##" + line) if line.startswith("#") else line for line in lines[cut:]))
 print("\n</details>\n")
 ```
 
-### Sources and licences
+### Sources, downloads and AI
 
 ```{python}
 #| output: asis
-print('<details class="long"><summary>Every source, its licence, and whether we redistribute it</summary>\n')
+print('<details class="fold"><summary>Every source, its licence, and whether we redistribute it</summary>\n')
 ch.markdown_file("DATA_LICENCES.md", demote=2)
 print("\n</details>\n")
 ```
-
-### Downloads
 
 - [Hourly data, all four grids](downloads/hourly.parquet) (Parquet, about `{python} f"{hourly_mb:.0f}"` MB): grid, hour (UTC and local), category, MW, source.
 - [Headline numbers](downloads/summary.json) and [validation results](downloads/validation.json) (JSON).
 - Every chart has a "Data table" link with its own CSV.
 
-### How AI was used
+This project was built with Claude Code (Anthropic), an AI coding assistant, working under the author's direction. It drafted code, tests and text, and proposed sources and methods. The author set the questions and the scope, approved the plan and reviewed the results. Choices the AI made on its own are listed, with reasons, in the project's `DECISIONS.md`. AI tools make mistakes: two of the data issues above were bugs in AI-written code, caught by these checks.
 
-This project was built with Claude Code (Anthropic), an AI coding assistant, working under the author's direction. It drafted code, tests and text, and proposed sources and methods. The author set the questions and the scope, approved the plan and reviewed the results. Choices the AI made on its own are listed, with reasons, in the project's `DECISIONS.md`. Safeguards:
-
-- tests with known answers gate every data transform;
-- headline numbers are recomputed a second way, in SQL;
-- most numbers in the text are inserted by code from the pipeline's outputs, so text and data cannot drift apart;
-- every policy statement links to its source, primary where we could read it, and is listed in a claims register with a confidence level;
-- every commit carries an AI co-author line.
-
-AI tools make mistakes. Two of the data issues above were bugs in AI-written code, caught by these checks.
+::: {.fold summary="Safeguards"}
+- Tests with known answers gate every data transform.
+- Headline numbers are recomputed a second way, in SQL.
+- Most numbers in the text are inserted by code from the pipeline's outputs, so text and data cannot drift apart.
+- Every policy statement links to its source, primary where we could read it, and is listed in a claims register (`CLAIMS.csv`) with a confidence level.
+- Every commit carries an AI co-author line.
+:::
 
 ### About this project
 

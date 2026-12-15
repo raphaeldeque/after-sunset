@@ -2,7 +2,7 @@
 
 The rules. Every ridge is a real average day of net load. The sun sits at the real average
 sunset time. Sky colours follow the sun's real average height at each hour (pvlib). Decoration
-(stars, house lights, the duck's eye and beak) never encodes data, and each caption says so.
+(stars, house lights, the water, the duck's eye and beak) never encodes data, and each caption says so.
 
 The page is one long story. Each chapter opens with a full-width panel (`panel_*`), and the
 story's script (assets/js/after-sunset.js) builds the chapter bar from those panels.
@@ -23,20 +23,23 @@ import pandas as pd
 from IPython.display import HTML, display
 from PIL import Image
 
-# Site chrome. These colours are atmosphere, never data.
-NIGHT, CREAM, GOLD, AMBER, CORAL = "#11142a", "#f7efe0", "#fbd48a", "#f5b04c", "#ec7455"
-RIDGE_TOP, RIDGE_BOTTOM, WATER, LIGHT = "#1d1f45", "#0d1027", "#0b0e22", "#ffd98a"
+# Site chrome. These colours are atmosphere, never data: dusk blues and the sun's golds, no purple.
+NIGHT, CREAM, GOLD, AMBER, CORAL = "#0b1624", "#f7efe0", "#fbd48a", "#f5b04c", "#ec7455"
+RIDGE_TOP, RIDGE_BOTTOM, WATER, LIGHT = "#1f3245", "#0b1520", "#08111a", "#ffd98a"
+HAZE = "#d9b98a"  # the pale band of sky just above the hills
 
-# Sky colour by solar elevation (degrees): night, twilight, golden hour, day.
+# Sky colour by solar elevation (degrees): night, twilight, golden hour, day. The grey stop just
+# below the horizon keeps the blend from blue to orange neutral, so it never passes through purple.
 SKY = [
-    (-18, "#0d1024"),
-    (-12, "#151935"),
-    (-7, "#262451"),
-    (-3, "#4f3672"),
-    (0, "#a04c78"),
-    (3, "#e2705a"),
-    (7, "#f2a35a"),
-    (13, "#f7c983"),
+    (-18, "#0a1322"),
+    (-12, "#0f1c2f"),
+    (-7, "#1a2d45"),
+    (-3, "#34495f"),
+    (-1, "#7a7466"),
+    (1, "#cf8a52"),
+    (4, "#e79e57"),
+    (8, "#f1b867"),
+    (14, "#f6cf8f"),
     (25, "#fae3b8"),
     (50, "#fdf2dc"),
     (90, "#fef8ec"),
@@ -153,60 +156,106 @@ def _rng(seed: str) -> random.Random:
     return random.Random(seed)  # decoration only: fixed seeds keep the pages reproducible
 
 
-def _defs(uid: str, k: float) -> str:
-    return (
-        "<defs>"
-        f'<linearGradient id="rf-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{RIDGE_TOP}"/>'
-        f'<stop offset="1" stop-color="{RIDGE_BOTTOM}"/></linearGradient>'
-        f'<linearGradient id="wf-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{WATER}" stop-opacity="0.1"/>'
-        f'<stop offset="0.6" stop-color="{WATER}" stop-opacity="0.85"/><stop offset="1" stop-color="{WATER}"/></linearGradient>'
-        f'<radialGradient id="sd-{uid}"><stop offset="0" stop-color="#fff7da"/><stop offset="0.55" stop-color="{GOLD}"/>'
-        f'<stop offset="1" stop-color="{CORAL}"/></radialGradient>'
-        f'<radialGradient id="sh-{uid}"><stop offset="0" stop-color="{AMBER}" stop-opacity="0.8"/>'
-        f'<stop offset="0.35" stop-color="{CORAL}" stop-opacity="0.35"/><stop offset="1" stop-color="{CORAL}" stop-opacity="0"/></radialGradient>'
-        f'<filter id="gl-{uid}" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="{3.2 * k + 1:.1f}" result="b"/>'
-        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-        f'<filter id="rp-{uid}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" '
-        f'baseFrequency="{0.006 / k:.4f} {0.12 / k:.4f}" numOctaves="2" seed="7"/>'
-        f'<feDisplacementMap in="SourceGraphic" scale="{14 * k + 4:.1f}" xChannelSelector="R" yChannelSelector="G"/></filter>'
-        "</defs>"
-    )
+def _stops(points: list[tuple[float, str, float]]) -> str:
+    return "".join(f'<stop offset="{o:.3f}" stop-color="{c}" stop-opacity="{a:.2f}"/>' for o, c, a in points)
 
 
-def _water(uid: str, sil: str, w: int, h: float, yw: float, k: float, sun_x: float | None) -> str:
+def _defs(uid: str, w: int, yw: float, ylow: float, sun: tuple[float, float] | None) -> str:
+    """Gradients for one scene. The light comes from the sun: the rim is brightest near it and fades
+    with distance, as in a backlit landscape. The sky's warm band is warmest at the ridge's lowest
+    point (ylow), so the valley shows a strip of golden sky."""
+    sx = sun[0] / w if sun else 0.5
+    rim = [
+        (i / 10, GOLD, 0.18 + 0.82 * float(np.exp(-(((i / 10 - sx) / 0.2) ** 2))) if sun else 0.6)
+        for i in range(11)
+    ]
     out = [
-        f'<clipPath id="wc-{uid}"><rect x="0" y="{yw:.1f}" width="{w}" height="{h - yw:.1f}"/></clipPath>',
-        f'<rect x="0" y="{yw:.1f}" width="{w}" height="{h - yw:.1f}" fill="{WATER}"/>',
-    ]
-    if sil:
-        out.append(
-            f'<g clip-path="url(#wc-{uid})"><g filter="url(#rp-{uid})" opacity="0.55">'
-            f'<path d="{sil}" fill="#3a2f63" transform="translate(0,{2 * yw:.1f}) scale(1,-1)"/></g></g>'
+        "<defs>",
+        f'<linearGradient id="rf-{uid}" x1="0" y1="0" x2="0" y2="1">{_stops([(0, RIDGE_TOP, 1), (1, RIDGE_BOTTOM, 1)])}'
+        "</linearGradient>",
+        f'<linearGradient id="wf-{uid}" x1="0" y1="0" x2="0" y2="1">{_stops([(0, "#16273a", 1), (1, WATER, 1)])}'
+        "</linearGradient>",
+        f'<linearGradient id="hz-{uid}" gradientUnits="userSpaceOnUse" x1="0" y1="{-0.9 * yw:.1f}" x2="0" y2="{ylow:.1f}">'
+        + _stops(
+            [
+                (0, "#4d6680", 0),
+                (0.45, "#5b7189", 0.28),
+                (0.7, "#a9a193", 0.6),
+                (0.88, HAZE, 0.85),
+                (1, "#eaa463", 0.95),
+            ]
         )
-    out += [
-        f'<rect x="0" y="{yw:.1f}" width="{w}" height="{h - yw:.1f}" fill="url(#wf-{uid})"/>',
-        f'<line x1="0" y1="{yw:.1f}" x2="{w}" y2="{yw:.1f}" stroke="{GOLD}" stroke-opacity="0.35" '
-        f'stroke-width="{max(1.0, 1.2 * k):.1f}"/>',
+        + "</linearGradient>",
+        f'<linearGradient id="rl-{uid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{w}" y2="0">{_stops(rim)}'
+        "</linearGradient>",
+        f'<radialGradient id="sd-{uid}">{_stops([(0, "#fffaf0", 1), (0.6, "#fde6b0", 1), (1, "#f8cc7c", 1)])}</radialGradient>',
+        f'<radialGradient id="sh-{uid}">'
+        + _stops([(0, "#fde3a7", 0.7), (0.25, "#f6bb6e", 0.3), (0.6, AMBER, 0.08), (1, AMBER, 0)])
+        + "</radialGradient>",
     ]
-    if sun_x is not None:  # the sun's glitter path on the water
-        rnd = _rng(uid + "g")
-        lines = []
-        for j in range(9):
-            y = yw + (j + 0.7) * (h - yw) / 10
-            half = (0.9 - j * 0.07) * 40 * max(k, 0.5) * rnd.uniform(0.6, 1.2)
-            lines.append(
-                f'<line x1="{sun_x - half:.1f}" y1="{y:.1f}" x2="{sun_x + half:.1f}" y2="{y:.1f}" stroke="{GOLD}" '
-                f'stroke-opacity="{0.75 - j * 0.07:.2f}" stroke-width="{max(1.0, 2 * k):.1f}" stroke-linecap="round"/>'
-            )
-        out.append(f'<g class="glitter">{"".join(lines)}</g>')
+    out.append("</defs>")
     return "".join(out)
 
 
-def _sun(uid: str, x: float, y: float, k: float) -> str:
-    r = max(10.0, 46 * k)
+def _water(
+    uid: str,
+    w: int,
+    h: float,
+    yw: float,
+    k: float,
+    sun_x: float | None,
+    lights: list[tuple[float, float, float]],
+) -> str:
+    """Calm water below the waterline: faint ripples, each house light's reflection, and the sun's
+    path, broken into strokes that widen towards the viewer."""
+    depth, rnd, s = h - yw, _rng(uid + "w"), max(k, 0.5)
+    rip = []
+    for _ in range(round(w / 70)):
+        y, half, x = yw + depth * rnd.uniform(0.1, 0.97), rnd.uniform(25, 90) * s, rnd.uniform(0, w)
+        rip.append(
+            f'<line x1="{x - half:.1f}" y1="{y:.1f}" x2="{x + half:.1f}" y2="{y:.1f}" stroke="#a9bccd" '
+            f'stroke-opacity="{rnd.uniform(0.04, 0.1):.2f}" stroke-width="1"/>'
+        )
+    out = [
+        f'<rect x="0" y="{yw:.1f}" width="{w}" height="{depth:.1f}" fill="url(#wf-{uid})"/>',
+        f'<g class="ripples">{"".join(rip)}</g>',
+        f'<line x1="0" y1="{yw:.1f}" x2="{w}" y2="{yw:.1f}" stroke="url(#rl-{uid})" stroke-opacity="0.5" '
+        f'stroke-width="{max(1.0, 1.2 * k):.1f}"/>',
+    ]
+    if lights:
+        out.append(
+            '<g class="lights">'
+            + "".join(
+                f'<line x1="{x:.1f}" y1="{2 * yw - y - r:.1f}" x2="{x:.1f}" y2="{2 * yw - y + 2.5 * r:.1f}" stroke="{LIGHT}" '
+                f'stroke-opacity="0.18" stroke-width="{r:.1f}" stroke-linecap="round"/>'
+                for x, y, r in lights
+            )
+            + "</g>"
+        )
+    if sun_x is not None:
+        g = []
+        for j in range(14):
+            f = (j + rnd.uniform(0.15, 0.85)) / 14
+            half = (8 + 42 * f) * s * rnd.uniform(0.45, 1.0)
+            cx = sun_x + rnd.uniform(-0.3, 0.3) * half
+            g.append(
+                f'<line x1="{cx - half:.1f}" y1="{yw + depth * f:.1f}" x2="{cx + half:.1f}" y2="{yw + depth * f:.1f}" '
+                f'stroke="{GOLD}" stroke-opacity="{(0.8 - 0.45 * f) * rnd.uniform(0.6, 1.0):.2f}" '
+                f'stroke-width="{max(1.0, 2.2 * k * (1 - 0.3 * f)):.1f}" stroke-linecap="round"/>'
+            )
+        out.append(f'<g class="glitter">{"".join(g)}</g>')
+    return "".join(out)
+
+
+def _sun(uid: str, x: float, y: float, k: float, w: int, h: float) -> str:
+    """The sun with its glow. The glow reaches above the picture: the stylesheet lets the scene
+    overflow its box, so the light is never cut off at the box's top edge."""
+    r = max(10.0, 40 * k)
     return (
-        f'<g class="sun-group"><g class="sun-sink"><circle class="sun-halo" cx="{x:.1f}" cy="{y:.1f}" r="{r * 4.2:.1f}" '
-        f'fill="url(#sh-{uid})"/><circle class="sun" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="url(#sd-{uid})"/></g></g>'
+        f'<g class="sun-group"><g class="sun-sink">'
+        f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{0.42 * w:.1f}" ry="{0.75 * h:.1f}" fill="url(#sh-{uid})" opacity="0.45"/>'
+        f'<circle class="sun-halo" cx="{x:.1f}" cy="{y:.1f}" r="{r * 6:.1f}" fill="url(#sh-{uid})"/>'
+        f'<circle class="sun" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="url(#sd-{uid})"/></g></g>'
     )
 
 
@@ -251,26 +300,29 @@ def scene(
     with_face: bool = True,
     water: float = 0.2,
 ) -> str:
-    """A landscape whose ridge is the 24 hourly values (index 0 = midnight) on a zero baseline at
-    the waterline. Optional ghost: an earlier ridge, drawn as a faint outline behind."""
+    """A backlit landscape at dusk whose ridge is the 24 hourly values (index 0 = midnight) on a zero
+    baseline at the waterline. Optional ghost: an earlier ridge, drawn as a faint outline behind."""
     yw, ytop = h * (1 - water), h * 0.06
     xs = np.linspace(0, w, 24)
     ys = yw - (np.asarray(values, dtype=float) / ymax) * (yw - ytop)
     top = smooth_path(xs, ys)
     sil = f"{top}L{w},{yw:.1f}L0,{yw:.1f}Z"
     k, hw, rh = w / 1600, w / 23, yw - ytop
+    sp = (sun / 23 * w, float(np.interp(sun, np.arange(24), ys))) if sun is not None else None
     parts = [
         f'<svg class="as-scene" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}" '
         'preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">',
-        _defs(uid, k),
+        _defs(uid, w, yw, float(ys.max()), sp),
+        # the pale, warm band of sky over the hills; it starts above the box and fades in
+        f'<rect x="0" y="{-0.9 * yw:.1f}" width="{w}" height="{1.9 * yw:.1f}" fill="url(#hz-{uid})"/>',
     ]
-    if sun is not None:
-        parts.append(_sun(uid, sun / 23 * w, float(np.interp(sun, np.arange(24), ys)), k))
+    if sp is not None:
+        parts.append(_sun(uid, *sp, k, w, h))
     if ghost is not None:
         gy = yw - (np.asarray(ghost, dtype=float) / ymax) * (yw - ytop)
         gp = smooth_path(xs, gy)
         parts.append(
-            f'<path d="{gp}L{w},{yw:.1f}L0,{yw:.1f}Z" fill="#2c2856" opacity="0.55"/>'
+            f'<path d="{gp}L{w},{yw:.1f}L0,{yw:.1f}Z" fill="#22364b" opacity="0.55"/>'
             f'<path d="{gp}" fill="none" stroke="{CREAM}" stroke-opacity="0.55" stroke-width="{1.6 * k + 0.6:.1f}" '
             f'stroke-dasharray="{8 * k + 3:.1f} {7 * k + 3:.1f}"/>'
         )
@@ -282,44 +334,50 @@ def scene(
                 f'font-size="{22 * k + 7:.1f}">{html.escape(ghost_label)}</text>'
             )
     parts.append(f'<path class="ridge" d="{sil}" fill="url(#rf-{uid})"/>')
-    if elevation is not None:  # house lights at the foot of the ridge, when the sun is well down
-        rnd, dots = _rng(uid), []
+    lights = []
+    if elevation is not None:  # house lights along the shore, at the hours when the sun is well down
+        rnd = _rng(uid)
         for hr in range(24):
             if elevation[hr] > -2:
                 continue
-            for _ in range(3):
+            for _ in range(2):
                 x = float(np.clip((hr + rnd.uniform(-0.5, 0.5)) * hw, 4, w - 4))
-                y = yw - rnd.uniform(0.015, 0.11) * rh
-                cls = ' class="flicker"' if rnd.random() < 0.25 else ""
-                dots.append(
-                    f'<circle{cls} cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(1.3, 2.4) * max(k, 0.6):.1f}" '
-                    f'fill="{LIGHT}" opacity="{rnd.uniform(0.5, 0.95):.2f}"/>'
-                )
-        parts.append(f'<g class="lights">{"".join(dots)}</g>')
-    parts.append(
-        f'<path class="rim" d="{top}" pathLength="1" fill="none" stroke="{GOLD}" '
-        f'stroke-width="{2.6 * k + 0.8:.1f}" stroke-linecap="round" filter="url(#gl-{uid})"/>'
+                lights.append((x, yw - rnd.uniform(0.012, 0.06) * rh, rnd.uniform(1.0, 1.6) * max(k, 0.6)))
+        parts.append(
+            '<g class="lights">'
+            + "".join(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{LIGHT}" opacity="{rnd.uniform(0.55, 0.95):.2f}"/>'
+                for x, y, r in lights
+            )
+            + "</g>"
+        )
+    parts.append(  # rim light: a faint wide stroke under a fine one, both brightest near the sun
+        f'<path class="rim" d="{top}" pathLength="1" fill="none" stroke="url(#rl-{uid})" stroke-opacity="0.3" '
+        f'stroke-width="{7 * k + 2:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path class="rim" d="{top}" pathLength="1" fill="none" stroke="url(#rl-{uid})" '
+        f'stroke-width="{1.8 * k + 0.7:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
     )
     if with_face:
         i = 16 + int(np.argmax(np.asarray(values)[16:24]))
         parts.append(face(xs[i], ys[i], hw, rh, k))
     if water > 0:
-        parts.append(_water(uid, sil, w, h, yw, k, sun / 23 * w if sun is not None else None))
+        parts.append(_water(uid, w, h, yw, k, sp[0] if sp is not None else None, lights))
     parts.append("</svg>")
     return "".join(parts)
 
 
-def stars(n: int = 130, seed: str = "stars") -> str:
-    """A field of stars for the upper sky (decoration). Some twinkle."""
+def stars(n: int = 70, seed: str = "stars") -> str:
+    """A thin field of stars high in the sky (decoration): small, faint, and fewer towards the
+    horizon, where the sky is still light. A few twinkle slowly."""
     rnd, dots = _rng(seed), []
     for _ in range(n):
-        x, y = rnd.uniform(0, 1000), 520 * rnd.random() ** 1.6
-        r = rnd.choice([0.6, 0.8, 0.8, 1.0, 1.3, 1.7])
-        tw = rnd.random() < 0.3
+        x, y = rnd.uniform(0, 1000), 380 * rnd.random() ** 1.5
+        r = rnd.choice([0.7, 0.8, 0.9, 1.0, 1.2, 1.4])
+        tw = rnd.random() < 0.12
         cls = ' class="tw"' if tw else ""
         delay = f' style="animation-delay:{rnd.uniform(0, 6):.1f}s"' if tw else ""
         dots.append(
-            f'<circle{cls}{delay} cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff8e8" opacity="{rnd.uniform(0.35, 0.9):.2f}"/>'
+            f'<circle{cls}{delay} cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#f4f1e8" opacity="{rnd.uniform(0.2, 0.65):.2f}"/>'
         )
     return (
         '<svg class="as-stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" '
@@ -401,8 +459,8 @@ def panel_ridge(
         f"The ridge is {name}'s net load on an average day, {ch.WINDOWS[window]}, midnight to midnight "
         f"({SOURCE[grid]})."
         + (f" Dashed: {glab}, same scale." if ghost is not None else "")
-        + f" The sun sits at the average sunset time, {clock(sun)}, and sinks as you scroll. Eye, beak, stars "
-        "and lights are decoration."
+        + f" The sun sits at the average sunset time, {clock(sun)}, and sinks as you scroll. Eye, beak, stars, "
+        "lights and water are decoration."
     )
     _panel(
         wide,
@@ -799,11 +857,10 @@ def gallery() -> None:
             f'<div class="duck-card-meta">{html.escape(meta)}</div></div></a>'
         )
     note = (
-        "Each card shows its chapter's opening picture: an average day, midnight to midnight, Jan-Jun 2026 "
-        "(ONS, EIA-930, Energy-Charts). The faint area under the line is everything else; below the zero line, "
-        "sources take power in. Each picture has its own scale, so compare grids by their evening climb. India: "
-        "Jan-Jun 2023, its only half-year with output by source (NLDC SCADA via Mendeley Data). Click a card to "
-        "jump to its chapter."
+        "Each card is its chapter's opening picture: an average day, midnight to midnight, Jan-Jun 2026 "
+        "(ONS, EIA-930, Energy-Charts), on its own scale. The faint area under the line is everything else; "
+        "below zero, sources take power in. India: Jan-Jun 2023, its only half-year with output by source "
+        "(NLDC SCADA via Mendeley Data). Click a card to jump to its chapter."
     )
     display(
         HTML(
@@ -893,23 +950,24 @@ def satellite_band() -> None:
             '<section class="sat-band" id="from-space"><div class="band-inner">'
             '<div class="as-kicker">Seen from space</div>'
             '<div class="band-title">Night sweeps across Brazil\'s two solar fleets</div>'
-            '<p class="band-intro">GOES-19 visible images (band 2, red light) from 16:00 to 19:00 Brasília time, '
-            "about every 30 minutes, on a clear and a cloudy weekday in the same month. Under each, two checks. "
-            "First, each fleet's clear-sky index for the day: the sunlight that reached the ground (INPE's "
-            "GL1.2 estimate), as a share of what a cloudless sky would give. 1.00 means cloudless. Second, the "
-            f"share of each fleet's capacity under bright cloud in the first image, at {t0}.</p>"
+            '<p class="band-intro">GOES-19 visible images from 16:00 to 19:00 Brasília time, on a clear and a '
+            "cloudy weekday in the same month. Under each: each fleet's clear-sky index for the day (sunlight at "
+            "the ground as a share of a cloudless sky, from INPE's GL1.2; 1.00 means cloudless), and the share of "
+            f"its capacity under bright cloud at {t0}.</p>"
             '<ul class="sat-key">'
             f'<li><span class="k-dot" aria-hidden="true"></span><span><b>Large solar plants</b>, {cap["utility"]:.1f} GW, '
             "mostly in the Northeast and northern Minas Gerais.</span></li>"
             f'<li><span class="k-ring" aria-hidden="true"></span><span><b>Rooftop and other small systems</b>, '
             f"{cap['rooftop']:.1f} GW, spread across the country. Most are in the South and Southeast.</span></li></ul>"
             f'<div class="sat-grid">{"".join(figs)}</div>'
-            '<p class="band-intro sat-after">The two fleets often see different weather. Comparing days within the '
-            f"same month, their daily sunlight correlates at only {ws['fleets_csi_within_month_corr']:.2f} "
-            f"({ws['fleets_csi_days']} days). On {sp['share']:.0%} of weekdays their indices differ by more than "
-            f"0.2. The widest gap came on {pd.Timestamp(top['date']):%-d %B %Y}: {hi_f} {hi_v:.2f}, {lo_f} "
-            f"{lo_v:.2f}. That is why the two days above had to be clear, or cloudy, for both fleets.</p>"
-            f'<p class="band-note">How the days were picked: {html.escape(case.get("rule", ""))} The index used in '
+            '<p class="band-intro sat-after">The two fleets often see different weather: within a month, their daily '
+            f"sunlight correlates at only {ws['fleets_csi_within_month_corr']:.2f}, and on {sp['share']:.0%} of "
+            "weekdays their indices differ by more than 0.2. So the two days above had to be clear, or cloudy, "
+            "for both.</p>"
+            '<details class="fold"><summary>How the days were picked, and how cloud was measured</summary>'
+            f'<p class="band-note">{html.escape(case.get("rule", ""))} Across {ws["fleets_csi_days"]} days, the '
+            f"widest gap between the fleets came on {pd.Timestamp(top['date']):%-d %B %Y}: {hi_f} {hi_v:.2f}, "
+            f"{lo_f} {lo_v:.2f}. The index used in "
             f"the analysis weights the fleets by capacity, so rooftop and small systems count for {weight:.0%}. "
             "It is a daily mean; the loops show only the last hours of daylight, and dark areas late in a loop "
             "are night, not clear sky. So we also measured cloud in the images themselves. "
@@ -920,7 +978,7 @@ def satellite_band() -> None:
             "Markers: capacity summed in grid cells and sized by it (plants: 0.25° "
             "cells of 5 MW or more; rooftops: 0.5° cells of 30 MW or more, by municipality). Imagery: NOAA "
             "GOES-19 via INPE (public domain). Solar capacity: ANEEL generation and distributed-generation "
-            "registers (ODbL). Clear-sky index: INPE GL1.2 (CC BY 4.0) and pvlib.</p></div></section>"
+            "registers (ODbL). Clear-sky index: INPE GL1.2 (CC BY 4.0) and pvlib.</p></details></div></section>"
         )
     )
 

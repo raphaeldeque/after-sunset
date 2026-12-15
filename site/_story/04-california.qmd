@@ -11,7 +11,7 @@ art.panel_day(
 ```
 
 ::: {.lead}
-Between 7pm and 9pm in the first half of 2026, batteries supplied `{python} N["ca_2026_eve_battery"]`% of California's electricity demand on an average day. Together with the last of the day's solar, that is `{python} N["ca_sb_2026"]`%. Ember reported "more than a quarter" for the same period. In the first half of 2023 the share was `{python} N["ca_sb_2023"]`%.
+Between 7pm and 9pm in the first half of 2026, batteries supplied `{python} N["ca_2026_eve_battery"]`% of California's electricity demand on an average day. Together with the last of the day's solar, that is `{python} N["ca_sb_2026"]`%, in line with Ember's "more than a quarter". In the first half of 2023 it was `{python} N["ca_sb_2023"]`%.
 :::
 
 ### An average day
@@ -20,7 +20,7 @@ Between 7pm and 9pm in the first half of 2026, batteries supplied `{python} N["c
 ch.typical_day("CA", "h1_2026")
 ```
 
-At midday, solar supplies about `{python} N["ca_2026_mid_solar"]`% of demand, and batteries soak up the surplus: the pink columns below zero are charging. After sunset the same batteries discharge, and the pink columns move above zero. Gas (orange) runs at its lowest at midday and rises in the evening. Imports (green) also rise.
+At midday, solar supplies about `{python} N["ca_2026_mid_solar"]`% of demand, and batteries soak up the surplus: the pink columns below zero are charging. After sunset they discharge. Gas (orange) and imports (green) rise in the evening.
 
 ### Who meets the evening climb
 
@@ -28,9 +28,7 @@ At midday, solar supplies about `{python} N["ca_2026_mid_solar"]`% of demand, an
 ch.ramp_split("CA", "h1_2026")
 ```
 
-From the midday low to the evening peak, solar output falls by `{python} N["ca_2026_split_solar"].lstrip("-")` GW. Batteries swing by `{python} N["ca_2026_split_battery"].lstrip("+")` GW, from charging to discharging. Imports add `{python} N["ca_2026_split_imports_net"].lstrip("+")` GW, hydro `{python} N["ca_2026_split_hydro"].lstrip("+")` GW and gas `{python} N["ca_2026_split_gas"].lstrip("+")` GW.
-
-The record so far: on 9 July 2026 at `{python} N["ca_record_at"]`, batteries delivered `{python} N["ca_record_mw"]` MW, `{python} N["ca_record_share"]`% of demand at that moment (CAISO's five-minute data; CAISO reported 12,990 MW).
+From the midday low to the evening peak, solar output falls by `{python} N["ca_2026_split_solar"].lstrip("-")` GW. Batteries swing by `{python} N["ca_2026_split_battery"].lstrip("+")` GW, from charging to discharging. Imports add `{python} N["ca_2026_split_imports_net"].lstrip("+")` GW, hydro `{python} N["ca_2026_split_hydro"].lstrip("+")` GW and gas `{python} N["ca_2026_split_gas"].lstrip("+")` GW. The record so far: `{python} N["ca_record_mw"]` MW from batteries on 9 July 2026 at `{python} N["ca_record_at"]`, `{python} N["ca_record_share"]`% of demand at that moment (CAISO's five-minute data).
 
 ### A deeper duck
 
@@ -38,37 +36,35 @@ The record so far: on 9 July 2026 at `{python} N["ca_record_at"]`, batteries del
 ch.net_load_then_now("CA")
 ```
 
-Net load at midday now falls close to zero on an average day. Its daily swing grew from `{python} N["ca_2023_duck"]` GW to `{python} N["ca_2026_duck"]` GW, more than California's average demand of `{python} N["ca_2026_demand"]` GW. Batteries absorb much of it. Without them, gas plants and imports would have to ramp far more steeply at dusk.
+Net load at midday now falls close to zero on an average day. Its daily swing grew from `{python} N["ca_2023_duck"]` GW to `{python} N["ca_2026_duck"]` GW, more than California's average demand of `{python} N["ca_2026_demand"]` GW. Without batteries, gas plants and imports would have to ramp far more steeply at dusk.
 
-::: {.callout-how}
-**How we know.** These figures use EIA-930, the U.S. hourly grid data published by the Energy Information Administration (public domain). We checked them hour by hour against CAISO's own five-minute files. Batteries agree closely (correlation 0.998). EIA counts 12% less solar and 21% less wind than CAISO, and it files batteries under "Other". Its demand figure includes battery charging, so we use generation minus net exports instead. EIA's California data for January 2024 to mid-December 2025 run about an hour late and count a midday block as gas, so we leave them out. CAISO's terms restrict republishing its data, so CAISO numbers appear here only as checks. Details: [data issues 8, 9, 16, 17 and 18](#data-issues).
+::: {.fold summary="How we know, and what this data cannot see"}
+These figures use EIA-930, the U.S. hourly grid data (public domain). We checked them hour by hour against CAISO's own five-minute files: batteries agree closely (correlation 0.998; CAISO reported the record as 12,990 MW). EIA counts 12% less solar and 21% less wind than CAISO, and files batteries under "Other". Its demand includes battery charging, so we use generation minus net exports instead. EIA's California data for January 2024 to mid-December 2025 run about an hour late, so we leave them out. CAISO's terms restrict republishing its data, so CAISO numbers appear here only as checks. Details: [data issues 8, 9, 16, 17 and 18](#data-issues).
+
+- **Rooftop solar.** Most home systems sit behind the meter, so their output shows up as lower demand.
+- **Why batteries discharge.** They respond to prices and contracts. Hourly data shows what they did, not why.
+- **The wider West.** Imports come from neighbouring states, whose own mix at that hour is not in this data.
 :::
 
 ### Why it works this way
 
-:::: {.policy}
-**Who decides.** The California Public Utilities Commission (CPUC) orders utilities and other suppliers to buy new capacity. The California Energy Commission (CEC) plans and tracks it. The grid operator, CAISO, runs the market and dispatch. Federal tax credits shape what gets built.
+:::::: {.policy}
+**What our data adds.** On the average day in early 2026, battery output peaked at `{python} N["ca_2026_h19_battery"]` GW and fell to `{python} N["ca_2026_h23_battery"]` GW in the hour before midnight, while net imports rose from `{python} N["ca_2026_h19_imports"]` GW to `{python} N["ca_2026_h23_imports"]` GW. The orders that followed the 2020 outages built a fleet for the first hours after sunset. Later in the night, imports grow and gas holds steady.
 
-**Key decisions**
+::::: {.fold summary="Who decides, key decisions since 2020, open questions"}
+**Who decides.** The California Public Utilities Commission (CPUC) orders utilities to buy new capacity, the California Energy Commission (CEC) plans and tracks it, and the grid operator, CAISO, runs the market. Federal tax credits shape what gets built.
 
-::: {.timeline}
+:::: {.timeline}
 - **August 2020.** Rotating outages on 14 and 15 August, during a heat wave. The final joint report by CAISO, the CPUC and the CEC named three factors: extreme weather, resource adequacy and planning, and market practices. It pointed to the "net demand peak": "the hours past the gross peak when solar production is very low or zero" ([CPUC, 13 January 2021](https://webproda.cpuc.ca.gov/news-and-updates/all-news/caiso-cpuc-cec-issue-final-report-on-causes-of-august-2020-rotating-outages)).
 - **June 2021.** The CPUC orders 11,500 MW of new capacity for 2023 to 2026, partly to replace the Diablo Canyon nuclear plant ([Decision 21-06-035](https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M389/K603/389603637.PDF)). In February 2023 it orders 4,000 MW more for 2026 and 2027 ([CPUC](https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-augments-historic-clean-energy-procurement-goals-to-ensure-electric-reliability-2023)).
 - **December 2022.** New rooftop systems are credited for exports at their value to the utility. The CPUC said this "will promote solar exports during the late afternoon and early evening hours" and push customers to add batteries ([CPUC](https://webproda.cpuc.ca.gov/news-and-updates/all-news/cpuc-modernizes-solar-tariff-to-support-reliability-and-decarbonization)).
 - **July 2025.** A federal budget law ends clean-electricity tax credits for wind and solar projects placed in service after 2027, unless construction began by 4 July 2026. The early end does not apply to storage ([Public Law 119-21](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm), sections 70512 and 70513).
 - **August 2026.** The CEC counts more than 21,000 MW of batteries supporting California's grid ([CEC](https://www.energy.ca.gov/news/2026-08/california-surpasses-21000-megawatts-battery-resources-supporting-states)).
-:::
+::::
 
 **Open questions**
 
 - How long should new storage last? Today's fleet peaks in the early evening and fades before midnight.
 - With credits for new solar ending sooner than for storage, how will the midday surplus that charges batteries grow?
-
-**What our data adds.** On the average day in early 2026, batteries supplied `{python} N["ca_2026_eve_battery"]`% of demand from 7pm to 9pm. Their output peaked at `{python} N["ca_2026_h19_battery"]` GW and fell to `{python} N["ca_2026_h23_battery"]` GW in the hour before midnight. Over the same hours, net imports rose from `{python} N["ca_2026_h19_imports"]` GW to `{python} N["ca_2026_h23_imports"]` GW. The procurement orders built a fleet for the first hours after sunset. Later in the night, imports grow and gas holds steady.
-::::
-
-### What this data cannot see
-
-- **Rooftop solar.** Most home systems sit behind the meter. Demand here is what the grid supplies, so rooftop output shows up as lower demand.
-- **Who owns the batteries and why they discharge.** Batteries respond to prices and contracts. Hourly data shows what they did, not why.
-- **The wider West.** Imports come from neighbouring states. Their own mix at that hour is not in this data.
+:::::
+::::::

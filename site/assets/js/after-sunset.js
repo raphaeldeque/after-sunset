@@ -107,6 +107,14 @@
     function draw(node) {
       var spec = node.nextElementSibling;
       if (!spec) return;
+      // A chart inside a closed box (a fold) waits until the box opens, so it is drawn at its real width.
+      var box = node.closest ? node.closest("details:not([open])") : null;
+      if (box) {
+        box.addEventListener("toggle", function opened() {
+          if (box.open) { box.removeEventListener("toggle", opened); draw(node); }
+        });
+        return;
+      }
       if (!window.Plotly) { window.setTimeout(function () { draw(node); }, 250); return; } // still loading
       var fig = JSON.parse(spec.textContent), L = fig.layout = fig.layout || {};
       var m = L.meta || {}, w = node.clientWidth || 600;

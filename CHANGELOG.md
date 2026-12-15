@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.6 (December 2026)
+
+- Shorter story. Running text is down from about 7,300 words to about 3,300: about 15 minutes to read, down from about 32. Each chapter keeps its finding, its main charts and "What our data adds" in the text. Side notes, data notes, seasons and regions, method details, policy timelines and "What this data cannot see" now sit in boxes that open on a click (`site/fold.lua`). The two rooftop data notes, the weather breakdown, the month-by-month and regional views keep all their numbers inside the boxes. A line under the opening says how long the story takes.
+- "What to watch in 2027" is now a short chapter of its own, with five cards, each tied to a number from the story.
+- "How we know" opens on a short method, the checks against Ember and the four data issues that shaped the results. The full method, the other checks and all 22 issues are in boxes.
+- New opening picture: dusk blues instead of purple, a warm band of sky over the hills, a softer sun whose glow is no longer cut off at the Scroll button, fewer and fainter stars, calm water. The duck's eye and beak stay. The page accents lose their purple too, and the title is set in regular weight.
+- A chart inside a closed box is drawn when the box opens, at its real width.
+
 ## 0.3.5 (December 2026)
 
 - "What to watch in 2027" is shorter and keeps to the issues most likely to shape each grid's evenings in 2027: El Niño and Brazil's reservoirs, the bill on who pays for Brazil's batteries, the end of US federal credits for new solar, Germany's gas-plant tender and coal exit review, and India's battery build-out. Each item links to the best public place to follow it: ONS, the Chamber of Deputies, CAISO, the Bundesnetzagentur and CEA. The daylight saving item is gone: Brazil ended it in 2019 and it is not a live debate. New rows in the claims register: BR-16 to BR-19 and IN-08.

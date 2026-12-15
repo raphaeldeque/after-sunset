@@ -5,17 +5,17 @@ $body-color: #1c1a24;
 $body-bg: #fbf8f3;
 $link-color: #a8401f;
 $headings-font-weight: 600;
-$footer-bg: #11142a;
+$footer-bg: #0b1624;
 $footer-fg: rgba(247, 239, 224, 0.72);
 
 /*-- scss:rules --*/
-// Atmosphere (never data): night to golden hour.
-$night: #11142a;
+// Atmosphere (never data): dusk blues to golden hour. No purple.
+$night: #0b1624;
 $cream: #f7efe0;
 $gold: #fbd48a;
 $amber: #f5b04c;
 $coral: #ec7455;
-$rose: #b14f77;
+$steel: #4a6a85;
 $ink: #1c1a24;
 $ink2: #5f5a6b;
 $line: #e8e0d2;
@@ -44,7 +44,7 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
     height: 3px;
     margin-top: 0.55rem;
     border-radius: 2px;
-    background: linear-gradient(90deg, $amber, $coral, $rose);
+    background: linear-gradient(90deg, $amber, $coral);
   }
 }
 .lead, .lead p {
@@ -62,9 +62,9 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
   color: $cream;
   margin: 5rem 0 0;
   padding: clamp(3.5rem, 9vw, 6.5rem) 0 calc(var(--ratio-wide, 0.2) * 100%);
-  background:
-    radial-gradient(ellipse 40% 62% at var(--sun-x, 70%) 100%, rgba(255, 200, 120, 0.92) 0%, rgba(236, 116, 85, 0.5) 36%, rgba(236, 116, 85, 0) 72%),
-    linear-gradient(180deg, #0e1128 0%, #1a1a43 28%, #33295c 50%, #7a406e 72%, #cf6559 90%, #ee9a58 100%);
+  // The night sky. The warm band over the hills and the sun's glow are drawn in the scene itself
+  // (art.py), so they line up with the ridge at every screen width.
+  background: linear-gradient(180deg, #070f1a 0%, #0b1726 30%, #12253a 55%, #1d3a55 80%, #2c4d6a 100%);
   &.home { margin-top: 0; padding-top: clamp(5rem, 15vh, 9rem); }
   .panel-text { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
   .panel-title {
@@ -78,12 +78,13 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
     text-wrap: balance;
     &::after { display: none; }
   }
-  &.home .panel-title { font-size: clamp(3.2rem, 11vw, 7.4rem); letter-spacing: -0.02em; }
+  &.home .panel-title { font-size: clamp(3.2rem, 11vw, 7.4rem); font-weight: 400; letter-spacing: -0.02em; }
   .panel-sub { font-size: clamp(1.05rem, 1.9vw, 1.3rem); line-height: 1.5; color: rgba(247, 239, 224, 0.88); max-width: 40rem; margin: 0; }
 }
 .as-kicker { font: 600 0.76rem/1.2 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: $gold; }
 .as-wide, .as-narrow { position: absolute; left: 0; right: 0; bottom: 0; line-height: 0; z-index: 1; }
-.as-wide svg, .as-narrow svg { display: block; width: 100%; height: auto; }
+// overflow: visible lets the sun's glow and the sky's warm band reach above the picture's box
+.as-wide svg, .as-narrow svg { display: block; width: 100%; height: auto; overflow: visible; }
 .as-narrow { display: none; }
 .as-stars { position: absolute; top: 0; left: 0; width: 100%; height: 68%; z-index: 0; }
 .as-stars .tw { animation: twinkle 4.5s ease-in-out infinite; }
@@ -104,21 +105,20 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
 }
 @keyframes nudge { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
 
-// Motion on entering a panel: the rim draws itself, the sun sinks a little, lights come on.
+// Motion on entering a panel: the rim draws itself, the sun settles, the house lights come on.
 .js .panel .rim { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .js .panel.in .rim { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
 .js .panel .sun-group { transform: translateY(-36px); }
 .js .panel.in .sun-group { transform: none; transition: transform 3.2s cubic-bezier(0.2, 0.6, 0.2, 1); }
 .js .panel .lights { opacity: 0; }
 .js .panel.in .lights { opacity: 1; transition: opacity 1.6s ease 2s; }
-.lights .flicker { animation: flicker 5s ease-in-out infinite; }
 // Scroll-linked sunset (decoration). after-sunset.js sets --set from 0 to 1 as a chapter scrolls by:
-// the sun keeps its real sunset time (its x) and only sinks; its glitter fades; the sky deepens.
+// the sun keeps its real sunset time (its x) and only sinks; its path on the water fades; the sky deepens.
 .sun-sink { transform: translateY(calc(var(--set, 0) * 260px)); }
 .panel .glitter { opacity: calc(1 - var(--set, 0) * 1.4); }
 .panel:not(.day)::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: #0b0d1f; opacity: calc(var(--set, 0) * 0.6);
+  background: #050b14; opacity: calc(var(--set, 0) * 0.6);
 }
 // Daylight openers: only the first panel is a sunset. Chapters get a pale tint of their own.
 .panel.day {
@@ -136,12 +136,11 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
   .sw { width: 0.95rem; height: 0.95rem; border-radius: 3px; }
   .ln { width: 1.6rem; height: 3px; border-radius: 2px; background: $ink; }
 }
-@keyframes flicker { 0%, 100% { opacity: 0.9; } 45% { opacity: 0.35; } 55% { opacity: 0.95; } }
 
 // ---------------------------------------------------------------- chapter bar
 .rail {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1050;
-  background: rgba(17, 20, 42, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 22, 36, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transform: translateY(-110%); transition: transform 0.35s ease;
   &.show { transform: none; }
 }
@@ -156,7 +155,7 @@ h2, h3 { color: $ink; letter-spacing: -0.01em; }
     &.active { color: $night; background: $gold; }
   }
 }
-.rail-progress { height: 2px; background: linear-gradient(90deg, $amber, $coral, $rose); transform-origin: 0 50%; transform: scaleX(0); }
+.rail-progress { height: 2px; background: linear-gradient(90deg, $amber, $coral); transform-origin: 0 50%; transform: scaleX(0); }
 section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
 #quarto-document-content h3 { scroll-margin-top: 4rem; }
 
@@ -203,7 +202,7 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
   color: $cream;
   margin: 4rem 0 0;
   padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
-  background: linear-gradient(180deg, #0b0d1f 0%, #11142a 100%);
+  background: linear-gradient(180deg, #07101b 0%, #0b1624 100%);
   a { color: $gold; }
 }
 .band-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
@@ -211,6 +210,9 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
 .band-intro { max-width: 44rem; color: rgba(247, 239, 224, 0.86); }
 .band-note { font-size: 0.78rem; color: rgba(247, 239, 224, 0.62); margin-top: 0.8rem; }
 .sat-band details.table-view summary { color: $gold; }
+.sat-band details.fold { border-color: rgba(247, 239, 224, 0.16); margin-top: 1.2rem; }
+.sat-band details.fold > summary { color: $gold; }
+.sat-band details.fold > summary:hover { color: $cream; }
 .sat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
 .sat-grid figure { margin: 0; }
 .sat-grid img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
@@ -279,7 +281,7 @@ section.panel[id], .sat-band[id] { scroll-margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scrolly.live .ly, .scrolly.live .ly path.drawn, .js .panel .rim, .js .panel .sun-group, .js .reveal { transition: none !important; }
-  .as-stars .tw, .lights .flicker, .scroll-cue::after { animation: none; }
+  .as-stars .tw, .scroll-cue::after { animation: none; }
 }
 
 // ---------------------------------------------------------------- charts and tables
@@ -331,12 +333,12 @@ table.data-table.wrap-first td:last-child, table.data-table.wrap-first th:last-c
 // ---------------------------------------------------------------- notes, policy panels, timeline
 .callout-how {
   background: #fff; border-radius: 14px; padding: 0.9rem 1.1rem; margin: 1.6rem 0; color: #33303c; font-size: 0.96rem;
-  border-left: 4px solid $rose; box-shadow: $card-shadow;
+  border-left: 4px solid $steel; box-shadow: $card-shadow;
 }
 .policy {
   background: #fff; border-radius: 20px; padding: 1.4rem 1.5rem 1.2rem; margin: 1.6rem 0; box-shadow: $card-shadow;
   position: relative; overflow: hidden;
-  &::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, $amber, $coral, $rose, #4f3672); }
+  &::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, $amber, $coral); }
   h3, h4 { margin-top: 0.4rem; }
 }
 .timeline {
@@ -352,6 +354,34 @@ table.data-table.wrap-first td:last-child, table.data-table.wrap-first th:last-c
 }
 
 // ---------------------------------------------------------------- method chapter extras
+// Details on demand (fold.lua): side notes, data notes, timelines and caveats stay one click away.
+details.fold {
+  margin: 1.1rem 0 1.4rem; border-top: 1px solid $line; border-bottom: 1px solid $line;
+  > summary {
+    display: flex; align-items: center; gap: 0.65rem; padding: 0.75rem 0; cursor: pointer; list-style: none;
+    font: 600 0.95rem/1.35 "Inter", sans-serif; color: #a8401f;
+    &::-webkit-details-marker { display: none; }
+    &::before {
+      content: "+"; flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem;
+      border: 1.5px solid currentColor; border-radius: 50%; font-size: 0.95rem; line-height: 1;
+    }
+    &:hover { color: #7f2f15; }
+  }
+  &[open] > summary::before { content: "\2212"; }
+  &[open] { padding-bottom: 0.9rem; }
+  > :not(summary) { font-size: 0.97rem; }
+  h4 { font-size: 1.08rem; margin: 1.2rem 0 0.5rem; }
+}
+details.fold + details.fold { margin-top: -1.4rem; border-top: 0; }
+.policy details.fold { margin: 1rem 0 0.2rem; }
+// What to watch in 2027: one card per item.
+.watch-intro { margin-top: 2.4rem; color: $ink2; }
+.watch ul { list-style: none; padding: 0; margin: 1.4rem 0 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.watch li { margin: 0; padding: 1rem 1.15rem; background: #fff; border-radius: 14px; box-shadow: $card-shadow; font-size: 0.97rem; line-height: 1.55; }
+.watch li > strong:first-child, .watch li > p > strong:first-child {
+  display: block; margin-bottom: 0.35rem; font-family: "Fraunces", Georgia, serif; font-size: 1.12rem; line-height: 1.3; color: $ink;
+}
+.read-note { font: 500 0.85rem/1.4 "Inter", sans-serif; color: $ink2; margin: -0.4rem 0 1.6rem; }
 details.long { background: #fff; border-radius: 14px; padding: 0.8rem 1.1rem; margin: 1rem 0; box-shadow: $card-shadow; }
 details.long > summary { cursor: pointer; font-weight: 600; color: #a8401f; }
 details.long[open] > summary { margin-bottom: 0.6rem; }

@@ -33,7 +33,9 @@ for name in ("hourly.parquet", "summary.json", "validation.json"):
 
 {{< include _story/07-four-ways.qmd >}}
 
-{{< include _story/08-how-we-know.qmd >}}
+{{< include _story/08-watch-2027.qmd >}}
+
+{{< include _story/09-how-we-know.qmd >}}
 
 ```{python}
 #| include: false

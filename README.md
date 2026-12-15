@@ -2,7 +2,7 @@
 
 How four power grids get through the evening when solar output fades: Brazil with its reservoirs, California with batteries, Germany with its neighbours and pumped storage, India with coal. Built from open hourly data, checked against published numbers, with the policy choices behind each approach.
 
-Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.5, data to December 2026)
+Live site: https://raphaeldeque.github.io/after-sunset/ (version 0.3.6, data to December 2026)
 
 ## What is here
 

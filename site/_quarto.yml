@@ -22,6 +22,10 @@ website:
     left: "Data: ONS, ANEEL, INPE, EIA, Energy-Charts, Ember. Code MIT; derived data CC BY 4.0 (ANEEL-derived ODbL)."
     right: "Drafted with Claude Code, reviewed by the author. [How we know](#how-we-know) · [Code and data]({{< var repo >}})"
 
+# Details on demand: ::: {.fold summary="..."} becomes a closed <details> box (fold.lua).
+filters:
+  - fold.lua
+
 format:
   html:
     theme: [cosmo, styles.scss]

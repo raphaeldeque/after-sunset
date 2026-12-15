@@ -12,7 +12,7 @@ art.panel_sun(
 
 ### Demand does not stop at sunset
 
-In Brazil and California, average demand peaks around 7pm. In Germany it is almost as high at 6pm as at its morning peak. Solar output is highest around noon and gone by early evening. Something else has to fill the gap, and it opens quickly. Scroll on to watch it form on Brazil's average day.
+In Brazil and California, average demand peaks around 7pm. Solar output peaks around noon and is gone by early evening. Something else has to fill the gap, and it opens fast. Scroll on to watch it form on Brazil's average day.
 
 ```{python}
 #| column: page
@@ -23,18 +23,17 @@ For scale, Brazil's average evening climb of `{python} N["br_2026_duck"]` GW is 
 
 ### Two ways to fill the gap
 
-1. **Store the midday surplus and release it later.** Batteries charge from solar at noon and discharge after sunset. Pumped-storage plants pump water uphill and let it flow back down through turbines. Hydropower dams with reservoirs can simply hold water back at noon and use it in the evening.
-2. **Keep other plants ready to ramp up.** Gas and coal plants turn down at midday and back up at night. Neighbouring countries can export or import.
+1. **Store the midday surplus.** Batteries charge at noon and discharge after sunset. Pumped-storage plants pump water uphill and let it flow back. Dams with reservoirs simply hold water back at noon.
+2. **Keep other plants ready to ramp.** Gas and coal plants turn down at midday and back up at night. Neighbouring countries trade.
 
-Each grid in this story leans on a different mix of these. Brazil uses its reservoirs. California uses batteries and imports. Germany uses its neighbours, pumped storage and coal. India uses coal.
+Brazil leans on its reservoirs, California on batteries and imports, Germany on its neighbours, pumped storage and coal, and India on coal.
 
-Midday power that no one can use or store is wasted: the grid operator orders wind and solar plants to produce less. This is called curtailment. In early 2026 Brazil cut `{python} N["cu_h1_2026_share"]`% of what its large wind and solar plants could have produced.
+Power that no one can use or store at midday is cut: the grid operator orders wind and solar plants to produce less. This is curtailment. In early 2026 Brazil cut `{python} N["cu_h1_2026_share"]`% of what its large wind and solar plants could have produced.
 
-### How fast is "fast"?
+::: {.fold summary="How we measure the evening climb"}
+- **Net load:** demand minus wind and solar output, the part other plants must supply.
+- **The evening climb:** each day's evening peak of net load (4pm to midnight) minus its midday low (9am to 3pm), averaged over days.
+- **The steepest three hours:** the largest rise in net load over any three consecutive hours.
 
-We measure two things each day, in each grid:
-
-- **The evening climb:** net load at its evening peak (4pm to midnight) minus its midday low (9am to 3pm).
-- **The steepest three hours:** the largest rise in net load over any three consecutive hours in the afternoon and evening.
-
-Both are shown in gigawatts and as a share of that day's average demand, so large and small grids can be compared. Then we check which sources changed their output between the midday low and the evening peak. That is accounting, not cause: it shows who met the climb, not why.
+Both are shown in gigawatts and as a share of average demand, so large and small grids can be compared. "Who meets the climb" compares each source's output at the midday low and at the evening peak. That is accounting, not cause: it shows who met the climb, not why.
+:::
